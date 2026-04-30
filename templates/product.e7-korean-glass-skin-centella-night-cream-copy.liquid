@@ -2227,12 +2227,14 @@ a { color: inherit; text-decoration: none; }
         }
         .product-details {
           min-height: 0 !important;
-          height: 100%;
-          overflow-y: auto; /* right panel scrolls independently */
+          height: calc(100vh - 24px);
+          max-height: calc(100vh - 24px);
+          overflow-y: scroll; /* right panel scrolls independently */
           overscroll-behavior: contain;
           scrollbar-width: thin;
+          -webkit-overflow-scrolling: touch;
         }
-        .product-details-inner { padding-bottom: 96px; } /* keep last accordion fully reachable */
+        .product-details-inner { padding-bottom: 180px; } /* keep last accordion fully reachable */
 
         /* keep gallery fixed inside first section */
         .product-gallery {
