@@ -2571,7 +2571,7 @@ a { color: inherit; text-decoration: none; }
               <span class="faq-question">Can I use this night cream with my serum?</span>
               <p class="faq-answer">Yes, applying serum before the night cream enhances hydration and repair benefits.</p>
             </div>
-            <span class="faq-icon">+</span>
+            <button type="button" class="faq-icon" aria-label="Toggle FAQ answer" aria-expanded="false">+</button>
           </div>
 
           <div class="faq-item">
@@ -2579,7 +2579,7 @@ a { color: inherit; text-decoration: none; }
               <span class="faq-question">Is it suitable for oily skin at night?</span>
               <p class="faq-answer">Absolutely, it hydrates without clogging pores or leaving a greasy residue.</p>
             </div>
-            <span class="faq-icon">+</span>
+            <button type="button" class="faq-icon" aria-label="Toggle FAQ answer" aria-expanded="false">+</button>
           </div>
 
           <div class="faq-item">
@@ -2587,7 +2587,7 @@ a { color: inherit; text-decoration: none; }
               <span class="faq-question">How often should I use it?</span>
               <p class="faq-answer">For optimal results, use every night as the final step in your evening routine.</p>
             </div>
-            <span class="faq-icon">+</span>
+            <button type="button" class="faq-icon" aria-label="Toggle FAQ answer" aria-expanded="false">+</button>
           </div>
 
           <div class="faq-item">
@@ -2595,7 +2595,7 @@ a { color: inherit; text-decoration: none; }
               <span class="faq-question">Will it help with dull or uneven skin tone?</span>
               <p class="faq-answer">Yes, its brightening and repair ingredients work overnight to improve radiance and evenness.</p>
             </div>
-            <span class="faq-icon">+</span>
+            <button type="button" class="faq-icon" aria-label="Toggle FAQ answer" aria-expanded="false">+</button>
           </div>
 
           <div class="faq-item">
@@ -2603,7 +2603,7 @@ a { color: inherit; text-decoration: none; }
               <span class="faq-question">Can it reduce the appearance of fine lines?</span>
               <p class="faq-answer">Yes, regular use helps visibly minimize fine lines and promotes firmer, youthful-looking skin.</p>
             </div>
-            <span class="faq-icon">+</span>
+            <button type="button" class="faq-icon" aria-label="Toggle FAQ answer" aria-expanded="false">+</button>
           </div>
         </div>
       </div>
@@ -4042,6 +4042,19 @@ a { color: inherit; text-decoration: none; }
       letter-spacing: 0.05em;
     }
 
+    .faq-answer {
+      display: none;
+      margin: 8px 0 0;
+      color: #5b5a53;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
     .faq-icon {
       width: 20px;
       height: 20px;
@@ -4055,6 +4068,13 @@ a { color: inherit; text-decoration: none; }
       font-weight: 300;
       line-height: 1;
       padding-bottom: 2px;
+      border: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .faq-item.active .faq-icon {
+      background-color: #7f7d78;
     }
 
     .faq-image-col {
@@ -4872,6 +4892,19 @@ a { color: inherit; text-decoration: none; }
   <script src="./assets/script.js" defer></script>
 
             <script>
+    // FAQ accordion toggle
+    document.querySelectorAll('.faq-item').forEach(item => {
+      const icon = item.querySelector('.faq-icon');
+      if (!icon) return;
+
+      icon.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const isActive = item.classList.toggle('active');
+        this.textContent = isActive ? '-' : '+';
+        this.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+      });
+    });
+
     // Main Add to Cart Logic
     document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
       btn.addEventListener('click', function(e) {
