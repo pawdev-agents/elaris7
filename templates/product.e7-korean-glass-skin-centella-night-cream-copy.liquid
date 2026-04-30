@@ -2216,23 +2216,29 @@ a { color: inherit; text-decoration: none; }
           margin: 0 12px 12px;
           padding: 0;
           border-radius: 14px;
-          overflow: hidden;
+          overflow: visible; /* allow full page scroll so details never get clipped */
         }
         .product-grid {
           display: grid;
           grid-template-columns: 1.1fr 0.9fr;
-          height: 700px; /* Fixed height for parity */
+          height: auto; /* let content define height */
           gap: 0;
-          overflow: hidden; /* Prevent next sections visually overlapping */
+          overflow: visible;
         }
         .product-details {
-          height: 100%;
           min-height: auto !important;
-          overflow-y: auto;
-          scrollbar-width: none;
+          overflow: visible; /* use natural page scroll */
         }
-        .product-details::-webkit-scrollbar { display: none; }
-        .product-details-inner { padding-bottom: 200px; } /* allow full scroll to last content */
+        .product-details-inner { padding-bottom: 40px; }
+
+        /* keep gallery visible while page scrolls */
+        .product-gallery {
+          position: sticky;
+          top: 12px;
+          align-self: start;
+          height: calc(100vh - 24px);
+        }
+        .gallery-main-viewport { height: 100%; }
       }
 
       @media (max-width: 900px) {
