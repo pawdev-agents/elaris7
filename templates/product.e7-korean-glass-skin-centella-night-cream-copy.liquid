@@ -2214,29 +2214,32 @@ a { color: inherit; text-decoration: none; }
         .product-page {
           background-color: #f3f0ec; 
           margin: 0 12px 12px;
-          padding: 0 0 32px; /* breathing room after right column ends */
+          padding: 0;
           border-radius: 14px;
-          overflow: visible; /* allow full page scroll so details never get clipped */
+          overflow: visible;
         }
         .product-grid {
           display: grid;
           grid-template-columns: 1.1fr 0.9fr;
-          height: auto; /* let content define height */
+          height: calc(100vh - 24px); /* keep first section viewport-based */
           gap: 0;
-          overflow: visible;
+          overflow: hidden;
         }
         .product-details {
-          min-height: auto !important;
-          overflow: visible; /* use natural page scroll */
+          min-height: 0 !important;
+          height: 100%;
+          overflow-y: auto; /* right panel scrolls independently */
+          overscroll-behavior: contain;
+          scrollbar-width: thin;
         }
-        .product-details-inner { padding-bottom: 40px; }
+        .product-details-inner { padding-bottom: 96px; } /* keep last accordion fully reachable */
 
-        /* keep gallery visible while page scrolls */
+        /* keep gallery fixed inside first section */
         .product-gallery {
-          position: sticky;
-          top: 12px;
+          position: relative;
+          top: 0;
           align-self: start;
-          height: calc(100vh - 24px);
+          height: 100%;
         }
         .gallery-main-viewport { height: 100%; }
       }
