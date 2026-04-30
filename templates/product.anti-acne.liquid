@@ -2218,16 +2218,21 @@ a { color: inherit; text-decoration: none; }
         .product-grid {
           display: grid;
           grid-template-columns: 1.1fr 0.9fr;
-          height: auto;
           gap: 0;
-          overflow: visible;
+          align-items: start;
         }
+        .product-gallery {
+          position: sticky;
+          top: 12px;
+          height: 700px;
+        }
+        .gallery-main-viewport { height: 100%; }
         .product-details {
           height: auto;
           min-height: auto !important;
           overflow: visible;
         }
-        .product-details-inner { padding-bottom: 40px; }
+        .product-details-inner { padding-bottom: 60px; }
       }
 
       @media (max-width: 900px) {
