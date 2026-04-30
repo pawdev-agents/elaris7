@@ -2205,7 +2205,8 @@ a { color: inherit; text-decoration: none; }
       .gallery-slide img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
+        background: #fff;
       }
       /* Desktop Fixed-Height Internal Scroll Logic */
       @media (min-width: 901px) {
@@ -2225,12 +2226,13 @@ a { color: inherit; text-decoration: none; }
         }
         .product-details {
           height: 100%;
-          min-height: auto !important;
+          min-height: 0 !important;
           overflow-y: auto;
+          overscroll-behavior: contain;
           scrollbar-width: none;
         }
         .product-details::-webkit-scrollbar { display: none; }
-        .product-details-inner { padding-bottom: 180px; }
+        .product-details-inner { padding-bottom: 260px; }
       }
 
       @media (max-width: 900px) {
