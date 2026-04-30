@@ -2222,6 +2222,7 @@ a { color: inherit; text-decoration: none; }
           grid-template-columns: 1.1fr 0.9fr;
           height: 700px; /* Fixed height for parity */
           gap: 0;
+          overflow: hidden; /* Prevent next sections visually overlapping */
         }
         .product-details {
           height: 100%;
@@ -3278,7 +3279,7 @@ a { color: inherit; text-decoration: none; }
       background-color: #f3f0ec;
       border-radius: 14px;
       padding: 40px;
-      margin-top: 16px;
+      margin-top: 40px; /* extra breathing room under product gallery on desktop */
     }
     
     .meet-title {
