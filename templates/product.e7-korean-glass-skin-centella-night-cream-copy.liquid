@@ -2205,7 +2205,8 @@ a { color: inherit; text-decoration: none; }
       .gallery-slide img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain; /* prevent bottom crop on desktop */
+        background: #fff;
       }
 
       /* Desktop Fixed-Height Internal Scroll Logic */
@@ -2231,6 +2232,7 @@ a { color: inherit; text-decoration: none; }
           scrollbar-width: none;
         }
         .product-details::-webkit-scrollbar { display: none; }
+        .product-details-inner { padding-bottom: 72px; } /* allow full scroll to last content */
       }
 
       @media (max-width: 900px) {
