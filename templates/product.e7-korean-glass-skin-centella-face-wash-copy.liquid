@@ -2207,7 +2207,6 @@ a { color: inherit; text-decoration: none; }
         height: 100%;
         object-fit: cover;
       }
-
       /* Desktop Fixed-Height Internal Scroll Logic */
       @media (min-width: 901px) {
         .product-page {
@@ -2222,6 +2221,7 @@ a { color: inherit; text-decoration: none; }
           grid-template-columns: 1.1fr 0.9fr;
           height: 700px; /* Fixed height for parity */
           gap: 0;
+          overflow: hidden;
         }
         .product-details {
           height: 100%;
@@ -2230,6 +2230,7 @@ a { color: inherit; text-decoration: none; }
           scrollbar-width: none;
         }
         .product-details::-webkit-scrollbar { display: none; }
+        .product-details-inner { padding-bottom: 180px; }
       }
 
       @media (max-width: 900px) {
@@ -2434,7 +2435,7 @@ a { color: inherit; text-decoration: none; }
     <section class="meet-product-section">
       <h2 class="meet-title">Your Invisible Daily Protection</h2>
       <div class="meet-carousel-wrapper">
-        <div class="carousel-swipe-indicator">SWIPE â†’</div>
+        <div class="carousel-swipe-indicator">SWIPE -></div>
         <div class="meet-carousel">
           <img src="{{ "sunscreen-spread.jpg" | asset_url }}" alt="Product Image 1">
           <img src="{{ "v2-sunscreen-2.jpg" | asset_url }}" alt="Product Image 2">
@@ -2466,7 +2467,7 @@ a { color: inherit; text-decoration: none; }
             <span class="bd-label">SMELLS LIKE:</span><span class="bd-val">Light, clean freshness with a soft finish</span>
           </div>
           <div class="bd-row">
-            <span class="bd-label">FYI:</span><span class="bd-val">Halal-Friendly â€¢ Dermatologist-Tested â€¢ Non-Greasy â€¢ Makeup-Friendly</span>
+            <span class="bd-label">FYI:</span><span class="bd-val">Halal-Friendly  |  Dermatologist-Tested  |  Non-Greasy  |  Makeup-Friendly</span>
           </div>
         </div>
       </div>
@@ -2578,7 +2579,7 @@ a { color: inherit; text-decoration: none; }
           <div class="faq-item">
             <div class="faq-qa">
               <span class="faq-question">How often should I reapply sunscreen?</span>
-              <p class="faq-answer">It is recommended to reapply every 2â€“3 hours, especially after sweating or sun exposure.</p>
+              <p class="faq-answer">It is recommended to reapply every 2-3 hours, especially after sweating or sun exposure.</p>
             </div>
             <span class="faq-icon">+</span>
           </div>
@@ -3277,7 +3278,7 @@ a { color: inherit; text-decoration: none; }
       background-color: #f3f0ec;
       border-radius: 14px;
       padding: 40px;
-      margin-top: 16px;
+      margin-top: 40px;
     }
     
     .meet-title {

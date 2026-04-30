@@ -2205,7 +2205,6 @@ a { color: inherit; text-decoration: none; }
         height: 100%;
         object-fit: cover;
       }
-
       /* Desktop Fixed-Height Internal Scroll Logic */
       @media (min-width: 901px) {
         .product-page {
@@ -2220,6 +2219,7 @@ a { color: inherit; text-decoration: none; }
           grid-template-columns: 1.1fr 0.9fr;
           height: 700px; /* Fixed height for parity */
           gap: 0;
+          overflow: hidden;
         }
         .product-details {
           height: 100%;
@@ -2228,6 +2228,7 @@ a { color: inherit; text-decoration: none; }
           scrollbar-width: none;
         }
         .product-details::-webkit-scrollbar { display: none; }
+        .product-details-inner { padding-bottom: 180px; }
       }
 
       @media (max-width: 900px) {
@@ -2400,7 +2401,7 @@ a { color: inherit; text-decoration: none; }
                   <li>Supports clearer, more even skin over time</li></ul></div>
             </details>
             <details class="accordion-item">
-              <summary><span>APPLICATION</span><span>+</span></summary><div class="accordion-content"><p style="margin:0;">Use morning or evening after cleansing and toning. Apply 2â€“3 drops to face or affected areas and gently press into skin. Follow with moisturiser. In the morning, finish with sunscreen.</p></div>
+              <summary><span>APPLICATION</span><span>+</span></summary><div class="accordion-content"><p style="margin:0;">Use morning or evening after cleansing and toning. Apply 2-3 drops to face or affected areas and gently press into skin. Follow with moisturiser. In the morning, finish with sunscreen.</p></div>
             </details>
             <details class="accordion-item">
               <summary><span>TRICK</span><span>+</span></summary><div class="accordion-content"><ul>                  <li>Start with once daily use if you have sensitive skin</li>
@@ -2429,7 +2430,7 @@ a { color: inherit; text-decoration: none; }
     <section class="meet-product-section">
       <h2 class="meet-title">Clear Breakouts. Restore Balance.</h2>
       <div class="meet-carousel-wrapper">
-        <div class="carousel-swipe-indicator">SWIPE â†’</div>
+        <div class="carousel-swipe-indicator">SWIPE -></div>
         <div class="meet-carousel">
           <img src="{{ "anti-acne-faq.jpg" | asset_url }}" alt="Product Image 1">
           <img src="{{ "v2-antiacne-2.jpg" | asset_url }}" alt="Product Image 2">
@@ -2461,7 +2462,7 @@ a { color: inherit; text-decoration: none; }
             <span class="bd-label">SMELLS LIKE:</span><span class="bd-val">A fresh, herbal scent with a clean finish</span>
           </div>
           <div class="bd-row">
-            <span class="bd-label">FYI:</span><span class="bd-val">Non-Greasy â€¢ Fast Absorbing â€¢ Daily Use â€¢ Acne-Control</span>
+            <span class="bd-label">FYI:</span><span class="bd-val">Non-Greasy  |  Fast Absorbing  |  Daily Use  |  Acne-Control</span>
           </div>
         </div>
       </div>
@@ -3217,7 +3218,7 @@ a { color: inherit; text-decoration: none; }
       background-color: #f3f0ec;
       border-radius: 14px;
       padding: 40px;
-      margin-top: 16px;
+      margin-top: 40px;
     }
     
     .meet-title {

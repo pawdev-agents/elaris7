@@ -2207,7 +2207,6 @@ a { color: inherit; text-decoration: none; }
         height: 100%;
         object-fit: cover;
       }
-
       /* Desktop Fixed-Height Internal Scroll Logic */
       @media (min-width: 901px) {
         .product-page {
@@ -2222,6 +2221,7 @@ a { color: inherit; text-decoration: none; }
           grid-template-columns: 1.1fr 0.9fr;
           height: 700px; /* Fixed height for parity */
           gap: 0;
+          overflow: hidden;
         }
         .product-details {
           height: 100%;
@@ -2230,6 +2230,7 @@ a { color: inherit; text-decoration: none; }
           scrollbar-width: none;
         }
         .product-details::-webkit-scrollbar { display: none; }
+        .product-details-inner { padding-bottom: 180px; }
       }
 
       @media (max-width: 900px) {
@@ -2404,7 +2405,7 @@ a { color: inherit; text-decoration: none; }
                   <li>Promotes a more even-toned, youthful-looking complexion over time</li></ul></div>
             </details>
             <details class="accordion-item">
-              <summary><span>APPLICATION</span><span>+</span></summary><div class="accordion-content"><p style="margin:0;">After cleansing, take 3â€“4 drops of Glow Serum and gently press onto slightly damp skin across the face and neck. Allow it to absorb fully, then follow with your moisturizer to seal in hydration.</p></div>
+              <summary><span>APPLICATION</span><span>+</span></summary><div class="accordion-content"><p style="margin:0;">After cleansing, take 3-4 drops of Glow Serum and gently press onto slightly damp skin across the face and neck. Allow it to absorb fully, then follow with your moisturizer to seal in hydration.</p></div>
             </details>
             <details class="accordion-item">
               <summary><span>TRICK</span><span>+</span></summary><div class="accordion-content"><ul>                  <li>Apply on damp skin to boost absorption and enhance glow</li>
@@ -2438,7 +2439,7 @@ a { color: inherit; text-decoration: none; }
     <section class="meet-product-section">
       <h2 class="meet-title">Targeted Glow. Visible Clarity.</h2>
       <div class="meet-carousel-wrapper">
-        <div class="carousel-swipe-indicator">SWIPE â†’</div>
+        <div class="carousel-swipe-indicator">SWIPE -></div>
         <div class="meet-carousel">
           <img src="{{ "centella-glow-spread.jpg" | asset_url }}" alt="Product Image 1">
           <img src="{{ "centella-glow-faq.jpg" | asset_url }}" alt="Product Image 2">
@@ -2470,7 +2471,7 @@ a { color: inherit; text-decoration: none; }
             <span class="bd-label">SMELLS LIKE:</span><span class="bd-val">Soft, fresh notes with a calming finish</span>
           </div>
           <div class="bd-row">
-            <span class="bd-label">FYI:</span><span class="bd-val">Halal-Friendly â€¢ Dermatologist-Tested â€¢ Fast-Absorbing â€¢ Non-Greasy</span>
+            <span class="bd-label">FYI:</span><span class="bd-val">Halal-Friendly  |  Dermatologist-Tested  |  Fast-Absorbing  |  Non-Greasy</span>
           </div>
         </div>
       </div>
@@ -3281,7 +3282,7 @@ a { color: inherit; text-decoration: none; }
       background-color: #f3f0ec;
       border-radius: 14px;
       padding: 40px;
-      margin-top: 16px;
+      margin-top: 40px;
     }
     
     .meet-title {

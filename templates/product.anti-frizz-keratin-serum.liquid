@@ -2207,7 +2207,6 @@ a { color: inherit; text-decoration: none; }
         height: 100%;
         object-fit: cover;
       }
-
       /* Desktop Fixed-Height Internal Scroll Logic */
       @media (min-width: 901px) {
         .product-page {
@@ -2222,6 +2221,7 @@ a { color: inherit; text-decoration: none; }
           grid-template-columns: 1.1fr 0.9fr;
           height: 700px; /* Fixed height for parity */
           gap: 0;
+          overflow: hidden;
         }
         .product-details {
           height: 100%;
@@ -2230,6 +2230,7 @@ a { color: inherit; text-decoration: none; }
           scrollbar-width: none;
         }
         .product-details::-webkit-scrollbar { display: none; }
+        .product-details-inner { padding-bottom: 180px; }
       }
 
       @media (max-width: 900px) {
@@ -2437,7 +2438,7 @@ a { color: inherit; text-decoration: none; }
     <section class="meet-product-section">
       <h2 class="meet-title">Smooth Hair. Zero Frizz.</h2>
       <div class="meet-carousel-wrapper">
-        <div class="carousel-swipe-indicator">SWIPE â†’</div>
+        <div class="carousel-swipe-indicator">SWIPE -></div>
         <div class="meet-carousel">
           <img src="{{ "keratin-spread.jpg" | asset_url }}" alt="Product Image 1">
           <img src="{{ "antifrizz-2.jpg" | asset_url }}" alt="Product Image 2">
@@ -2469,7 +2470,7 @@ a { color: inherit; text-decoration: none; }
             <span class="bd-label">SMELLS LIKE:</span><span class="bd-val">Soft, fresh scent with a clean finish</span>
           </div>
           <div class="bd-row">
-            <span class="bd-label">FYI:</span><span class="bd-val">Non-Greasy â€¢ Lightweight Feel â€¢ Heat-Protective â€¢ No Buildup</span>
+            <span class="bd-label">FYI:</span><span class="bd-val">Non-Greasy  |  Lightweight Feel  |  Heat-Protective  |  No Buildup</span>
           </div>
         </div>
       </div>
@@ -3279,7 +3280,7 @@ a { color: inherit; text-decoration: none; }
       background-color: #f3f0ec;
       border-radius: 14px;
       padding: 40px;
-      margin-top: 16px;
+      margin-top: 40px;
     }
     
     .meet-title {
