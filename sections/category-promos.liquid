@@ -26,11 +26,7 @@
     <div class="split-cat-left" style="flex: 1;">
       {%- assign p_title = section.settings.product_title | downcase -%}
       {%- if p_title contains 'hair care bundle' or p_title contains 'hair care' -%}
-        {%- if section.settings.image_left != blank -%}
-          {{ section.settings.image_left | image_url: width: 1200 | image_tag: class: 'split-cat-img', loading: 'lazy', alt: 'Hair Care Bundle' }}
-        {%- else -%}
-          <img src="{{ 'hairmain.jpg' | asset_url }}" class="split-cat-img" loading="lazy" alt="Hair Care Bundle">
-        {%- endif -%}
+        <img src="{{ 'home-hair-care-bundle.jpeg' | asset_url }}" class="split-cat-img" loading="lazy" alt="Hair Care Bundle">
       {%- elsif section.settings.image_left != blank -%}
         {{ section.settings.image_left | image_url: width: 1200 | image_tag: class: 'split-cat-img', loading: 'lazy' }}
       {%- else -%}
