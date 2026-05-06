@@ -24,7 +24,10 @@
   <div class="split-cat-grid {% if section.settings.flip_layout %}flipped{% endif %}">
     <!-- Lifestyle Image Column -->
     <div class="split-cat-left" style="flex: 1;">
-      {%- if section.settings.image_left != blank -%}
+      {%- assign p_title = section.settings.product_title | downcase -%}
+      {%- if p_title contains 'hair care bundle' or p_title contains 'hair care' -%}
+        <img src="{{ 'Home hair care bundle.jpeg' | file_img_url: '1200x' }}" class="split-cat-img" loading="lazy" alt="Hair Care Bundle">
+      {%- elsif section.settings.image_left != blank -%}
         {{ section.settings.image_left | image_url: width: 1200 | image_tag: class: 'split-cat-img', loading: 'lazy' }}
       {%- else -%}
         <div class="placeholder-bg" style="background:#f2f0ed; height:100%; min-height:400px; display:flex; align-items:center; justify-content:center;">Lifestyle Image</div>
