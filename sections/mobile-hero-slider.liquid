@@ -4,9 +4,7 @@
       {% if section.blocks.size > 0 %}
         {% for block in section.blocks %}
           <div class="slide-item" {{ block.shopify_attributes }}>
-            {% if forloop.index == 2 %}
-              <img src="{{ 'home-korean-brightening-bundle-mobile.jpeg' | asset_url }}" alt="Korean Brightening Bundle" loading="lazy">
-            {% elsif block.settings.image != blank %}
+            {% if block.settings.image != blank %}
               <img src="{{ block.settings.image | image_url: width: 1000 }}" alt="{{ block.settings.title }}" loading="lazy">
             {% else %}
                {% if forloop.first %}
