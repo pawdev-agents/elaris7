@@ -2275,6 +2275,10 @@ a { color: inherit; text-decoration: none; }
       overflow: hidden;
           border-radius: 12px;
         }
+        .gallery-slide img.gallery-fill-mobile {
+          object-fit: cover;
+          object-position: center;
+        }
         .product-details {
           padding: 24px 20px;
           height: auto;
@@ -2307,13 +2311,13 @@ a { color: inherit; text-decoration: none; }
             <img src="{{ "night-cream-main-new.jpeg" | asset_url }}" alt="Main View 1">
           </div>
           <div class="gallery-slide">
-            <img src="{{ "nightcream2.jpg" | asset_url }}" alt="Main View 2">
+            <img src="{{ "nightcream2.jpg" | asset_url }}" alt="Main View 2" class="gallery-fill-mobile">
           </div>
           <div class="gallery-slide">
-            <img src="{{ "nightcream3.jpg" | asset_url }}" alt="Main View 3">
+            <img src="{{ "nightcream3.jpg" | asset_url }}" alt="Main View 3" class="gallery-fill-mobile">
           </div>
           <div class="gallery-slide">
-            <img src="{{ "nightcream4.jpg" | asset_url }}" alt="Main View 4">
+            <img src="{{ "nightcream4.jpg" | asset_url }}" alt="Main View 4" class="gallery-fill-mobile">
           </div>
         </div>
       </div>
