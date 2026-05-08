@@ -531,9 +531,9 @@
       "Hero": "glowserum-1.png",
       "Gallery": [
         "glowserum-1.png",
-        "glowserum-2.jpg",
-        "glowserum-3.jpg",
-        "glowserum-4.jpg"
+        "glowserum-2-new.jpg",
+        "glowserum-3-new.jpg",
+        "glowserum-4-new.jpg"
       ],
       "Breakdown": "glowserum-plate.jpg",
       "WhatsInside": "glowserum-spoon.jpg",
@@ -542,9 +542,9 @@
       "FAQ": "glowserum-faq.jpg",
       "Carousel": [
         "glowserum-1.png",
-        "glowserum-2.jpg",
-        "glowserum-3.jpg",
-        "glowserum-4.jpg"
+        "glowserum-2-new.jpg",
+        "glowserum-3-new.jpg",
+        "glowserum-4-new.jpg"
       ]
     }
   },
