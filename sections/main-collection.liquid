@@ -259,15 +259,17 @@
           </div>
         {% endfor %}
 
-        {% comment %} 3. Bundle Cards {% endcomment %}
-        <div class="card card-rhode bundle-card glass-collection-bundle-card" data-category="set" onclick="window.location.href='/products/elaris-7-korean-glass-skin-bundle'" style="{% if is_sets_collection or collection.handle == 'korean-glass-skin' %}display: flex !important;{% else %}display: none;{% endif %} background: #fff; border: 1px solid #eee; justify-content: center; align-items: center; min-height: 480px; cursor: pointer; overflow: hidden; padding: 0;">
-          <img src="{{ 'glassskinbundle.jpeg' | asset_url }}" class="bundle-card-img" style="width: 100%; height: 100%; object-fit: cover;">
+        {% comment %} 3. Bundle Cards — Korean Glass Skin bundle last slot on korean-glass-skin collection {% endcomment %}
+        {%- assign glass_skin_bundle_product = all_products['elaris-7-korean-glass-skin-bundle'] -%}
+        <a href="{% if glass_skin_bundle_product != blank %}{{ glass_skin_bundle_product.url }}{% else %}/products/elaris-7-korean-glass-skin-bundle{% endif %}" class="card card-rhode bundle-card glass-collection-bundle-card" data-category="set" style="{% if is_sets_collection or collection.handle == 'korean-glass-skin' %}display: flex !important;{% else %}display: none;{% endif %} position: relative; background: #fff; border: 1px solid #eee; justify-content: center; align-items: center; min-height: 480px; cursor: pointer; overflow: hidden; padding: 0; text-decoration: none; color: inherit;"
+           aria-label="{{ glass_skin_bundle_product.title | default: 'Korean Glass Skin Bundle' }}">
+          <img src="{{ 'glassskinbundle.jpeg' | asset_url }}" class="bundle-card-img" alt="" style="width: 100%; height: 100%; object-fit: cover;">
           <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); padding: 18px 15px; border-top: 1px solid #eee; text-align: center;">
             <h3 style="font-size: 13px; font-weight: 800; text-transform: uppercase; margin: 0 0 5px;">Korean Glass Skin Bundle</h3>
             <div style="margin-bottom: 8px;"><span style="font-size: 11px; text-decoration: line-through; color: #999; margin-right: 8px;">RS. 13,354</span><span style="font-size: 13px; font-weight: 800; color: #2c2b28;">RS. 6,677</span></div>
             <span style="font-size: 10px; font-weight: 800; color: #555; text-transform: uppercase; border: 1px solid #555; padding: 4px 10px; border-radius: 20px;">SHOP THE SET</span>
           </div>
-        </div>
+        </a>
         <div class="card card-rhode bundle-card" data-category="set" onclick="window.location.href='/products/elaris-7-korean-brightening-bundle'" style="{% if is_sets_collection %}display: flex !important;{% else %}display: none;{% endif %} background: #fff; border: 1px solid #eee; justify-content: center; align-items: center; min-height: 480px; cursor: pointer; overflow: hidden; padding: 0;">
           <img src="{{ 'main.jpg' | file_img_url: '600x' }}" class="bundle-card-img" style="width: 100%; height: 100%; object-fit: cover;">
           <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); padding: 18px 15px; border-top: 1px solid #eee; text-align: center;">
