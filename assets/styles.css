@@ -2162,4 +2162,22 @@ a { color: inherit; text-decoration: none; }
     padding-bottom: 0 !important;
   }
 }
+
+/* Collection pages (main-collection): force 2-column grid on phones.
+   Duplicated here so the rule survives theme editor cache and ships with styles.css. */
+@media screen and (max-width: 749px) {
+  .collection-page .collection-grid-rhode {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .collection-page .collection-grid-rhode .card-rhode {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    flex: none !important;
+  }
+}
 /* --- END CUSTOM OVERRIDES --- */
