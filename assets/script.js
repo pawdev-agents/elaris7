@@ -287,6 +287,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
+      // Korean Glass Skin collection: show the appended Glass Skin bundle card (otherwise excluded as a "set")
+      if (cleanTarget.includes('glass') && item.classList && item.classList.contains('glass-collection-bundle-card')) {
+        matches = true;
+      }
 
       if (matches) {
         item.style.setProperty('display', 'flex', 'important');

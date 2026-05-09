@@ -16,6 +16,11 @@
 }
 {% endschema %}
 
+{%- assign is_sets_collection = false -%}
+{%- if collection.handle == 'set' or collection.handle == 'sets' -%}
+  {%- assign is_sets_collection = true -%}
+{%- endif -%}
+
 {%- assign is_brightening_collection = false -%}
 {%- if collection.handle == 'korean-brightening' or request.path == '/collections/korean-brightening' -%}
   {%- assign is_brightening_collection = true -%}
@@ -255,7 +260,7 @@
         {% endfor %}
 
         {% comment %} 3. Bundle Cards {% endcomment %}
-        <div class="card card-rhode bundle-card" data-category="set" onclick="window.location.href='/products/elaris-7-korean-glass-skin-bundle'" style="{% if is_sets_collection %}display: flex !important;{% else %}display: none;{% endif %} background: #fff; border: 1px solid #eee; justify-content: center; align-items: center; min-height: 480px; cursor: pointer; overflow: hidden; padding: 0;">
+        <div class="card card-rhode bundle-card glass-collection-bundle-card" data-category="set" onclick="window.location.href='/products/elaris-7-korean-glass-skin-bundle'" style="{% if is_sets_collection or collection.handle == 'korean-glass-skin' %}display: flex !important;{% else %}display: none;{% endif %} background: #fff; border: 1px solid #eee; justify-content: center; align-items: center; min-height: 480px; cursor: pointer; overflow: hidden; padding: 0;">
           <img src="{{ 'glassskinbundle.jpeg' | asset_url }}" class="bundle-card-img" style="width: 100%; height: 100%; object-fit: cover;">
           <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); padding: 18px 15px; border-top: 1px solid #eee; text-align: center;">
             <h3 style="font-size: 13px; font-weight: 800; text-transform: uppercase; margin: 0 0 5px;">Korean Glass Skin Bundle</h3>
@@ -304,6 +309,7 @@
   
   .collection-grid-rhode .card-rhode {
     width: 100% !important;
+    min-width: 0 !important;
     flex: none !important;
     scroll-snap-align: none !important;
     display: flex !important; /* Default show, JS will hide */
@@ -319,7 +325,23 @@
     .collection-pills { justify-content: flex-start; padding-left: 10px; padding-right: 10px; }
   }
   @media (max-width: 500px) {
-    .collection-grid-rhode { grid-template-columns: 1fr; }
+    .collection-grid-rhode {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .collection-grid-rhode .card-rhode {
+      height: auto !important;
+    }
+    .collection-grid-rhode .card-link-wrapper {
+      padding: 14px;
+    }
+    .collection-grid-rhode .card-name {
+      font-size: 0.68rem;
+    }
+    .collection-grid-rhode .btn-rhode-buy-pill {
+      font-size: 0.58rem;
+      padding: 8px 6px;
+    }
   }
 
   /* Mobile Banner Styles */
