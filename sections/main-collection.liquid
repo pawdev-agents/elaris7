@@ -21,6 +21,14 @@
   {%- assign is_sets_collection = true -%}
 {%- endif -%}
 
+{%- comment -%} Show Glass Skin bundle card on this collection even if handle differs slightly from theme editor {%- endcomment -%}
+{%- assign show_korean_glass_bundle_card = false -%}
+{%- if is_sets_collection or collection.handle == 'korean-glass-skin' -%}
+  {%- assign show_korean_glass_bundle_card = true -%}
+{%- elsif request.path contains '/collections/korean-glass-skin' and collection.handle != 'elaris-7-korean-glass-skin-bundle' -%}
+  {%- assign show_korean_glass_bundle_card = true -%}
+{%- endif -%}
+
 {%- assign is_brightening_collection = false -%}
 {%- if collection.handle == 'korean-brightening' or request.path == '/collections/korean-brightening' -%}
   {%- assign is_brightening_collection = true -%}
@@ -261,7 +269,7 @@
 
         {% comment %} 3. Bundle Cards — Korean Glass Skin bundle last slot on korean-glass-skin collection {% endcomment %}
         {%- assign glass_skin_bundle_product = all_products['elaris-7-korean-glass-skin-bundle'] -%}
-        <a href="{% if glass_skin_bundle_product != blank %}{{ glass_skin_bundle_product.url }}{% else %}/products/elaris-7-korean-glass-skin-bundle{% endif %}" class="card card-rhode bundle-card glass-collection-bundle-card" data-category="set" style="{% if is_sets_collection or collection.handle == 'korean-glass-skin' %}display: flex !important;{% else %}display: none;{% endif %} position: relative; background: #fff; border: 1px solid #eee; justify-content: center; align-items: center; min-height: 480px; cursor: pointer; overflow: hidden; padding: 0; text-decoration: none; color: inherit;"
+        <a href="{% if glass_skin_bundle_product != blank %}{{ glass_skin_bundle_product.url }}{% else %}/products/elaris-7-korean-glass-skin-bundle{% endif %}" class="card card-rhode bundle-card glass-collection-bundle-card" data-category="set" style="{% if show_korean_glass_bundle_card %}display: flex !important;{% else %}display: none;{% endif %} position: relative; background: #fff; border: 1px solid #eee; justify-content: center; align-items: center; min-height: 480px; cursor: pointer; overflow: hidden; padding: 0; text-decoration: none; color: inherit;"
            aria-label="{{ glass_skin_bundle_product.title | default: 'Korean Glass Skin Bundle' }}">
           <img src="{{ 'glassskinbundle.jpeg' | asset_url }}" class="bundle-card-img" alt="" style="width: 100%; height: 100%; object-fit: cover;">
           <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); padding: 18px 15px; border-top: 1px solid #eee; text-align: center;">

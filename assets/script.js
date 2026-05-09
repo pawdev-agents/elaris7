@@ -244,6 +244,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 2. Filter Homepage Cards and Mobile Menu Rows
     const filterableItems = document.querySelectorAll('.card-rhode, .menu-product-row');
+    const pathMatch = (window.location.pathname || '').match(/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?collections\/([^/?]+)/i);
+    const collectionSlugFromUrl = pathMatch ? pathMatch[1] : '';
+    const onKoreanGlassSkinCollection = collectionSlugFromUrl === 'korean-glass-skin';
+
     filterableItems.forEach(item => {
       const itemCatStr = (item.getAttribute('data-category') || '').toLowerCase();
       let matches = false;
@@ -287,8 +291,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      // Korean Glass Skin collection: show the appended Glass Skin bundle card (otherwise excluded as a "set")
-      if (cleanTarget.includes('glass') && item.classList && item.classList.contains('glass-collection-bundle-card')) {
+      // Korean Glass Skin collection URL: always show appended Glass Skin bundle card
+      if (
+        onKoreanGlassSkinCollection &&
+        item.classList &&
+        item.classList.contains('glass-collection-bundle-card')
+      ) {
         matches = true;
       }
 
@@ -356,6 +364,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!initialCat) initialCat = 'featured';
 
     applyFilter(initialCat, false);
+
+    const slugPm = path.match(/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?collections\/([^/?]+)/i);
+    if (slugPm && slugPm[1] === 'korean-glass-skin') {
+      document.querySelectorAll('.glass-collection-bundle-card').forEach((el) => {
+        el.style.setProperty('display', 'flex', 'important');
+      });
+    }
   }, 150);
 
 
