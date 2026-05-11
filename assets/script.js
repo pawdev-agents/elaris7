@@ -389,6 +389,61 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, 150);
 
+  // Korean Glass Skin mobile: merge duplicate banners into one auto slider
+  (() => {
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    const isGlassCollection = /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?collections\/korean-glass-skin\/?$/i.test(window.location.pathname || '');
+    if (!isMobile || !isGlassCollection) return;
+
+    const heroSection = document.querySelector('.hero-block');
+    const heroImg = heroSection?.querySelector('img.hero-video-bg.mobile-only, img.hero-video-bg');
+    const collectionPage = document.querySelector('.collection-page');
+    const inSectionBanner = document.querySelector('.coll-mobile-banner');
+    const inSectionBannerImg = inSectionBanner?.querySelector('img');
+    if (!collectionPage || !heroImg || !inSectionBannerImg) return;
+
+    const sources = [heroImg.getAttribute('src'), inSectionBannerImg.getAttribute('src')].filter(Boolean);
+    if (sources.length < 2) return;
+
+    const slider = document.createElement('div');
+    slider.className = 'mobile-collection-hero-slider';
+    slider.innerHTML = `
+      <div class="mobile-collection-hero-track">
+        <img src="${sources[0]}" class="mobile-collection-hero-slide active" alt="Collection banner 1">
+        <img src="${sources[1]}" class="mobile-collection-hero-slide" alt="Collection banner 2">
+      </div>
+    `;
+
+    if (!document.getElementById('mobile-collection-hero-slider-styles')) {
+      const styleTag = document.createElement('style');
+      styleTag.id = 'mobile-collection-hero-slider-styles';
+      styleTag.textContent = `
+        .mobile-collection-hero-slider { width: 100%; background: #f1efea; }
+        .mobile-collection-hero-track { position: relative; width: 100%; aspect-ratio: 4/5; overflow: hidden; }
+        .mobile-collection-hero-slide {
+          position: absolute; inset: 0; width: 100%; height: 100%;
+          object-fit: cover; opacity: 0; transition: opacity .45s ease;
+        }
+        .mobile-collection-hero-slide.active { opacity: 1; }
+      `;
+      document.head.appendChild(styleTag);
+    }
+
+    collectionPage.prepend(slider);
+
+    // Hide original duplicated banners on this page
+    heroSection.style.display = 'none';
+    inSectionBanner.style.display = 'none';
+
+    const slides = slider.querySelectorAll('.mobile-collection-hero-slide');
+    let index = 0;
+    setInterval(() => {
+      slides[index].classList.remove('active');
+      index = (index + 1) % slides.length;
+      slides[index].classList.add('active');
+    }, 2800);
+  })();
+
 
   // --- BACK BUTTON RESET ---
   // Ensuring the "Add to Bag" button resets when navigating back
