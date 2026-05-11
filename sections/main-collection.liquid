@@ -344,6 +344,26 @@
     .collection-pills { justify-content: flex-start; padding-left: 10px; padding-right: 10px; }
   }
   @media (max-width: 749px) {
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden !important;
+    }
+    #MainContent,
+    .shopify-section,
+    .collection-page,
+    .collection-main {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden !important;
+      box-sizing: border-box;
+    }
+    .collection-nav-bar,
+    .collection-nav-inner {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
     .collection-grid-rhode {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
       gap: 10px !important;
