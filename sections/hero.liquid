@@ -1,8 +1,16 @@
 <section class="hero-block">
+  {%- assign is_brightening_collection_hero = false -%}
+  {%- if template.name == 'collection' and collection and collection.handle == 'korean-brightening' -%}
+    {%- assign is_brightening_collection_hero = true -%}
+  {%- endif -%}
+
   {% if section.settings.video_url != blank %}
     <video class="hero-video-bg" autoplay muted loop playsinline>
       <source src="{{ section.settings.video_url }}" type="video/mp4">
     </video>
+  {% elsif is_brightening_collection_hero %}
+    <img src="{{ 'home-korean-brightening-bundle.jpeg' | asset_url }}" class="hero-video-bg desktop-only" alt="Korean Brightening Banner">
+    <img src="{{ 'home-korean-brightening-bundle.jpeg' | asset_url }}" class="hero-video-bg mobile-only" alt="Korean Brightening Banner">
   {% else %}
     {% if section.settings.hero_image != blank %}
       {{ section.settings.hero_image | image_url: width: 2000 | image_tag: class: 'hero-video-bg desktop-only', alt: section.settings.title }}
