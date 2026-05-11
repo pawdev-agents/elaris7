@@ -68,8 +68,10 @@
               {%- if c_handle == 'featured' -%}{%- assign pill_url = "/collections/all" -%}{%- endif -%}
               
               {%- assign is_active = false -%}
-              {%- if c_handle == 'featured' and (collection.handle == 'all' or collection.handle == 'frontpage') -%}
-                {%- assign is_active = true -%}
+              {%- if c_handle == 'featured' -%}
+                {%- if collection.handle == 'all' or collection.handle == 'frontpage' -%}
+                  {%- assign is_active = true -%}
+                {%- endif -%}
               {%- elsif c_handle == collection.handle -%}
                 {%- assign is_active = true -%}
               {%- endif -%}
