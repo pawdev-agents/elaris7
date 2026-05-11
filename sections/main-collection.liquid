@@ -212,6 +212,18 @@
              <div class="buy-button-hover" data-handle="hair-regrow-spray">BUY HAIR REGROW SPRAY - RS. 2,790</div>
            </a>
         </div>
+        <div class="card card-rhode" data-category="korean-glass-skin featured set">
+           <a href="/products/elaris-7-korean-glass-skin-bundle" class="card-link-wrapper">
+             <img src="{{ 'glassskinbundle.jpeg' | asset_url }}" class="card-hover-bg" alt="Korean Glass Skin Bundle Hover">
+             <div class="card-rhode-top"><span class="card-brand-label">bundle</span></div>
+             <div class="card-rhode-image"><img src="{{ 'glassskinbundle.jpeg' | asset_url }}" alt="Korean Glass Skin Bundle" class="product-main-img"></div>
+             <div class="card-rhode-footer">
+               <div class="card-meta"><h3 class="card-name">KOREAN GLASS SKIN BUNDLE</h3></div>
+               <span class="btn-rhode-buy-pill">BUY - RS. 6,677</span>
+             </div>
+             <div class="buy-button-hover" data-handle="elaris-7-korean-glass-skin-bundle">BUY KOREAN GLASS SKIN BUNDLE - RS. 6,677</div>
+           </a>
+        </div>
 
         {% comment %} 2. Fallback List (Featured Collection) {% endcomment %}
         {%- assign f_names = "Centella Night Cream,Tranexamic Brightening Serum,Anti Frizz Keratin Serum,Glow Serum,Glutathione Brightening Cream,Floral Blossom Hair Mist,Centella Face Wash,Anti Acne Serum ( Tea Tree Oil),Tinted Centella Sunscreen SPF 60+,Korean Brightening Cleanser,Centella Hydra Moisturizer,Glycolic Renewal Toner" | split: "," -%}
@@ -269,7 +281,7 @@
 
         {% comment %} 3. Bundle Cards — Korean Glass Skin bundle last slot on korean-glass-skin collection {% endcomment %}
         {%- assign glass_skin_bundle_product = all_products['elaris-7-korean-glass-skin-bundle'] -%}
-        <a href="{% if glass_skin_bundle_product != blank %}{{ glass_skin_bundle_product.url }}{% else %}/products/elaris-7-korean-glass-skin-bundle{% endif %}" class="card card-rhode bundle-card glass-collection-bundle-card" data-category="set" style="{% if show_korean_glass_bundle_card %}display: flex !important;{% else %}display: none;{% endif %} position: relative; background: #fff; border: 1px solid #eee; justify-content: center; align-items: center; min-height: 480px; cursor: pointer; overflow: hidden; padding: 0; text-decoration: none; color: inherit;"
+        <a href="{% if glass_skin_bundle_product != blank %}{{ glass_skin_bundle_product.url }}{% else %}/products/elaris-7-korean-glass-skin-bundle{% endif %}" class="card card-rhode bundle-card glass-collection-bundle-card" data-category="set korean-glass-skin" style="{% if show_korean_glass_bundle_card %}display: flex !important;{% else %}display: none;{% endif %} position: relative; background: #fff; border: 1px solid #eee; justify-content: center; align-items: center; min-height: 480px; cursor: pointer; overflow: hidden; padding: 0; text-decoration: none; color: inherit;"
            aria-label="{{ glass_skin_bundle_product.title | default: 'Korean Glass Skin Bundle' }}">
           <img src="{{ 'glassskinbundle.jpeg' | asset_url }}" class="bundle-card-img" alt="" style="width: 100%; height: 100%; object-fit: cover;">
           <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); padding: 18px 15px; border-top: 1px solid #eee; text-align: center;">
