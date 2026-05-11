@@ -214,35 +214,6 @@
              <div class="buy-button-hover" data-handle="hair-regrow-spray">BUY HAIR REGROW SPRAY - RS. 2,790</div>
            </a>
         </div>
-        <!-- BUNDLE_CARD_MARKER -->
-        {%- assign main_glass_bundle_product = all_products['elaris-7-korean-glass-skin-bundle'] -%}
-        {%- assign main_glass_bundle_url = '/products/elaris-7-korean-glass-skin-bundle' -%}
-        {%- if main_glass_bundle_product != blank -%}
-          {%- assign main_glass_bundle_url = main_glass_bundle_product.url -%}
-        {%- endif -%}
-        <div class="card card-rhode" data-category="korean-glass-skin featured set">
-           <a href="{{ main_glass_bundle_url }}" class="card-link-wrapper">
-             {%- if main_glass_bundle_product != blank and main_glass_bundle_product.featured_image != blank -%}
-               <img src="{{ main_glass_bundle_product.featured_image | image_url: width: 1200 }}" class="card-hover-bg" alt="Korean Glass Skin Bundle Hover">
-             {%- else -%}
-               <img src="{{ 'glassskinbundle.jpeg' | asset_url }}" class="card-hover-bg" alt="Korean Glass Skin Bundle Hover">
-             {%- endif -%}
-             <div class="card-rhode-top"><span class="card-brand-label">bundle</span></div>
-             <div class="card-rhode-image">
-               {%- if main_glass_bundle_product != blank and main_glass_bundle_product.featured_image != blank -%}
-                 <img src="{{ main_glass_bundle_product.featured_image | image_url: width: 1200 }}" alt="Korean Glass Skin Bundle" class="product-main-img">
-               {%- else -%}
-                 <img src="{{ 'glassskinbundle.jpeg' | asset_url }}" alt="Korean Glass Skin Bundle" class="product-main-img">
-               {%- endif -%}
-             </div>
-             <div class="card-rhode-footer">
-               <div class="card-meta"><h3 class="card-name">KOREAN GLASS SKIN BUNDLE</h3></div>
-               <span class="btn-rhode-buy-pill">BUY - RS. 6,677</span>
-             </div>
-             <div class="buy-button-hover" data-handle="elaris-7-korean-glass-skin-bundle">BUY KOREAN GLASS SKIN BUNDLE - RS. 6,677</div>
-           </a>
-        </div>
-
         {% comment %} 2. Fallback List (Featured Collection) {% endcomment %}
         {%- assign f_names = "Centella Night Cream,Tranexamic Brightening Serum,Anti Frizz Keratin Serum,Glow Serum,Glutathione Brightening Cream,Floral Blossom Hair Mist,Centella Face Wash,Anti Acne Serum ( Tea Tree Oil),Tinted Centella Sunscreen SPF 60+,Korean Brightening Cleanser,Centella Hydra Moisturizer,Glycolic Renewal Toner" | split: "," -%}
         {%- assign f_handles = "night-cream,tranexamic-serum,anti-frizz-keratin-serum,e7-korean-glass-skin-centella-sunscreen-spf50-copy,glutathione-cream,floral-blossom-hair-mist,e7-korean-glass-skin-centella-night-cream-copy,anti-acne,e7-korean-glass-skin-centella-face-wash-copy,renewal-cleanser,centella-moisturizer,renewal-toner" | split: "," -%}
