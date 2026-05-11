@@ -30,7 +30,7 @@
       {% endfor %}
 
       {%- assign bright_bundle = all_products['elaris-7-korean-brightening-bundle'] -%}
-      <div class="card card-rhode" onclick="window.location.href='/products/elaris-7-korean-brightening-bundle'">
+      <a href="/products/elaris-7-korean-brightening-bundle" class="card card-rhode brightening-bundle-card" data-category="korean-brightening set bundle">
         <div class="card-image-wrapper">
           {% if bright_bundle != blank and bright_bundle.featured_image != blank %}
             <img src="{{ bright_bundle.featured_image | image_url: width: 900 }}" class="card-img" alt="Korean Brightening Bundle">
@@ -44,7 +44,7 @@
             BUY - RS. 5,392
           </div>
         </div>
-      </div>
+      </a>
     </div>
   </div>
 </div>
