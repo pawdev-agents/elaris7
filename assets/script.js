@@ -291,13 +291,19 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      // Korean Glass Skin collection URL: always show appended Glass Skin bundle card
-      if (
-        onKoreanGlassSkinCollection &&
-        item.classList &&
-        item.classList.contains('glass-collection-bundle-card')
-      ) {
-        matches = true;
+      // Korean Glass Skin collection URL: always show Glass Skin bundle (any card linking to that PDP)
+      if (onKoreanGlassSkinCollection) {
+        const directHref = item.getAttribute ? (item.getAttribute('href') || '') : '';
+        const nestedBundleLink = item.querySelector
+          ? item.querySelector('a[href*="elaris-7-korean-glass-skin-bundle"]')
+          : null;
+        if (
+          (item.classList && item.classList.contains('glass-collection-bundle-card')) ||
+          (directHref && directHref.includes('elaris-7-korean-glass-skin-bundle')) ||
+          nestedBundleLink
+        ) {
+          matches = true;
+        }
       }
 
       if (matches) {
@@ -340,16 +346,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initial Sync
   setTimeout(() => {
-    let initialCat = '';
-    
-    // 1. Try to get category from URL path if on a collections page
     const path = window.location.pathname;
-    if (path.includes('/collections/')) {
-       const parts = path.split('/');
-       const lastPart = parts[parts.length - 1] || parts[parts.length - 2]; // handle trailing slash
-       if (lastPart && lastPart !== 'all' && lastPart !== 'collections') {
-         initialCat = lastPart;
-       }
+    const slugPm = path.match(/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?collections\/([^/?]+)/i);
+    let initialCat = '';
+
+    // 1. Prefer collection handle from URL (handles locales, trailing slashes, avoids wrong "featured" fallback)
+    if (slugPm && slugPm[1] && slugPm[1] !== 'all' && slugPm[1] !== 'collections') {
+      initialCat = slugPm[1];
     }
 
     // 2. Fallback to active tab if URL didn't provide a specific handle
@@ -359,13 +362,12 @@ document.addEventListener('DOMContentLoaded', () => {
          initialCat = activeTab.getAttribute('data-category') || activeTab.textContent.trim();
       }
     }
-    
+
     // 3. Final default
     if (!initialCat) initialCat = 'featured';
 
     applyFilter(initialCat, false);
 
-    const slugPm = path.match(/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?collections\/([^/?]+)/i);
     if (slugPm && slugPm[1] === 'korean-glass-skin') {
       document.querySelectorAll('.glass-collection-bundle-card').forEach((el) => {
         el.style.setProperty('display', 'flex', 'important');
