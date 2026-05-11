@@ -10,9 +10,12 @@
   {%- assign is_sunscreen = true -%}
 {%- endif -%}
 
-{%- if (title_up contains 'FACE WASH' or title_up contains 'CLEANSER' or handle_down contains 'night-cream-copy') and is_sunscreen == false -%}
-  {%- assign is_face_wash = true -%}
-{%- elsif handle_down == 'night-cream' or title_up contains 'NIGHT CREAM' -%}
+{%- if is_sunscreen == false -%}
+  {%- if title_up contains 'FACE WASH' or title_up contains 'CLEANSER' or handle_down contains 'night-cream-copy' -%}
+    {%- assign is_face_wash = true -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if handle_down == 'night-cream' or title_up contains 'NIGHT CREAM' -%}
   {%- assign is_night_cream = true -%}
 {%- endif -%}
 
