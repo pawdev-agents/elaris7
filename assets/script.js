@@ -247,6 +247,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const pathMatch = (window.location.pathname || '').match(/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?collections\/([^/?]+)/i);
     const collectionSlugFromUrl = pathMatch ? pathMatch[1] : '';
     const onKoreanGlassSkinCollection = collectionSlugFromUrl === 'korean-glass-skin';
+    const onKoreanBrighteningCollection = collectionSlugFromUrl === 'korean-brightening';
 
     filterableItems.forEach(item => {
       const itemCatStr = (item.getAttribute('data-category') || '').toLowerCase();
@@ -301,6 +302,19 @@ document.addEventListener('DOMContentLoaded', () => {
           (item.classList && item.classList.contains('glass-collection-bundle-card')) ||
           (directHref && directHref.includes('elaris-7-korean-glass-skin-bundle')) ||
           nestedBundleLink
+        ) {
+          matches = true;
+        }
+      }
+      // Korean Brightening collection URL: always show Brightening bundle card
+      if (onKoreanBrighteningCollection) {
+        const directHref = item.getAttribute ? (item.getAttribute('href') || '') : '';
+        const nestedBrightBundleLink = item.querySelector
+          ? item.querySelector('a[href*="elaris-7-korean-brightening-bundle"]')
+          : null;
+        if (
+          (directHref && directHref.includes('elaris-7-korean-brightening-bundle')) ||
+          nestedBrightBundleLink
         ) {
           matches = true;
         }
