@@ -1,11 +1,25 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "hero",
       "settings": {
         "title": "Korean Brightening",
-        "btn_text": "all collections",
-        "hero_image": "shopify://shop_images/Artboard_4-100_jpg.jpg"
+        "btn_text": "VIEW PRODUCTS",
+        "btn_link": "",
+        "hero_image": "shopify://shop_images/Artboard_4-100_jpg.jpg",
+        "hero_image_mobile": "shopify://shop_images/Artboard_71-100_jpg.jpg",
+        "video_url": "",
+        "menu_left": "",
+        "logo_svg": ""
       }
     },
     "nav": {
