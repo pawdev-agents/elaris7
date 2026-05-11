@@ -400,6 +400,15 @@ document.addEventListener('DOMContentLoaded', () => {
     heroSection.style.display = 'none';
   })();
 
+  // Homepage mobile: keep top banner, hide lower hero banner
+  (() => {
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    const isHome = /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?$/.test(window.location.pathname || '');
+    if (!isMobile || !isHome) return;
+    const heroSection = document.querySelector('.hero-block');
+    if (heroSection) heroSection.style.display = 'none';
+  })();
+
 
   // --- BACK BUTTON RESET ---
   // Ensuring the "Add to Bag" button resets when navigating back
