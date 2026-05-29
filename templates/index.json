@@ -22,6 +22,7 @@
         },
         "slide2": {
           "type": "banner",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Artboard_71-100_jpg.jpg",
             "title": "",
@@ -40,6 +41,7 @@
     },
     "hero": {
       "type": "hero",
+      "disabled": true,
       "settings": {
         "title": "E7's all-over glass skin look.",
         "btn_text": "THE SETS",
@@ -336,7 +338,7 @@
     "social_grid": {
       "type": "social-grid",
       "settings": {
-        "title": "elaris7 + you",
+        "title": "Elaris7 + You",
         "button_link": "",
         "image_1": "shopify://shop_images/moisturizer_1-100_jpg.jpg",
         "image_2": "shopify://shop_images/moisturizer-100.jpg_2.jpg",
