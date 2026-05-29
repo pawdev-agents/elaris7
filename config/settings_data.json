@@ -9,6 +9,21 @@
  */
 {
   "current": {
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {
+          "announcement_text": "BUY 1 GET 1 FREE"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "branding_text": "Elaris7"
+        }
+      }
+    },
+    "content_for_index": [],
     "blocks": {
       "21474836472147483647": {
         "type": "shopify://apps/ecomposer-landing-page-builder/blocks/app-embed/a0fc26e1-7741-4773-8b27-39389b4fb4a0",
