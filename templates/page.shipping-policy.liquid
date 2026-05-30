@@ -1,0 +1,53 @@
+{%- comment -%}
+  Template: shipping-policy
+  Shopify Admin → Pages → Shipping policy → Template → "shipping-policy"
+  Page handle: shipping-policy (URL: /pages/shipping-policy)
+{%- endcomment -%}
+
+{%- capture policy_body -%}
+  <div class="elaris-legal-page__section">
+    <h2>Where We Ship</h2>
+    <p>We currently deliver all across Pakistan.</p>
+    <p>International delivery is coming soon — stay tuned!</p>
+  </div>
+
+  <div class="elaris-legal-page__section">
+    <h2>Processing Time</h2>
+    <p>All orders are processed within 1–2 business days (Monday to Saturday).</p>
+    <p>You'll receive a confirmation email or WhatsApp message once your order is on its way.</p>
+  </div>
+
+  <div class="elaris-legal-page__section">
+    <h2>Estimated Delivery Time</h2>
+    <ul>
+      <li><strong>Major Cities:</strong> 2–4 working days</li>
+      <li><strong>Other Areas:</strong> 3–7 working days</li>
+    </ul>
+    <p>Please note: Unforeseen delays (weather, public holidays, or courier load) may affect delivery timelines, but we'll always keep you informed.</p>
+  </div>
+
+  <div class="elaris-legal-page__section">
+    <h2>Shipping Charges</h2>
+    <ul>
+      <li>Free delivery on skincare bundles</li>
+      <li>Flat rate for individual products — calculated and shown at checkout</li>
+    </ul>
+  </div>
+
+  <div class="elaris-legal-page__section">
+    <h2>Order Tracking</h2>
+    <p>Once shipped, you'll receive a tracking link via SMS or email.</p>
+    <p>You can also track your order anytime using the "Order Tracking" option in the menu on our website.</p>
+    <p><strong>Need help?</strong> Just WhatsApp us at <a href="https://wa.me/923291934583" target="_blank" rel="noopener noreferrer">+92 329 1934583</a> — we're happy to assist you.</p>
+  </div>
+
+  <div class="elaris-legal-page__section elaris-legal-page__closing">
+    <p>Your glow matters. Every package is sent with care, dua, and dedication — delivered from our care to your confidence.</p>
+  </div>
+{%- endcapture -%}
+
+{% render 'elaris-legal-page',
+  title: 'Shipping Policy',
+  intro: "At Elaris7, we believe your glow should never have to wait. That's why we aim to deliver your skincare essentials with care, speed, and transparency.",
+  content: policy_body
+%}
