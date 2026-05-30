@@ -1,0 +1,31 @@
+{%- comment -%}
+  Template: find-us-on-social
+  URL: /pages/find-us-on-social
+{%- endcomment -%}
+
+{%- capture page_body -%}
+  <div class="elaris-social-hub">
+    <a class="elaris-social-hub__card" href="https://www.instagram.com/iibdaeielaris7?igsh=MXh4YzNhN3hrd2lmOA==" target="_blank" rel="noopener noreferrer">
+      <span class="elaris-social-hub__name">Instagram</span>
+      <span class="elaris-social-hub__handle">@iibdaeielaris7</span>
+    </a>
+    <a class="elaris-social-hub__card" href="https://www.youtube.com/@Iibdaeielaris7" target="_blank" rel="noopener noreferrer">
+      <span class="elaris-social-hub__name">Youtube</span>
+      <span class="elaris-social-hub__handle">@Iibdaeielaris7</span>
+    </a>
+    <a class="elaris-social-hub__card" href="https://www.facebook.com/profile.php?id=61590597772896" target="_blank" rel="noopener noreferrer">
+      <span class="elaris-social-hub__name">Facebook</span>
+      <span class="elaris-social-hub__handle">Elaris7</span>
+    </a>
+    <a class="elaris-social-hub__card" href="https://www.tiktok.com/@iibdaei_elaris7" target="_blank" rel="noopener noreferrer">
+      <span class="elaris-social-hub__name">TikTok</span>
+      <span class="elaris-social-hub__handle">@iibdaei_elaris7</span>
+    </a>
+  </div>
+{%- endcapture -%}
+
+{% render 'elaris-legal-page',
+  title: 'Find Us on Social',
+  intro: "Join the Elaris7 community for skincare tips, new launches, behind-the-scenes moments, and real glow stories. Follow us on your favourite platform — we would love to connect with you.",
+  content: page_body
+%}
