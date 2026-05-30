@@ -1,0 +1,38 @@
+{%- comment -%}
+  PASTE INTO SHOPIFY ADMIN:
+  Settings → Notifications → Customer notifications → Order confirmation → Edit code
+
+  Add this block AFTER the line:
+  "We're getting your order ready to be shipped..."
+
+  NOTE: Tracking ID is usually added when you fulfill the order in admin.
+  If not fulfilled yet, customer sees order status link + message below.
+  When you fulfill with tracking, also customize Shipping confirmation (see shipping-confirmation-tracking.liquid).
+{%- endcomment -%}
+
+<table class="row section">
+  <tr>
+    <td class="section__cell">
+      <h3>Order tracking</h3>
+      <p>
+        Track your order anytime on our order status page:<br>
+        <a href="{{ order_status_url }}">{{ order_status_url }}</a>
+      </p>
+      {% if fulfillment.tracking_numbers.size > 0 %}
+        {% for tracking_number in fulfillment.tracking_numbers %}
+          <p><strong>Tracking ID:</strong> {{ tracking_number }}</p>
+        {% endfor %}
+        {% if fulfillment.tracking_url %}
+          <p><a href="{{ fulfillment.tracking_url }}" class="button">Track shipment</a></p>
+        {% endif %}
+      {% else %}
+        <p style="color:#666;font-size:14px;">
+          Your tracking ID will be sent by email and WhatsApp once your order is dispatched (usually within 1–2 business days).
+        </p>
+      {% endif %}
+      <p style="color:#666;font-size:14px;margin-top:12px;">
+        Questions? Email <a href="mailto:iibdaeielaris7@gmail.com">iibdaeielaris7@gmail.com</a> or WhatsApp 03291934583.
+      </p>
+    </td>
+  </tr>
+</table>

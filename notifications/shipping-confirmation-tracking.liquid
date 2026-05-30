@@ -1,0 +1,34 @@
+{%- comment -%}
+  PASTE INTO SHOPIFY ADMIN:
+  Settings → Notifications → Customer notifications → Shipping confirmation → Edit code
+
+  Add this block near the top (after "Your order is on the way" or similar heading).
+
+  IMPORTANT: When fulfilling orders in Shopify admin, always:
+  1. Add Tracking number
+  2. Check "Send notification to customer"
+{%- endcomment -%}
+
+<table class="row section">
+  <tr>
+    <td class="section__cell">
+      <h3>Your tracking ID</h3>
+      {% if fulfillment.tracking_numbers.size > 0 %}
+        {% for tracking_number in fulfillment.tracking_numbers %}
+          <p style="font-size:16px;"><strong>Tracking ID:</strong> {{ tracking_number }}</p>
+        {% endfor %}
+        {% if fulfillment.tracking_company %}
+          <p><strong>Carrier:</strong> {{ fulfillment.tracking_company }}</p>
+        {% endif %}
+        {% if fulfillment.tracking_url %}
+          <p style="margin-top:16px;">
+            <a href="{{ fulfillment.tracking_url }}" class="button">Track your package</a>
+          </p>
+        {% endif %}
+      {% else %}
+        <p>Your tracking details will be updated shortly. You can also check:</p>
+        <p><a href="{{ order_status_url }}">{{ order_status_url }}</a></p>
+      {% endif %}
+    </td>
+  </tr>
+</table>

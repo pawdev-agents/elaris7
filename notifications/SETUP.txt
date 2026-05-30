@@ -1,0 +1,25 @@
+Shopify order emails are edited in Admin (not in the theme GitHub repo).
+
+SETUP STEPS
+===========
+
+1. Order confirmation (email right after checkout)
+   Admin → Settings → Notifications → Order confirmation → Edit code
+   Paste contents from: notifications/order-confirmation-tracking.liquid
+   Place after the "We're getting your order ready..." paragraph.
+
+2. Shipping confirmation (email when you fulfill + add tracking)
+   Admin → Settings → Notifications → Shipping confirmation → Edit code
+   Paste contents from: notifications/shipping-confirmation-tracking.liquid
+
+3. When fulfilling each order
+   Admin → Orders → Fulfill → enter Tracking number → enable "Send notification to customer"
+
+WHY TWO EMAILS?
+===============
+- Order confirmation = sent immediately (tracking usually not ready yet).
+- Shipping confirmation = sent when you add tracking ID at fulfillment (customer gets the actual tracking number).
+
+TEST
+====
+Place a test order → fulfill with a sample tracking number → confirm both emails.
