@@ -1,6 +1,6 @@
 <footer class="site-footer-rhode">
   <a href="{{ routes.root_url }}" class="footer-logo-massive" style="text-decoration: none; display: block; text-align: center;">
-    <h1 class="logo-text-giant">elaris7</h1>
+    <h1 class="logo-text-giant">Elaris7</h1>
   </a>
 
   <div class="footer-main-grid">
@@ -14,6 +14,27 @@
       </form>
 
       <p class="newsletter-disclaimer">By signing up, you agree to our <a href="/pages/privacy-policy">Privacy Policy</a>*.</p>
+    </div>
+
+    <div class="footer-column footer-shop-column">
+      <h4>SHOP</h4>
+      <ul>
+        <li><a href="/products/night-cream">Centella Night Cream</a></li>
+        <li><a href="/products/tranexamic-serum">Tranexamic Brightening Serum</a></li>
+        <li><a href="/products/anti-frizz-keratin-serum">Anti Frizz Keratin Serum</a></li>
+        <li><a href="/products/e7-korean-glass-skin-centella-sunscreen-spf50-copy">Centella Serum</a></li>
+        <li><a href="/products/glutathione-cream">Glutathione Cream</a></li>
+        <li><a href="/products/floral-blossom-hair-mist">Floral Blossom Hair Mist</a></li>
+        <li><a href="/products/e7-korean-glass-skin-centella-night-cream-copy">Centella Face Wash</a></li>
+        <li><a href="/products/anti-acne">Anti Acne</a></li>
+        <li><a href="/products/e7-korean-glass-skin-centella-face-wash-copy">Centella Sunscreen SPF60+</a></li>
+        <li><a href="/products/renewal-cleanser">Gel Cleanser</a></li>
+        <li><a href="/products/centella-moisturizer">Centella Moisturizer</a></li>
+        <li><a href="/products/renewal-toner">Renewal Toner</a></li>
+        <li><a href="/products/oil-to-foam-cleanser">Oil to Foam Cleanser</a></li>
+        <li><a href="/products/skin-refining-toner">Skin Refining Toner</a></li>
+        <li><a href="/products/hair-regrow-spray">Hair Regrowth Spray</a></li>
+      </ul>
     </div>
 
     <div class="footer-column">
@@ -62,3 +83,43 @@
     &copy; {{ 'now' | date: '%Y' }} ELARIS7. ALL RIGHTS RESERVED.
   </div>
 </footer>
+
+<style>
+  .site-footer-rhode .logo-text-giant {
+    text-transform: none;
+  }
+
+  .site-footer-rhode .footer-main-grid {
+    grid-template-columns: 1.4fr 1.3fr 1fr 1fr;
+  }
+
+  .site-footer-rhode .footer-shop-column ul li a {
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+
+  @media (max-width: 1024px) {
+    .site-footer-rhode .footer-main-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .site-footer-rhode .newsletter-column {
+      grid-column: span 2;
+    }
+
+    .site-footer-rhode .footer-shop-column {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .site-footer-rhode .footer-main-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .site-footer-rhode .newsletter-column,
+    .site-footer-rhode .footer-shop-column {
+      grid-column: span 1;
+    }
+  }
+</style>
