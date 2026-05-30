@@ -1,0 +1,48 @@
+{%- comment -%}
+  Template: about
+  Header link: ABOUT → /pages/about
+{%- endcomment -%}
+
+{%- capture page_body -%}
+  <div class="elaris-about-page__section">
+    <h2>Welcome to Elaris7</h2>
+    <p>Elaris7 is a Pakistani skincare and hair-care brand built on one idea: your glow should feel natural, earned, and aligned with who you are. We combine Korean glass-skin science with gentle, halal, and faith-conscious formulations — so every routine feels like care, not compromise.</p>
+  </div>
+
+  <div class="elaris-about-page__section">
+    <h2>What We Do</h2>
+    <p>From Centella-powered hydration to brightening serums, night creams, sunscreens, and hair essentials, we create products for real life — busy mornings, long days, and the quiet moments when you take time for yourself.</p>
+    <ul>
+      <li><strong>Korean Glass Skin</strong> — deep hydration, barrier support, luminous finish</li>
+      <li><strong>Korean Brightening</strong> — even tone, clarity, and confidence</li>
+      <li><strong>Hair Care</strong> — smooth, fresh, and healthy-looking hair</li>
+      <li><strong>Targeted Solutions</strong> — anti-acne, renewal, and daily protection</li>
+    </ul>
+  </div>
+
+  <div class="elaris-about-page__section">
+    <h2>Our Promise</h2>
+    <p>Every product is developed with intention. We prioritise textures you will actually use, ingredients you can trust, and results you can see over time — never overnight hype, always honest care.</p>
+    <p>We believe beauty is a journey of care, confidence, and conscious choices. That is the heart of Elaris7.</p>
+  </div>
+
+  <div class="elaris-about-page__section">
+    <h2>Built on Values</h2>
+    <p>Halal-conscious formulas. Sunnah-inspired ingredients like honey alongside modern actives. Responsible sourcing and packaging where we can do better. And a team that treats every order with care, dua, and dedication.</p>
+  </div>
+
+  <div class="elaris-about-page__section elaris-about-page__cta">
+    <h2>Go Deeper</h2>
+    <p>Want to know more about our story, mission, and how we innovate?</p>
+    <p class="elaris-about-page__actions">
+      <a href="/pages/discover-who-we-are" class="elaris-about-page__btn">Discover Who We Are</a>
+      <a href="/collections/all" class="elaris-about-page__btn elaris-about-page__btn--outline">Shop Now</a>
+    </p>
+  </div>
+{%- endcapture -%}
+
+{% render 'elaris-legal-page',
+  title: 'About Elaris7',
+  intro: "We are here to help you glow with skincare and hair care that respects your skin, your values, and your everyday rhythm.",
+  content: page_body
+%}
