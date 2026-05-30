@@ -1,0 +1,85 @@
+{%- comment -%}
+  Template: terms-of-service
+  Shopify Admin → Pages → Terms of service → Template → "terms-of-service"
+  Page handle: terms-of-service (URL: /pages/terms-of-service)
+{%- endcomment -%}
+
+{%- capture policy_body -%}
+  <div class="elaris-legal-page__section">
+    <h2>1. Overview</h2>
+    <p>Elaris7 is owned and operated under Elaris7 Enterprises. These terms apply to all users of our website, including browsers, customers, and contributors of content. We kindly ask that you read them carefully before engaging with our site or making a purchase.</p>
+  </div>
+
+  <div class="elaris-legal-page__section">
+    <h2>2. Products &amp; Services</h2>
+    <p>We aim to provide high-quality, skin-loving products rooted in natural, halal, and blessed ingredients. While we take every step to ensure our products perform as described, skincare results may vary due to individual skin types and conditions.</p>
+    <p>For best results, follow product instructions and perform a patch test prior to full use.</p>
+  </div>
+
+  <div class="elaris-legal-page__section">
+    <h2>3. Pricing &amp; Availability</h2>
+    <p>All prices are listed in Pakistani Rupees (PKR) and are subject to change without notice. We reserve the right to update or discontinue products without prior notice. In case a product is unavailable after you place an order, we will contact you promptly with options.</p>
+  </div>
+
+  <div class="elaris-legal-page__section">
+    <h2>4. Order Confirmation</h2>
+    <p>Once your order is placed, you will receive a confirmation email or message. This is not a binding acceptance but a confirmation that we have received your request. Acceptance is finalized once your order is dispatched.</p>
+  </div>
+
+  <div class="elaris-legal-page__section">
+    <h2>5. Payment</h2>
+    <p>We currently accept various forms of payment including bank transfers, mobile wallets, and cash on delivery (COD). All payments must be completed and verified before shipment is processed.</p>
+  </div>
+
+  <div class="elaris-legal-page__section">
+    <h2>6. Delivery</h2>
+    <p>Orders are delivered throughout Pakistan via trusted courier partners. Estimated delivery times range between 2–7 business days. Delays due to weather, political unrest, or other unforeseen issues are not within our control, but we'll do our best to update you at every step.</p>
+  </div>
+
+  <div class="elaris-legal-page__section">
+    <h2>7. Returns &amp; Refunds</h2>
+    <p>We stand by the quality of our products. If you're not satisfied, please refer to our Return &amp; Refund Policy for detailed instructions. We offer returns for unused and unopened products, and consider returns on used items in case of genuine concerns.</p>
+  </div>
+
+  <div class="elaris-legal-page__section">
+    <h2>8. Intellectual Property</h2>
+    <p>All content on this website — including text, visuals, logos, packaging design, and product names — is the intellectual property of Elaris7. Use of our content without permission is not allowed.</p>
+  </div>
+
+  <div class="elaris-legal-page__section">
+    <h2>9. User Conduct</h2>
+    <p>We expect respectful behavior from all site visitors. Any misuse of our website, including fraudulent activity, spam, or harmful actions, may result in a ban or legal action.</p>
+  </div>
+
+  <div class="elaris-legal-page__section">
+    <h2>10. Third-Party Tools &amp; Links</h2>
+    <p>Our site may contain third-party tools, tracking software (e.g., Google Analytics), or links that help us improve user experience. We are not responsible for any third-party content, practices, or privacy policies once you leave our site.</p>
+  </div>
+
+  <div class="elaris-legal-page__section">
+    <h2>11. Limitation of Liability</h2>
+    <p>Elaris7 is not liable for any allergic reactions, misuse of products, or indirect damages arising from the use of our products or website. Always consult with a dermatologist if unsure about any skincare product.</p>
+  </div>
+
+  <div class="elaris-legal-page__section">
+    <h2>12. Changes to Terms</h2>
+    <p>We reserve the right to update these Terms &amp; Conditions at any time. The latest version will always be available here and will include the date of the most recent update.</p>
+    <p class="elaris-legal-page__updated"><strong>Last Updated:</strong> July 2025</p>
+  </div>
+
+  <div class="elaris-legal-page__section elaris-legal-page__closing">
+    <h2>Your Trust, Our Promise</h2>
+    <p>We're here not just to sell skincare, but to build lasting trust. If you ever feel confused or concerned about anything in these terms, don't hesitate to reach out.</p>
+    <ul class="elaris-legal-page__contact">
+      <li>Email: <a href="mailto:elaris7official@gmail.com">elaris7official@gmail.com</a></li>
+      <li>WhatsApp: <a href="https://wa.me/923291934583" target="_blank" rel="noopener noreferrer">+92 329 1934583</a></li>
+    </ul>
+    <p>Let's walk this skincare journey together — with care, clarity, and connection.</p>
+  </div>
+{%- endcapture -%}
+
+{% render 'elaris-legal-page',
+  title: 'Terms of Service',
+  intro: "Welcome to Elaris7! By visiting our website, placing an order, or interacting with our brand, you agree to the following terms and conditions. These terms are designed to ensure transparency, mutual respect, and a smooth experience for both of us — because your trust means everything.",
+  content: policy_body
+%}
