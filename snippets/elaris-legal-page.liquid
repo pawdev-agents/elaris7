@@ -1,0 +1,18 @@
+{%- comment -%}
+  Shared layout for policy / legal / info pages.
+  Pass `intro` and/or `content` (HTML string).
+{%- endcomment -%}
+
+<section class="elaris-legal-page">
+  <div class="elaris-legal-page__inner">
+    <h1 class="elaris-legal-page__title">{{ title | default: page.title | escape }}</h1>
+
+    {%- if intro != blank -%}
+      <p class="elaris-legal-page__intro">{{ intro }}</p>
+    {%- endif -%}
+
+    <div class="elaris-legal-page__content">
+      {{ content }}
+    </div>
+  </div>
+</section>

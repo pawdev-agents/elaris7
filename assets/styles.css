@@ -2212,4 +2212,132 @@ a { color: inherit; text-decoration: none; }
   color: #000;
 }
 
+/* Policy / legal pages (page.privacy-policy, page.terms, etc.) */
+.elaris-legal-page {
+  background-color: #f2f2ef;
+  padding: 48px 24px 96px;
+}
+
+.elaris-legal-page__inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.elaris-legal-page__title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: #000;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 24px;
+  text-transform: capitalize;
+}
+
+.elaris-legal-page__intro {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #333;
+  margin-bottom: 40px;
+}
+
+.elaris-legal-page__content {
+  color: #333;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.elaris-legal-page__section {
+  margin-bottom: 36px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.elaris-legal-page__section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.elaris-legal-page__section h2 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #000;
+  margin-bottom: 14px;
+  letter-spacing: 0.02em;
+}
+
+.elaris-legal-page__section p {
+  margin-bottom: 12px;
+}
+
+.elaris-legal-page__section p:last-child {
+  margin-bottom: 0;
+}
+
+.elaris-legal-page__section ul {
+  margin: 12px 0 16px 1.25rem;
+  padding: 0;
+}
+
+.elaris-legal-page__section li {
+  margin-bottom: 8px;
+}
+
+.elaris-legal-page__section a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.elaris-legal-page__section a:hover {
+  opacity: 0.65;
+}
+
+.elaris-legal-page__updated {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #5b5a53;
+}
+
+.elaris-legal-page__closing h2 {
+  font-size: 1.15rem;
+}
+
+.elaris-legal-page__contact {
+  list-style: none;
+  margin: 16px 0 20px;
+  padding: 0;
+}
+
+.elaris-legal-page__contact li {
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.elaris-legal-page__rte h2,
+.elaris-legal-page__rte h3 {
+  font-weight: 800;
+  color: #000;
+  margin: 28px 0 12px;
+}
+
+.elaris-legal-page__rte p {
+  margin-bottom: 12px;
+}
+
+.elaris-legal-page__rte ul,
+.elaris-legal-page__rte ol {
+  margin: 12px 0 16px 1.25rem;
+}
+
+@media (max-width: 749px) {
+  .elaris-legal-page {
+    padding: 32px 20px 72px;
+  }
+
+  .elaris-legal-page__intro {
+    font-size: 1rem;
+    margin-bottom: 32px;
+  }
+}
+
 /* --- END CUSTOM OVERRIDES --- */

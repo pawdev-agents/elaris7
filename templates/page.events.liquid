@@ -1,0 +1,16 @@
+{%- comment -%}
+  Template: events
+  For Events page (footer: /pages/events)
+{%- endcomment -%}
+
+{%- capture policy_body -%}
+  <div class="elaris-legal-page__rte rte">
+    {{ page.content }}
+  </div>
+{%- endcapture -%}
+
+{% render 'elaris-legal-page',
+  title: page.title,
+  intro: blank,
+  content: policy_body
+%}
