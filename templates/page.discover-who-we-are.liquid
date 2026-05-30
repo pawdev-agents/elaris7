@@ -1,0 +1,56 @@
+{%- comment -%}
+  Template: discover-who-we-are
+  Shopify Admin → Pages → Discover Who We Are → Template → "discover-who-we-are"
+  Page handle: discover-who-we-are (URL: /pages/discover-who-we-are)
+{%- endcomment -%}
+
+{%- capture about_body -%}
+  <div class="elaris-about-page__section">
+    <h2>Our Story</h2>
+    <p>Elaris7 was born from a simple belief: skincare should feel honest, gentle, and deeply personal. We saw a gap between harsh routines and empty promises — and chose to build something better. A brand where Korean glass-skin science meets faith-conscious care, where every formula is chosen with intention, and where your glow is never rushed, only nurtured.</p>
+    <p>From our home in Pakistan to customers across the country, we create products that honour both tradition and innovation — because real beauty grows when you care for your skin and your values together.</p>
+  </div>
+
+  <div class="elaris-about-page__section">
+    <h2>Mission</h2>
+    <p>Our mission is to empower your natural beauty through gentle, halal, and faith-conscious skincare. Every product is designed to nurture confidence, radiance, and well-being, so your skin reflects the care and attention it truly deserves.</p>
+    <p>We do not chase trends for their own sake. We formulate with purpose — to soothe, brighten, hydrate, and protect — so you can step into each day feeling comfortable in your own skin.</p>
+  </div>
+
+  <div class="elaris-about-page__section">
+    <h2>Innovation</h2>
+    <p>We blend the wisdom of Korean skincare with Sunnah-inspired ingredients. Our formulas harness trusted actives like Centella Asiatica, tranexamic acid, glutathione, and nourishing botanical oils — combined with time-honoured ingredients such as honey — to support luminous, glass-like skin.</p>
+    <p>Each product is developed for real results: hydration that lasts, textures that absorb beautifully, and routines that feel simple enough to sustain. Science-led, tradition-rooted, made for modern life.</p>
+  </div>
+
+  <div class="elaris-about-page__section">
+    <h2>Sustainability</h2>
+    <p>We care for your skin and the planet. From thoughtful packaging to responsibly sourced ingredients, every Elaris7 product is designed to minimise waste and maximise effectiveness.</p>
+    <p>Clean, conscious, and sustainable — beauty you can feel good about, today and for the long term.</p>
+  </div>
+
+  <div class="elaris-about-page__section">
+    <h2>What We Stand For</h2>
+    <ul>
+      <li><strong>Halal &amp; faith-conscious</strong> — formulations aligned with values you can trust</li>
+      <li><strong>Korean glass-skin philosophy</strong> — hydration, barrier support, and a healthy glow</li>
+      <li><strong>Transparency</strong> — clear ingredients, honest claims, and open communication</li>
+      <li><strong>Community</strong> — skincare as care, not pressure; every order sent with dedication</li>
+    </ul>
+  </div>
+
+  <div class="elaris-about-page__section elaris-about-page__cta">
+    <h2>Join the Journey</h2>
+    <p>Whether you are beginning your glass-skin routine, targeting brightening concerns, or caring for hair with the same intention — Elaris7 is here to walk with you.</p>
+    <p class="elaris-about-page__actions">
+      <a href="/collections/all" class="elaris-about-page__btn">Shop Elaris7</a>
+      <a href="/pages/contact-us" class="elaris-about-page__btn elaris-about-page__btn--outline">Contact Us</a>
+    </p>
+  </div>
+{%- endcapture -%}
+
+{% render 'elaris-legal-page',
+  title: 'Discover Who We Are',
+  intro: "At Elaris7, we believe beauty is a journey of care, confidence, and conscious choices — blending Sunnah wisdom with modern skincare to help you glow from the inside out.",
+  content: about_body
+%}
