@@ -1,0 +1,44 @@
+{%- comment -%}
+  Template: contact-us
+  Shopify Admin → Pages → Contact-us → Template → "contact-us"
+  Page handle: contact-us (URL: /pages/contact-us)
+{%- endcomment -%}
+
+{%- capture policy_body -%}
+  <div class="elaris-legal-page__section">
+    <h2>Email Support</h2>
+    <p>
+      <a href="mailto:iibdaeielaris7@gmail.com">iibdaeielaris7@gmail.com</a><br>
+      <span class="elaris-legal-page__muted">For order inquiries, product questions, or general support</span>
+    </p>
+  </div>
+
+  <div class="elaris-legal-page__section">
+    <h2>WhatsApp Support</h2>
+    <p>
+      <a href="https://wa.me/923291934583" target="_blank" rel="noopener noreferrer">03291934583</a><br>
+      <span class="elaris-legal-page__muted">Quick replies, friendly help — because skincare should never feel stressful</span>
+    </p>
+  </div>
+
+  <div class="elaris-legal-page__section">
+    <h2>Support Hours</h2>
+    <p>Monday to Saturday — 10:00 AM to 6:00 PM (PKT)</p>
+  </div>
+
+  <div class="elaris-legal-page__section">
+    <h2>Registered Brand</h2>
+    <p>Elaris7 Enterprises</p>
+  </div>
+
+  <div class="elaris-legal-page__section elaris-legal-page__closing">
+    <p>We believe skincare is personal — and your trust is priceless.</p>
+    <p>Thank you for choosing Elaris7, where every message is heard, and every order is sent with care and dua.</p>
+  </div>
+{%- endcapture -%}
+
+{% render 'elaris-legal-page',
+  title: 'Contact Us',
+  intro: "We're always here for you — with care, clarity, and a warm heart. Whether you have a question, need help with an order, or just want to say Salam — reach out anytime.",
+  content: policy_body
+%}
