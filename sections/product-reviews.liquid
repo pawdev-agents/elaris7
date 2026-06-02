@@ -124,10 +124,117 @@
     <div class="pr-item-content"><span class="pr-stars">★★★★★</span><h3 class="pr-review-title">Essential part of my routine!</h3><p class="pr-review-text">“My skin feels nourished and looks more radiant than before. It has become an essential part of my routine.”</p></div>
   </div>
 {% else %}
+ {% assign h = product.handle | downcase %}
+
+{% if h contains 'sunscreen' or h contains 'face-wash-copy' %}
+  <div class="pr-item">
+    <div class="pr-item-sidebar">
+      <div class="pr-reviewer-name">Ahmed</div>
+      <div class="pr-verified">Verified Buyer</div>
+    </div>
+    <div class="pr-item-content">
+      <span class="pr-stars">★★★★★</span>
+      <h3 class="pr-review-title">Fresh and protected!</h3>
+      <p class="pr-review-text">“It feels super light on my skin and doesn’t leave any white cast. My face stays fresh and protected all day.”</p>
+    </div>
+  </div>
+  <div class="pr-item">
+    <div class="pr-item-sidebar">
+      <div class="pr-reviewer-name">Fatima</div>
+      <div class="pr-verified">Verified Buyer</div>
+    </div>
+    <div class="pr-item-content">
+      <span class="pr-stars">★★★★★</span>
+      <h3 class="pr-review-title">Great under makeup!</h3>
+      <p class="pr-review-text">“I’ve tried many sunscreens, but this one blends the best. It doesn’t feel greasy and works great under makeup.”</p>
+    </div>
+  </div>
+  <div class="pr-item">
+    <div class="pr-item-sidebar">
+      <div class="pr-reviewer-name">Hassan</div>
+      <div class="pr-verified">Verified Buyer</div>
+    </div>
+    <div class="pr-item-content">
+      <span class="pr-stars">★★★★★</span>
+      <h3 class="pr-review-title">Hydrated and calm!</h3>
+      <p class="pr-review-text">“My skin feels hydrated and calm even in the sun. It absorbs quickly and doesn’t clog my pores.”</p>
+    </div>
+  </div>
+  <div class="pr-item">
+    <div class="pr-item-sidebar">
+      <div class="pr-reviewer-name">Ayesha</div>
+      <div class="pr-verified">Verified Buyer</div>
+    </div>
+    <div class="pr-item-content">
+      <span class="pr-stars">★★★★★</span>
+      <h3 class="pr-review-title">Smooth and invisible!</h3>
+      <p class="pr-review-text">“I like how smooth and invisible it looks on my skin. It’s comfortable to wear daily without any heaviness.”</p>
+    </div>
+  </div>
+  <div class="pr-item">
+    <div class="pr-item-sidebar">
+      <div class="pr-reviewer-name">Umar</div>
+      <div class="pr-verified">Verified Buyer</div>
+    </div>
+    <div class="pr-item-content">
+      <span class="pr-stars">★★★★★</span>
+      <h3 class="pr-review-title">Breathable protection!</h3>
+      <p class="pr-review-text">“This sunscreen gives proper protection without making my skin oily. It’s easy to apply and feels very breathable.”</p>
+    </div>
+  </div>
+
+{% elsif h contains 'night-cream' %}
+  <div class="pr-item">
+    <div class="pr-item-sidebar"><div class="pr-reviewer-name">Fatima</div><div class="pr-verified">Verified Buyer</div></div>
+    <div class="pr-item-content"><span class="pr-stars">★★★★★</span><h3 class="pr-review-title">Stronger Skin!</h3><p class="pr-review-text">“My skin barrier feels so much stronger. Loving the glow.”</p></div>
+  </div>
+
+{% elsif h contains 'centella-moisturizer' or h contains 'centella-moisturiser' or h contains 'hydra-burst-moisturizer' %}
+  <div class="pr-item">
+    <div class="pr-item-sidebar"><div class="pr-reviewer-name">Sana</div><div class="pr-verified">Verified Buyer</div></div>
+    <div class="pr-item-content"><span class="pr-stars">★★★★★</span><h3 class="pr-review-title">Soft, natural glow all day!</h3><p class="pr-review-text">“It feels so light on my skin and gives me a soft, natural glow throughout the day. My skin looks healthier and more refreshed.”</p></div>
+  </div>
+  <div class="pr-item">
+    <div class="pr-item-sidebar"><div class="pr-reviewer-name">Hira</div><div class="pr-verified">Verified Buyer</div></div>
+    <div class="pr-item-content"><span class="pr-stars">★★★★★</span><h3 class="pr-review-title">Hydrated without oiliness!</h3><p class="pr-review-text">“I’ve been using it daily, and my skin feels hydrated without any oiliness. It’s perfect for my combination skin.”</p></div>
+  </div>
+  <div class="pr-item">
+    <div class="pr-item-sidebar"><div class="pr-reviewer-name">Mahnoor</div><div class="pr-verified">Verified Buyer</div></div>
+    <div class="pr-item-content"><span class="pr-stars">★★★★★</span><h3 class="pr-review-title">Smooth texture, absorbs fast!</h3><p class="pr-review-text">“The texture is very smooth and absorbs quickly. My skin looks more even and feels really soft after using it.”</p></div>
+  </div>
+  <div class="pr-item">
+    <div class="pr-item-sidebar"><div class="pr-reviewer-name">Ali</div><div class="pr-verified">Verified Buyer</div></div>
+    <div class="pr-item-content"><span class="pr-stars">★★★★★</span><h3 class="pr-review-title">Moisturized all day, never heavy!</h3><p class="pr-review-text">“I like how it keeps my skin moisturized all day without feeling heavy. It’s simple, effective, and works really well.”</p></div>
+  </div>
+  <div class="pr-item">
+    <div class="pr-item-sidebar"><div class="pr-reviewer-name">Usman</div><div class="pr-verified">Verified Buyer</div></div>
+    <div class="pr-item-content"><span class="pr-stars">★★★★★</span><h3 class="pr-review-title">Brighter skin with regular use!</h3><p class="pr-review-text">“This moisturizer gives a clean, fresh feel, and my skin looks brighter with regular use. Definitely part of my daily routine now.”</p></div>
+  </div>
+
+{% elsif h contains 'glutathione-cream' %}
+  <div class="pr-item">
+    <div class="pr-item-sidebar"><div class="pr-reviewer-name">Mehak</div><div class="pr-verified">Verified Buyer</div></div>
+    <div class="pr-item-content"><span class="pr-stars">★★★★★</span><h3 class="pr-review-title">Fading dark spots slowly!</h3><p class="pr-review-text">“I’ve noticed my dark spots fading slowly and my skin feels softer. It gives a natural glow without feeling heavy.”</p></div>
+  </div>
+  <div class="pr-item">
+    <div class="pr-item-sidebar"><div class="pr-reviewer-name">Sarah</div><div class="pr-verified">Verified Buyer</div></div>
+    <div class="pr-item-content"><span class="pr-stars">★★★★★</span><h3 class="pr-review-title">Smooth and hydrated!</h3><p class="pr-review-text">“This cream made my skin feel smooth and hydrated. My complexion looks clearer and more even now.”</p></div>
+  </div>
+  <div class="pr-item">
+    <div class="pr-item-sidebar"><div class="pr-reviewer-name">Hamza</div><div class="pr-verified">Verified Buyer</div></div>
+    <div class="pr-item-content"><span class="pr-stars">★★★★★</span><h3 class="pr-review-title">Balanced skin tone!</h3><p class="pr-review-text">“After regular use, my skin tone looks more balanced and fresh. It has improved the appearance of my marks.”</p></div>
+  </div>
+  <div class="pr-item">
+    <div class="pr-item-sidebar"><div class="pr-reviewer-name">Bilal</div><div class="pr-verified">Verified Buyer</div></div>
+    <div class="pr-item-content"><span class="pr-stars">★★★★★</span><h3 class="pr-review-title">Essential part of my routine!</h3><p class="pr-review-text">“My skin feels nourished and looks more radiant than before. It has become an essential part of my routine.”</p></div>
+  </div>
+
+{% else %}
   <div class="pr-item">
     <div class="pr-item-sidebar"><div class="pr-reviewer-name">Customer</div><div class="pr-verified">Verified Buyer</div></div>
     <div class="pr-item-content"><span class="pr-stars">★★★★★</span><h3 class="pr-review-title">Wonderful Product</h3><p class="pr-review-text">“Absolutely love how this feels on my skin.”</p></div>
   </div>
+{% endif %}
 {% endif %}
   </div>
 </div>
