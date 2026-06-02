@@ -3952,6 +3952,32 @@ a { color: inherit; text-decoration: none; }
       }
     }
 
+    /* Desktop two-column alignment for image+text sections */
+    @media (min-width: 901px) {
+      .breakdown-section,
+      .whats-inside-section,
+      .spread-section,
+      .stats-section,
+      .faq-section {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        align-items: stretch;
+      }
+
+      .breakdown-content,
+      .wi-content-col,
+      .spread-content,
+      .stats-content,
+      .faq-content,
+      .breakdown-image,
+      .wi-image-col,
+      .spread-image-col,
+      .stats-image,
+      .faq-image-col {
+        order: 0 !important;
+      }
+    }
+
     /* Reviews Section Styles */
     .reviews-section {
       background-color: #f3f0ec;
