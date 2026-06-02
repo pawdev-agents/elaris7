@@ -1,4 +1,15 @@
 {%- assign current_path = request.path -%}
+{%- assign show_collection_mobile_banner = false -%}
+{%- if current_path == '/collections/sets' or current_path == '/collections/hair-care' or current_path == '/collections/anti-acne' -%}
+  {%- assign show_collection_mobile_banner = true -%}
+{%- endif -%}
+
+{%- if show_collection_mobile_banner -%}
+  <div class="collection-mobile-hero-banner mobile-only">
+    <img src="{{ 'home-korean-brightening-bundle.jpeg' | asset_url }}" alt="Collection Banner" loading="lazy">
+  </div>
+{%- endif -%}
+
 <nav class="category-bar">
   <ul class="category-list">
     {% if section.blocks.size > 0 %}
@@ -118,6 +129,25 @@
   }
   .category-bar {
     padding: 20px 0;
+  }
+}
+</style>
+
+<style>
+@media (max-width: 768px) {
+  .collection-mobile-hero-banner {
+    width: 100%;
+    background: #f1efea;
+  }
+  .collection-mobile-hero-banner img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+  }
+}
+@media (min-width: 769px) {
+  .collection-mobile-hero-banner {
+    display: none !important;
   }
 }
 </style>

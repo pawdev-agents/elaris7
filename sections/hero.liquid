@@ -2,7 +2,8 @@
 {%- if request.path == '/collections/sets' or request.path == '/collections/set' or request.path == '/collections/hair-care' or request.path == '/collections/anti-acne' -%}
   {%- assign is_target_collection_path = true -%}
 {%- endif -%}
-<section class="hero-block{% if is_target_collection_path %} collection-hide-desktop-hero{% endif %}">
+{%- unless is_target_collection_path -%}
+<section class="hero-block">
   {%- assign is_brightening_collection_hero = false -%}
   {%- assign use_mobile_brightening_bundle_banner = false -%}
   {%- if template.name == 'collection' and collection and collection.handle == 'korean-brightening' -%}
@@ -50,6 +51,7 @@
     </div>
   </div>
 </section>
+{%- endunless -%}
 
 {% schema %}
 {
@@ -106,13 +108,5 @@
   ]
 }
 {% endschema %}
-
-<style>
-  @media (min-width: 769px) {
-    .collection-hide-desktop-hero {
-      display: none !important;
-    }
-  }
-</style>
 
 
