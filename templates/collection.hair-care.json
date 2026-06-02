@@ -1,13 +1,5 @@
 {
   "sections": {
-    "hero": {
-      "type": "hero",
-      "settings": {
-        "title": "Hair Care",
-        "btn_text": "all collections",
-        "hero_image": "shopify://shop_images/Artboard_4-100_jpg.jpg"
-      }
-    },
     "nav": {
       "type": "category-nav",
       "settings": {}
@@ -17,5 +9,5 @@
       "settings": {}
     }
   },
-  "order": ["hero", "nav", "main"]
+  "order": ["nav", "main"]
 }
