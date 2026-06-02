@@ -6,6 +6,10 @@
     </div>
   </div>
   <div class="pr-list">
+    {%- assign force_centella_moisturizer_reviews = false -%}
+    {%- if request.path contains '/products/centella-moisturizer' or request.path contains '/products/centella-moisturiser' -%}
+      {%- assign force_centella_moisturizer_reviews = true -%}
+    {%- endif -%}
 
     {% if product.handle == 'tranexamic-serum' %}
       <!-- Tranexamic Serum Reviews -->
@@ -825,7 +829,8 @@
           <p class="pr-review-text">“After using it regularly, my skin feels smoother and looks more radiant. It’s perfect for daily use.”</p>
         </div>
       </div>
-    {% elsif product.handle == 'centella-moisturizer'
+    {% elsif force_centella_moisturizer_reviews
+      or product.handle == 'centella-moisturizer'
       or product.handle == 'centella-moisturiser'
       or product.handle == 'hydra-burst-moisturizer'
       or template.suffix == 'centella-moisturizer'
