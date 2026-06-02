@@ -80,6 +80,7 @@
       {% for block in section.blocks %}
         {% if block.settings.brand_label contains 'set' %}{% continue %}{% endif %}
         <div class="card card-rhode" data-category="{{ block.settings.brand_label }}" {{ block.shopify_attributes }}>
+{%- assign b_handle = block.settings.product_link | split: '/' | last -%}
 {%- assign final_link = block.settings.product_link | default: '#' -%}
 {%- if final_link contains '/products/elaris-7-korean-hair-care-bundle' or final_link contains 'hair-care' -%}
   {%- assign final_link = '/products/elaris-7-korean-hair-care-bundle' -%}
@@ -102,16 +103,19 @@
               {% endif %}
             </div>
             <div class="card-rhode-image">
-              {% if block.settings.main_image != blank %}
+              {%- assign card_asset_image = block.settings.asset_image -%}
+              {%- if b_handle == 'renewal-cleanser' -%}
+                {%- assign card_asset_image = 'rc-gal-1.jpg' -%}
+              {%- endif -%}
+              {% if block.settings.main_image != blank and b_handle != 'renewal-cleanser' %}
                 {{ block.settings.main_image | image_url: width: 800 | image_tag: alt: block.settings.title, class: 'product-main-img' }}
-              {% elsif block.settings.asset_image != blank %}
-                <img src="{{ block.settings.asset_image | asset_url }}" alt="{{ block.settings.title }}" class="product-main-img">
+              {% elsif card_asset_image != blank %}
+                <img src="{{ card_asset_image | asset_url }}" alt="{{ block.settings.title }}" class="product-main-img">
               {% else %}
                 <div class="product-placeholder-img"></div>
               {% endif %}
             </div>
             <div class="card-rhode-footer">
-              {%- assign b_handle = block.settings.product_link | split: '/' | last -%}
               {%- assign b_custom_price = block.settings.price | default: 'RS. 1,500' -%}
               
               {%- case b_handle -%}
@@ -155,7 +159,7 @@
     {% else %}
       {% comment %} Fallback Items if no blocks exist {% endcomment %}
       {%- assign fallback_names = "Oil to Foam Cleanser (makeup removal),Korean Brightening Cleanser,Hair Regrow Spray,Centella Night Cream,Tranexamic Brightening Serum,Anti Frizz Keratin Serum,Glow Serum,Glutathione Brightening Cream,Floral Blossom Hair Mist,Centella Face Wash,Anti Acne Serum ( Tea Tree Oil),Tinted Centella Sunscreen SPF 60+,Korean Brightening Cleanser,Centella Hydra Moisturizer,Glycolic Renewal Toner" | split: "," -%}
-      {%- assign fallback_images = "oil-to-foam-main.jpg,gel cleanser-100.jpg,hair-mist.jpg,night-cream.jpg,tranexamic-serum.jpg,keratin-serum.jpg,glow-serum-100.jpg,glutathione-cream-100.jpg,hair-mist.jpg,facewash-100.jpg,anti-acne-100.jpg,sunscreen-100.jpg,renewal-cleanser-1.jpg,moisturizer-100.jpg,toner1.jpeg" | split: "," -%}
+      {%- assign fallback_images = "oil-to-foam-main.jpg,rc-gal-1.jpg,hair-regrow-main.jpeg,night-cream.jpg,tranexamic-serum.jpg,keratin-serum.jpg,glow-serum-100.jpg,glutathione-cream-100.jpg,hair-mist.jpg,facewash-100.jpg,anti-acne-100.jpg,sunscreen-100.jpg,rc-gal-1.jpg,moisturizer-100.jpg,renewal toner-100.jpg" | split: "," -%}
       {%- assign fallback_hovers = "oil-to-foam-hover.jpg,deep-hydration-facewash.jpg,hair-mist-hover.jpg,night-cream-hover.jpg,tranexamic-meet-1.jpg,keratin-serum-hover.jpg,glow-serum-hover.jpg,deep-hydration-100.jpg,hair-mist-hover.jpg,deep-hydration-facewash.jpg,hover-anti-acne.png,sunscreen-hover.jpg,renewal-cleanser-2.jpg,moisturizer-hover.jpg,toner-hover.jpg" | split: "," -%}
       {%- assign fallback_labels = "korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,anti-acne,korean-glass-skin,korean-brightening,korean-glass-skin,featured" | split: "," -%}
       
@@ -196,7 +200,9 @@
 
         {%- assign current_prod = all_products[phandle] -%}
         {%- assign pimage = fallback_images[i] | asset_url -%}
-        {%- if current_prod.featured_image != blank -%}
+        {%- if phandle == 'renewal-cleanser' -%}
+          {%- assign pimage = 'rc-gal-1.jpg' | asset_url -%}
+        {%- elsif current_prod.featured_image != blank -%}
           {%- assign pimage = current_prod.featured_image | img_url: '800x800' -%}
         {%- endif -%}
         
