@@ -46,7 +46,6 @@
 
       <!-- Product Details Overlay (Exact Bottom Left) -->
       <div class="product-overlay-details" style="position: absolute; bottom: 25px; left: 25px; text-align: left; z-index: 10;">
-        <div class="stars-row" style="font-size: 0.65rem; color: {% if section.settings.white_text %}#ffffff !important{% else %}#5b5a53{% endif %}; margin-bottom: 6px; opacity: 0.9;">★ ★ ★ ★ ★ (6,955)</div>
         <h2 class="showcase-title" style="font-size: 1.15rem; font-weight: 800; color: {% if section.settings.white_text %}#ffffff !important{% else %}#5b5a53{% endif %}; margin-bottom: 15px; letter-spacing: -0.01em;">{{ section.settings.product_title | default: 'CENTELLA NIGHT CREAM' | upcase }}</h2>
         
         {%- assign current_variant = section.settings.featured_product.first_available_variant -%}
