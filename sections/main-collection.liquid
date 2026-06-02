@@ -51,7 +51,11 @@
   {% unless is_landing_mode %}
     <!-- MOBILE HERO BANNER (Homepage Style) -->
     <div class="mobile-only coll-mobile-banner">
-      <img src="{{ 'new bundle banner-100.jpg' | asset_url }}" alt="New Bundle Launch">
+      {%- assign mobile_banner_asset = 'new bundle banner-100.jpg' -%}
+      {%- if collection.handle == 'sets' or collection.handle == 'set' or collection.handle == 'hair-care' or collection.handle == 'anti-acne' -%}
+        {%- assign mobile_banner_asset = 'home-korean-brightening-bundle.jpeg' -%}
+      {%- endif -%}
+      <img src="{{ mobile_banner_asset | asset_url }}" alt="Collection Banner">
     </div>
 
     <div class="collection-nav-bar">
