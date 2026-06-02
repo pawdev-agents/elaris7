@@ -105,7 +105,7 @@
             <div class="card-rhode-image">
               {%- assign card_asset_image = block.settings.asset_image -%}
               {%- if b_handle == 'renewal-cleanser' -%}
-                {%- assign card_asset_image = 'rc-gal-1.jpg' -%}
+                {%- assign card_asset_image = 'cleanser1.jpeg' -%}
               {%- endif -%}
               {% if block.settings.main_image != blank and b_handle != 'renewal-cleanser' %}
                 {{ block.settings.main_image | image_url: width: 800 | image_tag: alt: block.settings.title, class: 'product-main-img' }}
@@ -159,8 +159,8 @@
     {% else %}
       {% comment %} Fallback Items if no blocks exist {% endcomment %}
       {%- assign fallback_names = "Oil to Foam Cleanser (makeup removal),Korean Brightening Cleanser,Hair Regrow Spray,Centella Night Cream,Tranexamic Brightening Serum,Anti Frizz Keratin Serum,Glow Serum,Glutathione Brightening Cream,Floral Blossom Hair Mist,Centella Face Wash,Anti Acne Serum ( Tea Tree Oil),Tinted Centella Sunscreen SPF 60+,Korean Brightening Cleanser,Centella Hydra Moisturizer,Glycolic Renewal Toner" | split: "," -%}
-      {%- assign fallback_images = "oil-to-foam-main.jpg,rc-gal-1.jpg,hair-regrow-main.jpeg,night-cream.jpg,tranexamic-serum.jpg,keratin-serum.jpg,glow-serum-100.jpg,glutathione-cream-100.jpg,hair-mist.jpg,facewash-100.jpg,anti-acne-100.jpg,sunscreen-100.jpg,rc-gal-1.jpg,moisturizer-100.jpg,renewal toner-100.jpg" | split: "," -%}
-      {%- assign fallback_hovers = "oil-to-foam-hover.jpg,deep-hydration-facewash.jpg,hair-mist-hover.jpg,night-cream-hover.jpg,tranexamic-meet-1.jpg,keratin-serum-hover.jpg,glow-serum-hover.jpg,deep-hydration-100.jpg,hair-mist-hover.jpg,deep-hydration-facewash.jpg,hover-anti-acne.png,sunscreen-hover.jpg,renewal-cleanser-2.jpg,moisturizer-hover.jpg,toner-hover.jpg" | split: "," -%}
+      {%- assign fallback_images = "oil-to-foam-main.jpg,cleanser1.jpeg,hair-regrow-main.jpeg,night-cream.jpg,tranexamic-serum.jpg,keratin-serum.jpg,glow-serum-100.jpg,glutathione-cream-100.jpg,hair-mist.jpg,facewash-100.jpg,anti-acne-100.jpg,sunscreen-100.jpg,cleanser1.jpeg,moisturizer-100.jpg,renewal toner-100.jpg" | split: "," -%}
+      {%- assign fallback_hovers = "oil-to-foam-hover.jpg,rc-gal-2.jpg,hair-mist-hover.jpg,night-cream-hover.jpg,tranexamic-meet-1.jpg,keratin-serum-hover.jpg,glow-serum-hover.jpg,deep-hydration-100.jpg,hair-mist-hover.jpg,deep-hydration-facewash.jpg,hover-anti-acne.png,sunscreen-hover.jpg,rc-gal-2.jpg,moisturizer-hover.jpg,toner-hover.jpg" | split: "," -%}
       {%- assign fallback_labels = "korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,anti-acne,korean-glass-skin,korean-brightening,korean-glass-skin,featured" | split: "," -%}
       
       {% for i in (0..14) %}
@@ -201,7 +201,7 @@
         {%- assign current_prod = all_products[phandle] -%}
         {%- assign pimage = fallback_images[i] | asset_url -%}
         {%- if phandle == 'renewal-cleanser' -%}
-          {%- assign pimage = 'rc-gal-1.jpg' | asset_url -%}
+          {%- assign pimage = 'cleanser1.jpeg' | asset_url -%}
         {%- elsif current_prod.featured_image != blank -%}
           {%- assign pimage = current_prod.featured_image | img_url: '800x800' -%}
         {%- endif -%}
