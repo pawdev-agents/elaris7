@@ -825,7 +825,11 @@
           <p class="pr-review-text">“After using it regularly, my skin feels smoother and looks more radiant. It’s perfect for daily use.”</p>
         </div>
       </div>
-    {% elsif product.handle == 'centella-moisturizer' or product.handle == 'hydra-burst-moisturizer' %}
+    {% elsif product.handle == 'centella-moisturizer'
+      or product.handle == 'centella-moisturiser'
+      or product.handle == 'hydra-burst-moisturizer'
+      or product.title contains 'Centella Hydra Moisturizer'
+      or product.title contains 'Hydra Burst Moisturizer' %}
       <!-- Moisturizer Reviews -->
       <div class="pr-item">
         <div class="pr-item-sidebar">
