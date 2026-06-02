@@ -1,4 +1,4 @@
-<section class="hero-block">
+<section class="hero-block{% if template.name == 'collection' and collection and (collection.handle == 'sets' or collection.handle == 'set' or collection.handle == 'hair-care' or collection.handle == 'anti-acne') %} collection-hide-desktop-hero{% endif %}">
   {%- assign is_brightening_collection_hero = false -%}
   {%- assign use_mobile_brightening_bundle_banner = false -%}
   {%- if template.name == 'collection' and collection and collection.handle == 'korean-brightening' -%}
@@ -102,5 +102,13 @@
   ]
 }
 {% endschema %}
+
+<style>
+  @media (min-width: 769px) {
+    .collection-hide-desktop-hero {
+      display: none !important;
+    }
+  }
+</style>
 
 
