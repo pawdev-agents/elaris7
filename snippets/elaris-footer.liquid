@@ -8,10 +8,26 @@
       <p class="newsletter-intro">Elaris 7</p>
       <p class="newsletter-sub">Glaze your inbox with tips, tricks & exclusive content from Elaris7.</p>
 
-      <form class="footer-newsletter-form">
-        <input type="email" placeholder="Email Address" required>
-        <button type="submit">SUBSCRIBE</button>
-      </form>
+      {%- form 'customer', class: 'footer-newsletter-form', id: 'FooterNewsletterForm' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <input
+          type="email"
+          name="contact[email]"
+          value="{% if form.email %}{{ form.email }}{% endif %}"
+          placeholder="Email Address"
+          required
+          autocorrect="off"
+          autocapitalize="off"
+          autocomplete="email"
+          aria-label="Email Address">
+        <button type="submit" name="commit">SUBSCRIBE</button>
+      {%- endform -%}
+
+      {%- if form.posted_successfully? -%}
+        <p class="newsletter-disclaimer" role="status">Thanks for subscribing.</p>
+      {%- elsif form.errors -%}
+        <p class="newsletter-disclaimer" role="alert">{{ form.errors | default_errors }}</p>
+      {%- endif -%}
 
     </div>
 
