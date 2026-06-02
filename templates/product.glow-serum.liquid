@@ -1133,14 +1133,7 @@ a { color: inherit; text-decoration: none; }
   z-index: 10;
 }
 
-.card-brand-label {
-  font-size: 3.2rem;
-  font-weight: 900;
-  letter-spacing: -0.06em;
-  text-transform: lowercase;
-  color: #2c2b28;
-  line-height: 1;
-}
+.card-brand-label { display: none !important; }
 
 @media (max-width: 768px) {
   .card-brand-label {
@@ -4455,7 +4448,26 @@ a { color: inherit; text-decoration: none; }
         padding: 10px 16px 30px;
       }
     }
-  </style>
+  
+/* PRODUCT_ROW_FIX */
+.section-container.product-scroll-section .card-rhode-top,
+.product-scroll-section .card-rhode-top,
+.section-container.product-scroll-section .card-brand-label,
+.product-scroll-section .card-brand-label {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+.section-container.product-scroll-section .card.card-rhode[data-category="set"],
+.product-scroll-section .card.card-rhode[data-category="set"] {
+  display: none !important;
+}</style>
   <script src="./assets/script.js" defer></script>
 
                     
