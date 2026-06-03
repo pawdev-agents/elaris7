@@ -1,44 +1,29 @@
 <section class="elaris-page-wrap">
   <div class="elaris-page-container">
-    <h1 class="elaris-page-title">About Us</h1>
+    <h1 class="elaris-page-title">About</h1>
 
-    <div class="elaris-page-card">
-      <h2>About US Info</h2>
+    <div class="elaris-page-card elaris-page-prose">
       <p>
-        At Elaris7, we believe beauty is a journey of care, confidence, and conscious choices,
-        blending Sunnah wisdom with modern skincare.
+        At Elaris7, we believe beauty is a journey of care, confidence, and conscious choices, blending Sunnah wisdom with modern skincare. We see beauty not as a fleeting trend but as a practice of respect for oneself. Every formula we create, whether for skin or hair, is guided by a single principle: effectiveness without compromise. We combine the purity of Sunnah-blessed ingredients with modern, science-backed formulations, giving you products that are both ethical and extraordinary.
       </p>
-      <a class="elaris-page-cta" href="/pages/our-story">Discover Who We Are</a>
-    </div>
 
-    <div class="elaris-page-grid">
-      <article class="elaris-page-card">
-        <h3>Mission</h3>
-        <p>
-          Our mission is to empower your natural beauty through gentle, halal, and faith-conscious skincare.
-          Every product is designed to nurture confidence, radiance, and well-being, so your skin reflects
-          the care and attention it truly deserves.
-        </p>
-      </article>
+      <p>
+        Our offerings span skincare essentials that cleanse, nourish, repair, and brighten, as well as haircare solutions that strengthen, revive, and support natural vitality. Each ingredient is carefully sourced, clinically validated, and infused with the intention of delivering real results, without unnecessary additives, harsh chemicals, or inflated costs.
+      </p>
 
-      <article class="elaris-page-card">
-        <h3>Innovation</h3>
-        <p>
-          Blending the wisdom of Korean skincare with Sunnah-inspired ingredients, our formulas harness the
-          power of Centella Asiatica and honey to reveal luminous, glass-like skin. Each product is meticulously
-          crafted for hydration, calmness, and a radiant glow, creating a modern skincare ritual rooted in
-          science and tradition.
-        </p>
-      </article>
+      <p>
+        We believe that access to rare, potent ingredients should not be limited to the global luxury market. Elaris7 bridges this gap, bringing high-efficacy formulations directly to your daily routine. From nourishing creams and serums that restore clarity and radiance, to hair sprays and mists that strengthen roots and refresh strands, our products are designed to support a holistic journey of self-care.
+      </p>
 
-      <article class="elaris-page-card">
-        <h3>Sustainability</h3>
-        <p>
-          We care for your skin and the planet. From eco-friendly packaging to responsibly sourced ingredients,
-          every Elaris7 product is designed to minimize impact while maximizing effectiveness. Gentle, clean,
-          and sustainable, beauty you can feel good about.
-        </p>
-      </article>
+      <p>
+        Beyond the formulations, our brand stands for integrity and mindfulness. Every bottle reflects our commitment to conscious choices, ethical sourcing, and sustainability. Skincare and haircare are not vanity, they are rituals that cultivate confidence, restore balance, and foster a sense of calm and empowerment in everyday life.
+      </p>
+
+      <p>
+        At Elaris7, we invite you to experience beauty as it was meant to be: intentional, effective, and transformative. Step into a world where each product is a reflection of care, science, and tradition, thoughtfully created to support your natural glow and healthy hair.
+      </p>
+
+      <a class="elaris-page-cta" href="/collections/all">Start Your Self-Care Journey</a>
     </div>
   </div>
 </section>
@@ -50,7 +35,7 @@
   }
 
   .elaris-page-container {
-    max-width: 1100px;
+    max-width: 900px;
     margin: 0 auto;
   }
 
@@ -62,47 +47,38 @@
     color: #1d1d1d;
   }
 
-  .elaris-page-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    margin-top: 20px;
-  }
-
   .elaris-page-card {
     background: #ffffff;
     border: 1px solid #e7e2da;
     border-radius: 14px;
-    padding: 24px;
+    padding: 28px 32px 32px;
   }
 
-  .elaris-page-card h2,
-  .elaris-page-card h3 {
-    margin: 0 0 12px;
-    color: #191919;
-  }
-
-  .elaris-page-card p {
-    margin: 0;
+  .elaris-page-prose p {
+    margin: 0 0 18px;
     color: #454545;
-    line-height: 1.8;
+    line-height: 1.85;
+    font-size: 1rem;
+  }
+
+  .elaris-page-prose p:last-of-type {
+    margin-bottom: 24px;
   }
 
   .elaris-page-cta {
     display: inline-block;
-    margin-top: 18px;
     background: #0b3575;
     color: #fff;
     text-decoration: none;
     border-radius: 999px;
-    padding: 12px 20px;
+    padding: 12px 24px;
     font-weight: 600;
     letter-spacing: 0.02em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
   }
 
-  @media (max-width: 989px) {
-    .elaris-page-grid {
-      grid-template-columns: 1fr;
-    }
+  .elaris-page-cta:hover {
+    opacity: 0.9;
   }
 </style>
