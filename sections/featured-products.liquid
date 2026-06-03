@@ -8,6 +8,26 @@
     .product-scroll-section .bundle-card {
       display: none !important;
     }
+    .product-scroll-section .card-rhode-image {
+      background-color: #f6f5f3;
+    }
+    .product-scroll-section .product-main-img,
+    .product-scroll-section .card-rhode-image img:not(.card-hover-bg) {
+      mix-blend-mode: multiply;
+      -webkit-mix-blend-mode: multiply;
+      width: auto !important;
+      height: auto !important;
+      max-width: 88%;
+    }
+    @media (max-width: 768px) {
+      .product-scroll-section .card-rhode {
+        overflow: hidden;
+      }
+      .product-scroll-section .product-main-img,
+      .product-scroll-section .card-rhode-image img:not(.card-hover-bg) {
+        filter: none;
+      }
+    }
   </style>
   <!-- Scroll Controls -->
   <div class="product-scroll-controls desktop-only">
