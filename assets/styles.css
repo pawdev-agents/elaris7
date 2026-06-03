@@ -2297,6 +2297,48 @@ a { color: inherit; text-decoration: none; }
   display: none !important;
 }
 
+/* PDP footer product row — match homepage carousel (transparent PNGs, proper scale) */
+.product-scroll-section .card-rhode-image {
+  background-color: transparent !important;
+  padding: 12px 20px 8px !important;
+}
+
+.product-scroll-section .product-main-img,
+.product-scroll-section .card-rhode-image img:not(.card-hover-bg) {
+  width: auto !important;
+  height: auto !important;
+  max-width: 72% !important;
+  max-height: 250px !important;
+  object-fit: contain !important;
+  mix-blend-mode: normal !important;
+  -webkit-mix-blend-mode: normal !important;
+  filter: none !important;
+  transform: scale(0.76) !important;
+}
+
+.product-scroll-section .card-rhode:hover .product-main-img,
+.product-scroll-section .card-rhode:hover .card-rhode-image img:not(.card-hover-bg) {
+  transform: scale(0.8) !important;
+}
+
+@media (max-width: 768px) {
+  .product-scroll-section .card-rhode-image {
+    padding: 10px 16px 6px !important;
+  }
+
+  .product-scroll-section .product-main-img,
+  .product-scroll-section .card-rhode-image img:not(.card-hover-bg) {
+    max-width: 68% !important;
+    max-height: 220px !important;
+    transform: scale(0.72) !important;
+  }
+
+  .product-scroll-section .card-rhode:hover .product-main-img,
+  .product-scroll-section .card-rhode:hover .card-rhode-image img:not(.card-hover-bg) {
+    transform: scale(0.76) !important;
+  }
+}
+
 /* --- BEGIN CUSTOM OVERRIDES --- */
 /* Remove mobile sticky 'Add to Bag' button and adjust layout */
 .mobile-sticky-cart {

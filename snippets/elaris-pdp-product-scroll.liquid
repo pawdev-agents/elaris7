@@ -1,0 +1,314 @@
+﻿<style>
+  .product-scroll-section .card-rhode-top,
+  .product-scroll-section .card-brand-label {
+    display: none !important;
+  }
+  .product-scroll-section .card.card-rhode[data-category="set"],
+  .product-scroll-section .bundle-card {
+    display: none !important;
+  }
+  .product-scroll-section .card-rhode-image {
+    background-color: transparent !important;
+    padding: 12px 20px 8px !important;
+  }
+  .product-scroll-section .product-main-img,
+  .product-scroll-section .card-rhode-image img:not(.card-hover-bg) {
+    mix-blend-mode: normal !important;
+    -webkit-mix-blend-mode: normal !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 72% !important;
+    max-height: 250px !important;
+    object-fit: contain !important;
+    transform: scale(0.76) !important;
+    filter: none !important;
+  }
+  @media (max-width: 768px) {
+    .product-scroll-section .card-rhode-image {
+      padding: 10px 16px 6px !important;
+    }
+    .product-scroll-section .product-main-img,
+    .product-scroll-section .card-rhode-image img:not(.card-hover-bg) {
+      max-width: 68% !important;
+      max-height: 220px !important;
+      transform: scale(0.72) !important;
+    }
+  }
+</style>
+<section class="section-container product-scroll-section" style="margin-bottom: 60px;">
+      <div class="product-scroll-controls desktop-only">
+        <button class="scroll-arrow prev" id="scroll-prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <button class="scroll-arrow next" id="scroll-next">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+      </div>
+
+      <div class="product-collection" id="product-slider"><!-- Card 1: Night Cream -->
+        <div class="card card-rhode" data-category="nightcream">
+          <a href="/products/night-cream" class="card-link-wrapper">
+            <img src="{{ 'night-cream-hover.jpg' | asset_url }}" class="card-hover-bg" alt="Night Cream Hover">
+            <div class="card-rhode-top">
+              <span class="card-brand-label">NIGHT CREAM</span>
+            </div>
+            <div class="card-rhode-image">
+              <img src="{{ 'night-cream.png' | asset_url }}" alt="Night Cream" class="product-main-img">
+            </div>
+            <div class="card-rhode-footer">
+              <div class="card-meta">
+                <h3 class="card-name">NIGHT CREAM</h3>
+              </div>
+              <a href="/products/night-cream" class="btn-rhode-buy-pill">BUY - RS. 2,675</a>
+            </div>
+            <div class="buy-button-hover" style="position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%) translateY(20px); width: 88%; background: white; color: #2c2b28; padding: 14px 20px; border-radius: 40px; text-align: center; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; opacity: 0; z-index: 20; transition: all 0.4s cubic-bezier(0.16,1,0.3,1); box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+                BUY NIGHT CREAM - RS. 1,500
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 2: Tranexamic Serum -->
+        <div class="card card-rhode" data-category="serum">
+          <a href="/products/tranexamic-serum" class="card-link-wrapper">
+            <img src="{{ 'tranexamic-meet-1.jpg' | asset_url }}" class="card-hover-bg" alt="Tranexamic Serum Hover">
+            <div class="card-rhode-top">
+              <span class="card-brand-label">serum</span>
+            </div>
+            <div class="card-rhode-image">
+              <img src="{{ 'tranexamic-serum.png' | asset_url }}" alt="Tranexamic Serum" class="product-main-img">
+            </div>
+            <div class="card-rhode-footer">
+              <div class="card-meta">
+                <h3 class="card-name">TRANEXAMIC SERUM</h3>
+              </div>
+              <a href="/products/tranexamic-serum" class="btn-rhode-buy-pill">BUY - RS. 2,740</a>
+            </div>
+            <div class="buy-button-hover">
+                BUY TRANEXAMIC - RS. 1,500
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 3: Keratin Serum -->
+        <div class="card card-rhode" data-category="haircare">
+          <a href="/products/anti-frizz-keratin-serum" class="card-link-wrapper">
+            <img src="{{ 'keratin-serum-hover.jpg' | asset_url }}" class="card-hover-bg" alt="Keratin Serum Hover">
+            <div class="card-rhode-top">
+              <span class="card-brand-label">haircare</span>
+            </div>
+            <div class="card-rhode-image">
+              <img src="{{ 'keratin-serum.png' | asset_url }}" alt="Keratin Serum" class="product-main-img">
+            </div>
+            <div class="card-rhode-footer">
+              <div class="card-meta">
+                <h3 class="card-name">KERATIN SERUM</h3>
+              </div>
+              <a href="/products/anti-frizz-keratin-serum" class="btn-rhode-buy-pill">BUY - RS. 1,500</a>
+            </div>
+            <div class="buy-button-hover" style="position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%) translateY(20px); width: 88%; background: white; color: #2c2b28; padding: 14px 20px; border-radius: 40px; text-align: center; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; opacity: 0; z-index: 20; transition: all 0.4s cubic-bezier(0.16,1,0.3,1); box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+                BUY KERATIN SERUM - RS. 1,500
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 4: Glow Serum -->
+        <div class="card card-rhode" data-category="serum">
+          <a href="/products/e7-korean-glass-skin-centella-sunscreen-spf50-copy" class="card-link-wrapper">
+            <img src="{{ 'glow-serum-hover.jpg' | asset_url }}" class="card-hover-bg" alt="Glow Serum Hover">
+            <div class="card-rhode-top">
+              <span class="card-brand-label">serum</span>
+            </div>
+            <div class="card-rhode-image">
+              <img src="{{ 'glow-serum-100.png' | asset_url }}" alt="Glow Serum" class="product-main-img">
+            </div>
+            <div class="card-rhode-footer">
+              <div class="card-meta">
+                <h3 class="card-name">GLOW SERUM</h3>
+              </div>
+              <a href="/products/e7-korean-glass-skin-centella-sunscreen-spf50-copy" class="btn-rhode-buy-pill">BUY - RS. 2,645</a>
+            </div>
+            <div class="buy-button-hover">
+                BUY GLOW SERUM - RS. 1,500
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 5: Glutathione Cream -->
+        <div class="card card-rhode" data-category="repair">
+          <a href="/products/glutathione-cream" class="card-link-wrapper">
+            <img src="{{ 'deep-hydration-100.jpg' | asset_url }}" class="card-hover-bg" alt="Glutathione Cream Hover">
+            <div class="card-rhode-top">
+              <span class="card-brand-label">repair</span>
+            </div>
+            <div class="card-rhode-image">
+              <img src="{{ 'glutathione-cream-100.png' | asset_url }}" alt="Glutathione Cream" class="product-main-img">
+            </div>
+            <div class="card-rhode-footer">
+              <div class="card-meta">
+                <h3 class="card-name">GLUTATHIONE CREAM</h3>
+              </div>
+              <a href="/products/glutathione-cream" class="btn-rhode-buy-pill">BUY - RS. 2,640</a>
+            </div>
+            <div class="buy-button-hover">
+                BUY GLUTATHIONE - RS. 1,500
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 6: Hair Mist -->
+        <div class="card card-rhode" data-category="haircare">
+          <a href="/products/floral-blossom-hair-mist" class="card-link-wrapper">
+            <img src="{{ 'hair-mist-hover.jpg' | asset_url }}" class="card-hover-bg" alt="Hair Mist Hover">
+            <div class="card-rhode-top">
+              <span class="card-brand-label">haircare</span>
+            </div>
+            <div class="card-rhode-image">
+              <img src="{{ 'hair-mist.png' | asset_url }}" alt="Hair Mist" class="product-main-img">
+            </div>
+            <div class="card-rhode-footer">
+              <div class="card-meta">
+                <h3 class="card-name">HAIR MIST</h3>
+              </div>
+              <a href="/products/floral-blossom-hair-mist" class="btn-rhode-buy-pill">BUY - RS. 1,500</a>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 7: Face Wash -->
+        <div class="card card-rhode" data-category="cleanser">
+          <a href="/products/e7-korean-glass-skin-centella-night-cream-copy" class="card-link-wrapper">
+            <img src="{{ 'deep-hydration-facewash.jpg' | asset_url }}" class="card-hover-bg" alt="Face Wash Hover">
+            <div class="card-rhode-top">
+              <span class="card-brand-label">cleanser</span>
+            </div>
+            <div class="card-rhode-image">
+              <img src="{{ 'facewash-100.png' | asset_url }}" alt="Face Wash" class="product-main-img">
+            </div>
+            <div class="card-rhode-footer">
+              <div class="card-meta">
+                <h3 class="card-name">CENTELLA WASH</h3>
+              </div>
+              <a href="/products/e7-korean-glass-skin-centella-night-cream-copy" class="btn-rhode-buy-pill">BUY - RS. 2,620</a>
+            </div>
+            <div class="buy-button-hover">
+                BUY FACE WASH - RS. 1,500
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 8: Anti Acne Serum -->
+        <div class="card card-rhode" data-category="antiacne">
+          <a href="/products/anti-acne" class="card-link-wrapper">
+            <img src="{{ 'hover-anti-acne.png' | asset_url }}" class="card-hover-bg" alt="Anti Acne Hover">
+            <div class="card-rhode-top">
+              <span class="card-brand-label">antiacne</span>
+            </div>
+            <div class="card-rhode-image">
+              <img src="{{ 'anti-acne-100.png' | asset_url }}" alt="Anti Acne Serum" class="product-main-img">
+            </div>
+            <div class="card-rhode-footer">
+              <div class="card-meta">
+                <h3 class="card-name">ANTI ACNE SERUM</h3>
+              </div>
+              <a href="/products/anti-acne" class="btn-rhode-buy-pill">BUY - RS. 1,500</a>
+            </div>
+            <div class="buy-button-hover" style="position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%) translateY(20px); width: 88%; background: white; color: #2c2b28; padding: 14px 20px; border-radius: 40px; text-align: center; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; opacity: 0; z-index: 20; transition: all 0.4s cubic-bezier(0.16,1,0.3,1); box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+                BUY ANTI ACNE - RS. 1,500
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 9: Sunscreen -->
+        <div class="card card-rhode" data-category="sunscreen">
+          <a href="/products/e7-korean-glass-skin-centella-face-wash-copy" class="card-link-wrapper">
+            <img src="{{ 'sunscreen-hover.jpg' | asset_url }}" class="card-hover-bg" alt="Sunscreen Hover">
+            <div class="card-rhode-top">
+              <span class="card-brand-label">sunscreen</span>
+            </div>
+            <div class="card-rhode-image">
+              <img src="{{ 'sunscreen-100.png' | asset_url }}" alt="Sunscreen" class="product-main-img">
+            </div>
+            <div class="card-rhode-footer">
+              <div class="card-meta">
+                <h3 class="card-name">SUNSCREEN</h3>
+              </div>
+              <a href="/products/e7-korean-glass-skin-centella-face-wash-copy" class="btn-rhode-buy-pill">BUY - RS. 2,735</a>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 10: Renewal Cleanser -->
+        <div class="card card-rhode" data-category="cleanser">
+          <a href="/products/renewal-cleanser" class="card-link-wrapper">
+            <img src="{{ 'rc-gal-2.jpg' | asset_url }}" class="card-hover-bg" alt="Renewal Cleanser Hover">
+            <div class='card-rhode-top'>
+              <span class="card-brand-label">cleanser</span>
+            </div>
+            <div class="card-rhode-image">
+              <img src="{{ 'rc-gal-1.png' | asset_url }}" alt="Renewal Cleanser" class="product-main-img">
+            </div>
+            <div class="card-rhode-footer">
+              <div class="card-meta">
+                <h3 class="card-name">RENEWAL CLEANSER</h3>
+              </div>
+              <a href="/products/renewal-cleanser" class="btn-rhode-buy-pill">BUY - RS. 2,820</a>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 11: Hydra Burst Moisturizer -->
+        <div class="card card-rhode" data-category="moisturizer">
+          <a href="/products/centella-moisturizer" class="card-link-wrapper">
+            <img src="{{ 'moisturizer-hover.jpg' | asset_url }}" class="card-hover-bg" alt="Hydra Moisturizer Hover">
+            <div class="card-rhode-top">
+              <span class="card-brand-label">moisturizer</span>
+            </div>
+            <div class="card-rhode-image">
+              <img src="{{ 'moisturizer-100.png' | asset_url }}" alt="Hydra Burst Moisturizer" class="product-main-img">
+            </div>
+            <div class="card-rhode-footer">
+              <div class="card-meta">
+                <h3 class="card-name">HYDRA BURST</h3>
+              </div>
+              <a href="/products/centella-moisturizer" class="btn-rhode-buy-pill">BUY - RS. 2,680</a>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 12: Renewal Toner -->
+        <div class="card card-rhode" data-category="toner">
+          <a href="/products/renewal-toner" class="card-link-wrapper">
+            <img src="{{ 'toner-hover.jpg' | asset_url }}" class="card-hover-bg" alt="Renewal Toner Hover">
+            <div class="card-rhode-top">
+              <span class="card-brand-label">toner</span>
+            </div>
+            <div class="card-rhode-image">
+              <img src="{{ 'renewal-toner-100.png' | asset_url }}" alt="Renewal Toner" class="product-main-img">
+            </div>
+            <div class="card-rhode-footer">
+              <div class="card-meta">
+                <h3 class="card-name">RENEWAL TONER</h3>
+              </div>
+              <a href="/products/renewal-toner" class="btn-rhode-buy-pill">BUY - RS. 2,780</a>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 13: Skin Refining Toner -->
+        <div class="card card-rhode" data-category="toner">
+          <a href="/products/skin-refining-toner" class="card-link-wrapper">
+            <div class="card-rhode-top">
+              <span class="card-brand-label">toner</span>
+            </div>
+            <div class="card-rhode-image">
+              <img src="{{ 'skin-refining-toner-main.png' | asset_url }}" alt="Skin Refining Toner" class="product-main-img">
+            </div>
+            <div class="card-rhode-footer">
+              <div class="card-meta">
+                <h3 class="card-name">SKIN REFINING TONER</h3>
+              </div>
+              <a href="/products/skin-refining-toner" class="btn-rhode-buy-pill">BUY - RS. 1,500</a>
+            </div>
+          </a>
+        </div></div></div>
+    </section>
