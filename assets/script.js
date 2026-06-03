@@ -339,22 +339,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /** Mobile homepage carousel: swipe bubble on card gap (fixed = never clipped) */
   function positionHomeSwipeBubble() {
-    const isMobile = window.matchMedia('(max-width: 768px)').matches;
-    const bubble = document.querySelector('.product-scroll-section .swipe-bubble--overlay');
+    const isMobile = window.matchMedia('(max-width: 850px)').matches;
     const track = document.getElementById('product-collection-scroll') || document.querySelector('.product-scroll-section .product-collection');
-
-    document.querySelectorAll('.product-scroll-section .card-rhode > .swipe-bubble:not(.swipe-bubble--overlay)').forEach((el) => {
-      el.style.setProperty('display', 'none', 'important');
-    });
-
-    if (!bubble) return;
-
-    if (!isMobile) {
-      bubble.style.top = '';
-      bubble.style.left = '';
-      return;
-    }
-
     if (!track) return;
 
     const card = Array.from(track.children).find((el) => {
@@ -362,23 +348,44 @@ document.addEventListener('DOMContentLoaded', () => {
       return el.offsetWidth > 0 && el.offsetHeight > 0 && window.getComputedStyle(el).display !== 'none';
     });
 
-    bubble.style.display = 'flex';
-    bubble.style.position = 'fixed';
-    bubble.style.zIndex = '10000';
-    bubble.style.pointerEvents = 'none';
-    bubble.style.width = '56px';
-    bubble.style.height = '56px';
-    bubble.style.transform = 'translateY(-50%)';
+    let bubble = document.getElementById('home-swipe-bubble')
+      || (card && card.querySelector('.swipe-bubble'))
+      || document.querySelector('.product-scroll-section .swipe-bubble');
 
-    if (!card) return;
+    if (!bubble) return;
 
-    const rect = card.getBoundingClientRect();
+    document.querySelectorAll('.product-scroll-section .swipe-bubble').forEach((b) => {
+      if (b !== bubble) b.style.setProperty('display', 'none', 'important');
+    });
+
+    if (!isMobile) {
+      bubble.style.position = '';
+      bubble.style.top = '';
+      bubble.style.left = '';
+      return;
+    }
+
+    const anchorCard = card || bubble.closest('.card-rhode');
+    if (!anchorCard) return;
+
+    const rect = anchorCard.getBoundingClientRect();
     const size = 56;
     const pad = 8;
     let left = rect.right + 6 - size / 2;
     left = Math.min(window.innerWidth - size - pad, Math.max(pad, left));
+
+    bubble.style.setProperty('display', 'flex', 'important');
+    bubble.style.position = 'fixed';
+    bubble.style.zIndex = '100000';
+    bubble.style.pointerEvents = 'none';
+    bubble.style.width = size + 'px';
+    bubble.style.height = size + 'px';
+    bubble.style.visibility = 'visible';
+    bubble.style.opacity = '1';
     bubble.style.top = (rect.top + rect.height * 0.42) + 'px';
     bubble.style.left = left + 'px';
+    bubble.style.right = 'auto';
+    bubble.style.transform = 'translateY(-50%)';
   }
 
   window.positionHomeSwipeBubble = positionHomeSwipeBubble;

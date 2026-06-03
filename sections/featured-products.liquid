@@ -28,25 +28,31 @@
         position: relative;
         overflow: visible;
       }
-      .product-scroll-section > .swipe-bubble--overlay {
+      .product-scroll-section .swipe-bubble--home,
+      .product-scroll-section .card-rhode > .swipe-bubble {
         display: flex !important;
-        position: fixed;
-        z-index: 10000;
-        width: 56px;
-        height: 56px;
-        top: 42vh;
-        left: calc(16px + (100vw - 32px) * 0.8 + 6px - 28px);
-        transform: translateY(-50%);
-        pointer-events: none;
-        background: #fff;
-        border-radius: 50%;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        visibility: visible !important;
+        opacity: 1 !important;
         align-items: center;
         justify-content: center;
+        width: 56px !important;
+        height: 56px !important;
+        min-width: 56px;
+        min-height: 56px;
+        background: #fff !important;
+        border-radius: 50% !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15) !important;
+        pointer-events: none;
       }
-      .product-scroll-section > .swipe-bubble--overlay span {
+      .product-scroll-section .swipe-bubble--home span,
+      .product-scroll-section .card-rhode > .swipe-bubble span {
         font-size: 0.52rem;
+        font-weight: 800;
+        color: #333;
         white-space: nowrap;
+      }
+      .product-scroll-section .card-rhode:has(.swipe-bubble--home) {
+        overflow: visible !important;
       }
       .product-scroll-section .card-rhode {
         overflow: hidden;
@@ -213,6 +219,11 @@
               BUY {{ block.settings.title | default: 'NIGHT CREAM' | upcase | replace: 'RENEWAL CLEANSER', 'KOREAN BRIGHTENING CLEANSER' | replace: 'Renewal Cleanser', 'Korean Brightening Cleanser' | replace: 'GEL CLEANSER', 'KOREAN BRIGHTENING CLEANSER' | replace: 'Gel Cleanser', 'Korean Brightening Cleanser' | replace: 'CENTELLA SERUM', 'GLOW SERUM' | replace: 'Centella Serum', 'Glow Serum' | replace: 'GLUTATHIONE CREAM', 'GLUTATHIONE BRIGHTENING CREAM' | replace: 'Glutathione Cream', 'Glutathione Brightening Cream' | replace: 'FACE WASH', 'CENTELLA FACE WASH' | replace: 'Face Wash', 'Centella Face Wash' | replace: 'ANTI ACNE', 'ANTI ACNE SERUM ( TEA TREE OIL)' | replace: 'Anti Acne', 'Anti Acne Serum ( Tea Tree Oil)' | replace: 'SUNSCREEN SPF60+', 'TINTED CENTELLA SUNSCREEN SPF 60+' | replace: 'Sunscreen SPF60+', 'Tinted Centella Sunscreen SPF 60+' | replace: 'CENTELLA MOISTURIZER', 'CENTELLA HYDRA MOISTURIZER' | replace: 'Centella Moisturizer', 'Centella Hydra Moisturizer' | replace: 'HYDRA BURST MOISTURIZER', 'CENTELLA HYDRA MOISTURIZER' | replace: 'Hydra Burst Moisturizer', 'Centella Hydra Moisturizer' | replace: 'RENEWAL TONER', 'GLYCOLIC RENEWAL TONER' | replace: 'Renewal Toner', 'Glycolic Renewal Toner' | replace: 'OIL TO FOAM CLEANSER', 'OIL TO FOAM CLEANSER (MAKEUP REMOVAL)' | replace: 'Oil to Foam Cleanser', 'Oil to Foam Cleanser (makeup removal)' }} - {{ b_custom_price }}
             </div>
           </a>
+          {% if forloop.first %}
+            <div class="swipe-bubble mobile-only swipe-bubble--home" id="home-swipe-bubble" aria-hidden="false">
+              <span>swipe</span>
+            </div>
+          {% endif %}
         </div>
       endfor %}
     {% else %}
@@ -371,45 +382,53 @@
       </div>
     </div>
   </div>
-  <div class="swipe-bubble mobile-only swipe-bubble--overlay" role="presentation">
-    <span>swipe</span>
-  </div>
 </section>
 
 <script>
   (function placeSwipeBubble() {
     function run() {
-      if (window.innerWidth > 768) return;
-      var bubble = document.querySelector('.product-scroll-section .swipe-bubble--overlay');
+      if (window.innerWidth > 850) return;
       var track = document.getElementById('product-collection-scroll');
-      if (!bubble || !track) return;
+      if (!track) return;
       var card = null;
       for (var i = 0; i < track.children.length; i++) {
         var c = track.children[i];
         if (!c.classList || !c.classList.contains('card-rhode')) continue;
         if (c.offsetWidth > 0 && window.getComputedStyle(c).display !== 'none') { card = c; break; }
       }
+      var bubble = document.getElementById('home-swipe-bubble')
+        || (card && card.querySelector('.swipe-bubble'))
+        || document.querySelector('.product-scroll-section .swipe-bubble');
+      if (!bubble) return;
+      document.querySelectorAll('.product-scroll-section .swipe-bubble').forEach(function(b) {
+        if (b !== bubble) b.style.display = 'none';
+      });
+      if (!card && bubble.closest) card = bubble.closest('.card-rhode');
       if (!card) return;
       var r = card.getBoundingClientRect();
       var size = 56, pad = 8;
       var left = Math.min(window.innerWidth - size - pad, Math.max(pad, r.right + 6 - size / 2));
-      bubble.style.display = 'flex';
+      bubble.style.setProperty('display', 'flex', 'important');
       bubble.style.position = 'fixed';
-      bubble.style.zIndex = '10000';
+      bubble.style.zIndex = '100000';
       bubble.style.width = size + 'px';
       bubble.style.height = size + 'px';
       bubble.style.top = (r.top + r.height * 0.42) + 'px';
       bubble.style.left = left + 'px';
+      bubble.style.right = 'auto';
       bubble.style.transform = 'translateY(-50%)';
+      bubble.style.visibility = 'visible';
+      bubble.style.opacity = '1';
     }
     run();
     document.addEventListener('DOMContentLoaded', run);
     window.addEventListener('resize', run);
     window.addEventListener('scroll', run, { passive: true });
     window.positionHomeSwipeBubble = run;
-    setTimeout(run, 100);
-    setTimeout(run, 500);
-    setTimeout(run, 1500);
+    setTimeout(run, 50);
+    setTimeout(run, 300);
+    setTimeout(run, 800);
+    setTimeout(run, 2000);
   })();
 
   (function initProductSlider() {
