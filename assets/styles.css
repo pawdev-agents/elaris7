@@ -2278,9 +2278,26 @@ a { color: inherit; text-decoration: none; }
   display: none !important;
 }
 
+/* Product PDP: inset content so gallery/details do not hug screen edges */
+@media (min-width: 901px) {
+  .product-page {
+    margin: 0 auto 24px !important;
+    max-width: 1240px !important;
+    width: calc(100% - 64px) !important;
+    box-sizing: border-box !important;
+  }
+
+  .product-page .product-grid {
+    max-width: 100% !important;
+  }
+}
+
 @media (max-width: 900px) {
   .product-page {
     padding-bottom: 0 !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    box-sizing: border-box !important;
   }
 }
 
