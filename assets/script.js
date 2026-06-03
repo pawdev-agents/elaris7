@@ -337,60 +337,48 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(positionHomeSwipeBubble);
   }
 
-  /** Mobile homepage carousel: full swipe circle overlapping card gap (not clipped by scroll) */
+  /** Mobile homepage carousel: swipe bubble on card gap (fixed = never clipped) */
   function positionHomeSwipeBubble() {
     const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    const bubble = document.querySelector('.product-scroll-section .swipe-bubble--overlay');
     const track = document.getElementById('product-collection-scroll') || document.querySelector('.product-scroll-section .product-collection');
-    let bubble = document.querySelector('.swipe-bubble--overlay');
 
-    const cards = track ? Array.from(track.querySelectorAll(':scope > .card-rhode')) : [];
-    const firstVisibleCard = cards.find((c) => {
-      const st = window.getComputedStyle(c);
-      return st.display !== 'none' && c.offsetWidth > 0 && c.offsetHeight > 0;
+    document.querySelectorAll('.product-scroll-section .card-rhode > .swipe-bubble:not(.swipe-bubble--overlay)').forEach((el) => {
+      el.style.setProperty('display', 'none', 'important');
     });
-
-    if (!bubble && firstVisibleCard) {
-      bubble = firstVisibleCard.querySelector(':scope > .swipe-bubble.mobile-only');
-    }
-
-    if (document.querySelector('.swipe-bubble--overlay')) {
-      document.querySelectorAll('.card-rhode > .swipe-bubble:not(.swipe-bubble--overlay)').forEach((el) => {
-        el.style.setProperty('display', 'none', 'important');
-      });
-    }
 
     if (!bubble) return;
 
-    if (!isMobile || !track) {
-      bubble.style.cssText = '';
-      bubble.classList.remove('is-positioned');
+    if (!isMobile) {
+      bubble.style.top = '';
+      bubble.style.left = '';
       return;
     }
 
-    const card = firstVisibleCard;
-    if (!card) {
-      bubble.style.display = 'none';
-      return;
-    }
+    if (!track) return;
+
+    const card = Array.from(track.children).find((el) => {
+      if (!el.classList || !el.classList.contains('card-rhode')) return false;
+      return el.offsetWidth > 0 && el.offsetHeight > 0 && window.getComputedStyle(el).display !== 'none';
+    });
+
+    bubble.style.display = 'flex';
+    bubble.style.position = 'fixed';
+    bubble.style.zIndex = '10000';
+    bubble.style.pointerEvents = 'none';
+    bubble.style.width = '56px';
+    bubble.style.height = '56px';
+    bubble.style.transform = 'translateY(-50%)';
+
+    if (!card) return;
 
     const rect = card.getBoundingClientRect();
     const size = 56;
-    const gapHalf = 6;
-    let left = rect.right + gapHalf - size / 2;
     const pad = 8;
+    let left = rect.right + 6 - size / 2;
     left = Math.min(window.innerWidth - size - pad, Math.max(pad, left));
-
-    bubble.classList.add('is-positioned');
-    bubble.style.display = 'flex';
-    bubble.style.position = 'fixed';
-    bubble.style.width = size + 'px';
-    bubble.style.height = size + 'px';
     bubble.style.top = (rect.top + rect.height * 0.42) + 'px';
     bubble.style.left = left + 'px';
-    bubble.style.right = 'auto';
-    bubble.style.transform = 'translateY(-50%)';
-    bubble.style.zIndex = '10000';
-    bubble.style.pointerEvents = 'none';
   }
 
   window.positionHomeSwipeBubble = positionHomeSwipeBubble;

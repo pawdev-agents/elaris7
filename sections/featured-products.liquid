@@ -28,7 +28,26 @@
         position: relative;
         overflow: visible;
       }
-      /* Swipe bubble position: script.js positionHomeSwipeBubble (fixed, overlaps card gap) */
+      .product-scroll-section > .swipe-bubble--overlay {
+        display: flex !important;
+        position: fixed;
+        z-index: 10000;
+        width: 56px;
+        height: 56px;
+        top: 42vh;
+        left: calc(16px + (100vw - 32px) * 0.8 + 6px - 28px);
+        transform: translateY(-50%);
+        pointer-events: none;
+        background: #fff;
+        border-radius: 50%;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        align-items: center;
+        justify-content: center;
+      }
+      .product-scroll-section > .swipe-bubble--overlay span {
+        font-size: 0.52rem;
+        white-space: nowrap;
+      }
       .product-scroll-section .card-rhode {
         overflow: hidden;
       }
@@ -352,12 +371,47 @@
       </div>
     </div>
   </div>
-  <div class="swipe-bubble mobile-only swipe-bubble--overlay" aria-hidden="true">
+  <div class="swipe-bubble mobile-only swipe-bubble--overlay" role="presentation">
     <span>swipe</span>
   </div>
 </section>
 
 <script>
+  (function placeSwipeBubble() {
+    function run() {
+      if (window.innerWidth > 768) return;
+      var bubble = document.querySelector('.product-scroll-section .swipe-bubble--overlay');
+      var track = document.getElementById('product-collection-scroll');
+      if (!bubble || !track) return;
+      var card = null;
+      for (var i = 0; i < track.children.length; i++) {
+        var c = track.children[i];
+        if (!c.classList || !c.classList.contains('card-rhode')) continue;
+        if (c.offsetWidth > 0 && window.getComputedStyle(c).display !== 'none') { card = c; break; }
+      }
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      var size = 56, pad = 8;
+      var left = Math.min(window.innerWidth - size - pad, Math.max(pad, r.right + 6 - size / 2));
+      bubble.style.display = 'flex';
+      bubble.style.position = 'fixed';
+      bubble.style.zIndex = '10000';
+      bubble.style.width = size + 'px';
+      bubble.style.height = size + 'px';
+      bubble.style.top = (r.top + r.height * 0.42) + 'px';
+      bubble.style.left = left + 'px';
+      bubble.style.transform = 'translateY(-50%)';
+    }
+    run();
+    document.addEventListener('DOMContentLoaded', run);
+    window.addEventListener('resize', run);
+    window.addEventListener('scroll', run, { passive: true });
+    window.positionHomeSwipeBubble = run;
+    setTimeout(run, 100);
+    setTimeout(run, 500);
+    setTimeout(run, 1500);
+  })();
+
   (function initProductSlider() {
     const track = document.getElementById('product-collection-scroll');
     const nextBtn = document.getElementById('scroll-next-btn');
