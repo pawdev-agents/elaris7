@@ -1261,7 +1261,7 @@ a { color: inherit; text-decoration: none; }
   }
 
   .swipe-bubble {
-    right: 8px;
+    right: -18px;
   }
 }
 
