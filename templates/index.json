@@ -69,8 +69,7 @@
             "brand_label": "nightcream",
             "badge": "bestseller",
             "reviews": "16k",
-            "main_image": "shopify://shop_images/night_cream-100_jpg_a81cb520-4a41-4b5f-9e57-a45d8fb02454.jpg",
-            "asset_image": "night-cream.jpg",
+            "asset_image": "night-cream.png",
             "asset_hover_image": "night-cream-hover.jpg",
             "product_link": "/products/night-cream"
           }
@@ -84,7 +83,7 @@
             "brand_label": "serum",
             "badge": "new",
             "reviews": "8k",
-            "asset_image": "tranexamic-serum.jpg",
+            "asset_image": "tranexamic-serum.png",
             "asset_hover_image": "tranexamic-meet-1.jpg",
             "product_link": "/products/tranexamic-serum"
           }
@@ -98,7 +97,7 @@
             "brand_label": "haircare",
             "badge": "",
             "reviews": "6k",
-            "asset_image": "keratin-serum.jpg",
+            "asset_image": "keratin-serum.png",
             "asset_hover_image": "keratin-serum-hover.jpg",
             "product_link": "/products/anti-frizz-keratin-serum"
           }
@@ -126,7 +125,7 @@
             "brand_label": "repair",
             "badge": "",
             "reviews": "9k",
-            "asset_image": "glutathione-cream-100.jpg",
+            "asset_image": "glutathione-cream-100.png",
             "asset_hover_image": "deep-hydration-100.jpg",
             "product_link": "/products/glutathione-cream"
           }
@@ -140,7 +139,7 @@
             "brand_label": "haircare",
             "badge": "",
             "reviews": "5k",
-            "asset_image": "hair-mist.jpg",
+            "asset_image": "hair-mist.png",
             "asset_hover_image": "hair-mist-hover.jpg",
             "product_link": "/products/floral-blossom-hair-mist"
           }
@@ -154,7 +153,7 @@
             "brand_label": "cleanser",
             "badge": "",
             "reviews": "11k",
-            "asset_image": "facewash-100.jpg",
+            "asset_image": "facewash-100.png",
             "asset_hover_image": "deep-hydration-facewash.jpg",
             "product_link": "/products/e7-korean-glass-skin-centella-night-cream-copy"
           }
@@ -168,7 +167,7 @@
             "brand_label": "antiacne",
             "badge": "",
             "reviews": "14k",
-            "asset_image": "anti-acne-100.jpg",
+            "asset_image": "anti-acne-100.png",
             "asset_hover_image": "hover-anti-acne.png",
             "product_link": "/products/anti-acne"
           }
@@ -182,7 +181,7 @@
             "brand_label": "sunscreen",
             "badge": "",
             "reviews": "7k",
-            "asset_image": "sunscreen-100.jpg",
+            "asset_image": "sunscreen-100.png",
             "asset_hover_image": "sunscreen-hover.jpg",
             "product_link": "/products/e7-korean-glass-skin-centella-face-wash-copy"
           }
@@ -196,7 +195,7 @@
             "brand_label": "cleanser",
             "badge": "",
             "reviews": "10k",
-            "asset_image": "rc-gal-1.jpg",
+            "asset_image": "rc-gal-1.png",
             "asset_hover_image": "rc-gal-2.jpg",
             "product_link": "/products/renewal-cleanser"
           }
@@ -210,7 +209,7 @@
             "brand_label": "moisturizer",
             "badge": "",
             "reviews": "13k",
-            "asset_image": "moisturizer-100.jpg",
+            "asset_image": "moisturizer-100.png",
             "asset_hover_image": "moisturizer-hover.jpg",
             "product_link": "/products/centella-moisturizer"
           }
@@ -224,7 +223,7 @@
             "brand_label": "toner",
             "badge": "",
             "reviews": "8k",
-            "asset_image": "renewal toner-100.jpg",
+            "asset_image": "renewal-toner-100.png",
             "asset_hover_image": "toner-hover.jpg",
             "product_link": "/products/renewal-toner"
           }

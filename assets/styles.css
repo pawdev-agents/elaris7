@@ -1246,13 +1246,6 @@ a { color: inherit; text-decoration: none; }
   }
 }
 
-/* When blend mode is unsupported, match card to white product photos */
-@supports not (mix-blend-mode: multiply) {
-  .card-rhode,
-  .card-rhode-image {
-    background-color: #ffffff;
-  }
-}
 
 
 

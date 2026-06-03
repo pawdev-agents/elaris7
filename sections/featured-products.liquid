@@ -50,7 +50,7 @@
           <span class="card-brand-label">oil-to-foam</span>
         </div>
         <div class="card-rhode-image">
-          <img src="{{ 'oil-to-foam-main.jpg' | asset_url }}" alt="Oil to Foam Cleanser" class="product-main-img">
+          <img src="{{ 'oil-to-foam-main.png' | asset_url }}" alt="Oil to Foam Cleanser" class="product-main-img">
         </div>
         <div class="card-rhode-footer">
           <div class="card-meta">
@@ -73,7 +73,7 @@
           <span class="card-brand-label">toner</span>
         </div>
         <div class="card-rhode-image">
-          <img src="{{ 'skin-refining-toner-main.jpeg' | asset_url }}" alt="Skin Refining Toner" class="product-main-img">
+          <img src="{{ 'skin-refining-toner-main.png' | asset_url }}" alt="Skin Refining Toner" class="product-main-img">
         </div>
         <div class="card-rhode-footer">
           <div class="card-meta">
@@ -96,7 +96,7 @@
           <span class="card-brand-label">regrow-spray</span>
         </div>
         <div class="card-rhode-image">
-          <img src="{{ 'hair-regrow-main.jpeg' | asset_url }}" alt="Hair Regrow Spray" class="product-main-img">
+          <img src="{{ 'hair-regrow-main.png' | asset_url }}" alt="Hair Regrow Spray" class="product-main-img">
         </div>
         <div class="card-rhode-footer">
           <div class="card-meta">
@@ -139,12 +139,12 @@
             <div class="card-rhode-image">
               {%- assign card_asset_image = block.settings.asset_image -%}
               {%- if b_handle == 'renewal-cleanser' -%}
-                {%- assign card_asset_image = 'cleanser1.jpeg' -%}
+                {%- assign card_asset_image = 'rc-gal-1.png' -%}
               {%- endif -%}
-              {% if block.settings.main_image != blank and b_handle != 'renewal-cleanser' %}
-                {{ block.settings.main_image | image_url: width: 800 | image_tag: alt: block.settings.title, class: 'product-main-img' }}
-              {% elsif card_asset_image != blank %}
+              {% if card_asset_image != blank %}
                 <img src="{{ card_asset_image | asset_url }}" alt="{{ block.settings.title }}" class="product-main-img">
+              {% elsif block.settings.main_image != blank %}
+                {{ block.settings.main_image | image_url: width: 800 | image_tag: alt: block.settings.title, class: 'product-main-img' }}
               {% else %}
                 <div class="product-placeholder-img"></div>
               {% endif %}
@@ -193,7 +193,7 @@
     {% else %}
       {% comment %} Fallback Items if no blocks exist {% endcomment %}
       {%- assign fallback_names = "Oil to Foam Cleanser (makeup removal),Korean Brightening Cleanser,Hair Regrow Spray,Centella Night Cream,Tranexamic Brightening Serum,Anti Frizz Keratin Serum,Glow Serum,Glutathione Brightening Cream,Floral Blossom Hair Mist,Centella Face Wash,Anti Acne Serum ( Tea Tree Oil),Tinted Centella Sunscreen SPF 60+,Korean Brightening Cleanser,Centella Hydra Moisturizer,Glycolic Renewal Toner" | split: "," -%}
-      {%- assign fallback_images = "oil-to-foam-main.jpg,cleanser1.jpeg,hair-regrow-main.jpeg,night-cream.jpg,tranexamic-serum.jpg,keratin-serum.jpg,glow-serum-100.png,glutathione-cream-100.jpg,hair-mist.jpg,facewash-100.jpg,anti-acne-100.jpg,sunscreen-100.jpg,cleanser1.jpeg,moisturizer-100.jpg,renewal toner-100.jpg" | split: "," -%}
+      {%- assign fallback_images = "oil-to-foam-main.png,rc-gal-1.png,hair-regrow-main.png,night-cream.png,tranexamic-serum.png,keratin-serum.png,glow-serum-100.png,glutathione-cream-100.png,hair-mist.png,facewash-100.png,anti-acne-100.png,sunscreen-100.png,rc-gal-1.png,moisturizer-100.png,renewal-toner-100.png" | split: "," -%}
       {%- assign fallback_hovers = "oil-to-foam-hover.jpg,rc-gal-2.jpg,hair-mist-hover.jpg,night-cream-hover.jpg,tranexamic-meet-1.jpg,keratin-serum-hover.jpg,glow-serum-hover.jpg,deep-hydration-100.jpg,hair-mist-hover.jpg,deep-hydration-facewash.jpg,hover-anti-acne.png,sunscreen-hover.jpg,rc-gal-2.jpg,moisturizer-hover.jpg,toner-hover.jpg" | split: "," -%}
       {%- assign fallback_labels = "korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,anti-acne,korean-glass-skin,korean-brightening,korean-glass-skin,featured" | split: "," -%}
       
@@ -234,11 +234,6 @@
 
         {%- assign current_prod = all_products[phandle] -%}
         {%- assign pimage = fallback_images[i] | asset_url -%}
-        {%- if phandle == 'renewal-cleanser' -%}
-          {%- assign pimage = 'cleanser1.jpeg' | asset_url -%}
-        {%- elsif current_prod.featured_image != blank -%}
-          {%- assign pimage = current_prod.featured_image | img_url: '800x800' -%}
-        {%- endif -%}
         
         {%- assign phover = fallback_hovers[i] | asset_url -%}
         {%- if current_prod.images.size > 1 -%}
