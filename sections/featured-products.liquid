@@ -24,26 +24,32 @@
       filter: none;
     }
     @media (max-width: 768px) {
+      .product-scroll-section {
+        position: relative;
+        overflow: visible;
+      }
+      .product-scroll-section > .swipe-bubble--carousel {
+        display: flex !important;
+        position: absolute;
+        top: 38%;
+        left: calc(16px + (100% - 32px) * 0.8 + 6px - 30px);
+        right: auto;
+        transform: translateY(-50%);
+        width: 60px;
+        height: 60px;
+        z-index: 800;
+        pointer-events: none;
+      }
+      .product-scroll-section > .swipe-bubble--carousel span {
+        font-size: 0.52rem;
+        white-space: nowrap;
+        letter-spacing: 0.02em;
+      }
+      .product-collection .swipe-bubble {
+        display: none !important;
+      }
       .product-scroll-section .card-rhode {
         overflow: hidden;
-      }
-      .product-scroll-section .product-collection > .card-rhode:first-child {
-        overflow: visible !important;
-      }
-      .product-scroll-section .product-collection > .card-rhode:first-child > .card-link-wrapper {
-        overflow: hidden;
-        border-radius: 12px;
-        height: 100%;
-      }
-      .product-scroll-section .swipe-bubble {
-        right: -26px;
-        width: 62px;
-        height: 62px;
-        z-index: 500;
-      }
-      .product-scroll-section .swipe-bubble span {
-        font-size: 0.55rem;
-        white-space: nowrap;
       }
       .product-scroll-section .card-rhode-image {
         padding: 10px 16px 6px;
@@ -65,7 +71,11 @@
     <button class="scroll-arrow next" id="scroll-next-btn">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
     </button>
-  </div><div class="product-collection" id="product-collection-scroll"><!-- NEW PRODUCTS (Hardcoded to ensure they show up even with blocks) -->
+  </div>
+  <div class="swipe-bubble mobile-only swipe-bubble--carousel" aria-hidden="true">
+    <span>swipe</span>
+  </div>
+  <div class="product-collection" id="product-collection-scroll"><!-- NEW PRODUCTS (Hardcoded to ensure they show up even with blocks) -->
     <!-- Oil to Foam Cleanser -->
     <div class="card card-rhode" data-category="korean-glass-skin">
       <a href="/products/oil-to-foam-cleanser" class="card-link-wrapper">
@@ -206,12 +216,6 @@
               BUY {{ block.settings.title | default: 'NIGHT CREAM' | upcase | replace: 'RENEWAL CLEANSER', 'KOREAN BRIGHTENING CLEANSER' | replace: 'Renewal Cleanser', 'Korean Brightening Cleanser' | replace: 'GEL CLEANSER', 'KOREAN BRIGHTENING CLEANSER' | replace: 'Gel Cleanser', 'Korean Brightening Cleanser' | replace: 'CENTELLA SERUM', 'GLOW SERUM' | replace: 'Centella Serum', 'Glow Serum' | replace: 'GLUTATHIONE CREAM', 'GLUTATHIONE BRIGHTENING CREAM' | replace: 'Glutathione Cream', 'Glutathione Brightening Cream' | replace: 'FACE WASH', 'CENTELLA FACE WASH' | replace: 'Face Wash', 'Centella Face Wash' | replace: 'ANTI ACNE', 'ANTI ACNE SERUM ( TEA TREE OIL)' | replace: 'Anti Acne', 'Anti Acne Serum ( Tea Tree Oil)' | replace: 'SUNSCREEN SPF60+', 'TINTED CENTELLA SUNSCREEN SPF 60+' | replace: 'Sunscreen SPF60+', 'Tinted Centella Sunscreen SPF 60+' | replace: 'CENTELLA MOISTURIZER', 'CENTELLA HYDRA MOISTURIZER' | replace: 'Centella Moisturizer', 'Centella Hydra Moisturizer' | replace: 'HYDRA BURST MOISTURIZER', 'CENTELLA HYDRA MOISTURIZER' | replace: 'Hydra Burst Moisturizer', 'Centella Hydra Moisturizer' | replace: 'RENEWAL TONER', 'GLYCOLIC RENEWAL TONER' | replace: 'Renewal Toner', 'Glycolic Renewal Toner' | replace: 'OIL TO FOAM CLEANSER', 'OIL TO FOAM CLEANSER (MAKEUP REMOVAL)' | replace: 'Oil to Foam Cleanser', 'Oil to Foam Cleanser (makeup removal)' }} - {{ b_custom_price }}
             </div>
           </a>
-          
-          {% if forloop.first %}
-            <div class="swipe-bubble mobile-only">
-              <span>swipe</span>
-            </div>
-          {% endif %}
         </div>
       endfor %}
     {% else %}
@@ -330,12 +334,6 @@
               BUY {{ current_prod.title | default: pname | upcase | replace: 'RENEWAL CLEANSER', 'KOREAN BRIGHTENING CLEANSER' | replace: 'Renewal Cleanser', 'Korean Brightening Cleanser' | replace: 'GEL CLEANSER', 'KOREAN BRIGHTENING CLEANSER' | replace: 'Gel Cleanser', 'Korean Brightening Cleanser' | replace: 'CENTELLA SERUM', 'GLOW SERUM' | replace: 'Centella Serum', 'Glow Serum' | replace: 'GLUTATHIONE CREAM', 'GLUTATHIONE BRIGHTENING CREAM' | replace: 'Glutathione Cream', 'Glutathione Brightening Cream' | replace: 'FACE WASH', 'CENTELLA FACE WASH' | replace: 'Face Wash', 'Centella Face Wash' | replace: 'ANTI ACNE', 'ANTI ACNE SERUM ( TEA TREE OIL)' | replace: 'Anti Acne', 'Anti Acne Serum ( Tea Tree Oil)' | replace: 'SUNSCREEN SPF60+', 'TINTED CENTELLA SUNSCREEN SPF 60+' | replace: 'Sunscreen SPF60+', 'Tinted Centella Sunscreen SPF 60+' | replace: 'CENTELLA MOISTURIZER', 'CENTELLA HYDRA MOISTURIZER' | replace: 'Centella Moisturizer', 'Centella Hydra Moisturizer' | replace: 'HYDRA BURST MOISTURIZER', 'CENTELLA HYDRA MOISTURIZER' | replace: 'Hydra Burst Moisturizer', 'Centella Hydra Moisturizer' | replace: 'RENEWAL TONER', 'GLYCOLIC RENEWAL TONER' | replace: 'Renewal Toner', 'Glycolic Renewal Toner' | replace: 'OIL TO FOAM CLEANSER', 'OIL TO FOAM CLEANSER (MAKEUP REMOVAL)' | replace: 'Oil to Foam Cleanser', 'Oil to Foam Cleanser (makeup removal)' }} - {{ pprice }}
             </div>
           </a>
-          
-          {% if forloop.first %}
-            <div class="swipe-bubble mobile-only">
-              <span>swipe</span>
-            </div>
-          {% endif %}
       {% endfor %}
     {% endif %}
 
