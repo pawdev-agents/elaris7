@@ -1,11 +1,25 @@
 <footer class="site-footer-rhode">
   <a href="{{ routes.root_url }}" class="footer-logo-massive" style="text-decoration: none; display: block; text-align: center;">
-    <h1 class="logo-text-giant">Elaris7</h1>
+    <img
+      src="{{ 'elaris7-footer-logo.png' | asset_url }}"
+      alt="Elaris7"
+      class="footer-logo-img-massive"
+      width="720"
+      height="168"
+      loading="lazy"
+    >
   </a>
 
   <div class="footer-main-grid">
     <div class="footer-column newsletter-column">
-      <p class="newsletter-intro">Elaris 7</p>
+      <img
+        src="{{ 'elaris7-footer-logo.png' | asset_url }}"
+        alt="Elaris7"
+        class="footer-logo-img-intro"
+        width="200"
+        height="48"
+        loading="lazy"
+      >
       <p class="newsletter-sub">Glaze your inbox with tips, tricks & exclusive content from Elaris7.</p>
 
       {%- form 'customer', class: 'footer-newsletter-form', id: 'FooterNewsletterForm' -%}
@@ -82,8 +96,28 @@
 </footer>
 
 <style>
-  .site-footer-rhode .logo-text-giant {
-    text-transform: none;
+  .site-footer-rhode .footer-logo-img-massive {
+    display: block;
+    width: min(720px, 92vw);
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+
+  .site-footer-rhode .footer-logo-img-intro {
+    display: block;
+    width: auto;
+    max-width: 200px;
+    height: auto;
+    max-height: 48px;
+    object-fit: contain;
+    margin-bottom: 12px;
+  }
+
+  .site-footer-rhode .footer-logo-massive {
+    margin-bottom: 60px;
+    padding: 20px;
   }
 
   .site-footer-rhode .footer-main-grid {
