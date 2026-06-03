@@ -28,26 +28,7 @@
         position: relative;
         overflow: visible;
       }
-      .product-scroll-section > .swipe-bubble--overlay {
-        display: flex !important;
-        position: absolute;
-        top: 50%;
-        left: calc(16px + (100% - 32px) * 0.8 - 76px);
-        right: auto;
-        transform: translateY(-50%);
-        width: 56px;
-        height: 56px;
-        z-index: 999;
-        pointer-events: none;
-        background: #fff;
-        border-radius: 50%;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-      }
-      .product-scroll-section > .swipe-bubble--overlay span {
-        font-size: 0.52rem;
-        white-space: nowrap;
-        letter-spacing: 0.02em;
-      }
+      /* Swipe bubble position: script.js positionHomeSwipeBubble (fixed, overlaps card gap) */
       .product-scroll-section .card-rhode {
         overflow: hidden;
       }
@@ -408,6 +389,10 @@
         nextBtn.style.visibility = atEnd ? 'hidden' : 'visible';
       });
 
+      track.addEventListener('scroll', function() {
+        if (typeof window.positionHomeSwipeBubble === 'function') window.positionHomeSwipeBubble();
+      }, { passive: true });
+
       // Initial state
       prevBtn.style.visibility = 'hidden';
       // Ensure right arrow is shown if content overflows
@@ -415,6 +400,7 @@
         if (track.scrollWidth > track.clientWidth) {
           nextBtn.style.visibility = 'visible';
         }
+        if (typeof window.positionHomeSwipeBubble === 'function') window.positionHomeSwipeBubble();
       }, 500);
 
       // Drag to scroll for desktop mice

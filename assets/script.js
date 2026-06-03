@@ -333,7 +333,67 @@ document.addEventListener('DOMContentLoaded', () => {
       const menuScroll = document.querySelector('.menu-scroll-area');
       if (menuScroll) menuScroll.scrollTop = 0;
     }
+
+    requestAnimationFrame(positionHomeSwipeBubble);
   }
+
+  /** Mobile homepage carousel: full swipe circle overlapping card gap (not clipped by scroll) */
+  function positionHomeSwipeBubble() {
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    const track = document.getElementById('product-collection-scroll') || document.querySelector('.product-scroll-section .product-collection');
+    let bubble = document.querySelector('.swipe-bubble--overlay');
+
+    const cards = track ? Array.from(track.querySelectorAll(':scope > .card-rhode')) : [];
+    const firstVisibleCard = cards.find((c) => {
+      const st = window.getComputedStyle(c);
+      return st.display !== 'none' && c.offsetWidth > 0 && c.offsetHeight > 0;
+    });
+
+    if (!bubble && firstVisibleCard) {
+      bubble = firstVisibleCard.querySelector(':scope > .swipe-bubble.mobile-only');
+    }
+
+    if (document.querySelector('.swipe-bubble--overlay')) {
+      document.querySelectorAll('.card-rhode > .swipe-bubble:not(.swipe-bubble--overlay)').forEach((el) => {
+        el.style.setProperty('display', 'none', 'important');
+      });
+    }
+
+    if (!bubble) return;
+
+    if (!isMobile || !track) {
+      bubble.style.cssText = '';
+      bubble.classList.remove('is-positioned');
+      return;
+    }
+
+    const card = firstVisibleCard;
+    if (!card) {
+      bubble.style.display = 'none';
+      return;
+    }
+
+    const rect = card.getBoundingClientRect();
+    const size = 56;
+    const gapHalf = 6;
+    let left = rect.right + gapHalf - size / 2;
+    const pad = 8;
+    left = Math.min(window.innerWidth - size - pad, Math.max(pad, left));
+
+    bubble.classList.add('is-positioned');
+    bubble.style.display = 'flex';
+    bubble.style.position = 'fixed';
+    bubble.style.width = size + 'px';
+    bubble.style.height = size + 'px';
+    bubble.style.top = (rect.top + rect.height * 0.42) + 'px';
+    bubble.style.left = left + 'px';
+    bubble.style.right = 'auto';
+    bubble.style.transform = 'translateY(-50%)';
+    bubble.style.zIndex = '10000';
+    bubble.style.pointerEvents = 'none';
+  }
+
+  window.positionHomeSwipeBubble = positionHomeSwipeBubble;
 
   // Click Handler for Filters
   document.addEventListener('click', (e) => {
@@ -381,6 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!initialCat) initialCat = 'featured';
 
     applyFilter(initialCat, false);
+    setTimeout(positionHomeSwipeBubble, 200);
 
     if (slugPm && slugPm[1] === 'korean-glass-skin') {
       document.querySelectorAll('.glass-collection-bundle-card').forEach((el) => {
@@ -409,6 +470,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (heroSection) heroSection.style.display = 'none';
   })();
 
+
+  const homeProductTrack = document.getElementById('product-collection-scroll');
+  if (homeProductTrack) {
+    homeProductTrack.addEventListener('scroll', positionHomeSwipeBubble, { passive: true });
+  }
+  window.addEventListener('resize', positionHomeSwipeBubble);
+  window.addEventListener('scroll', positionHomeSwipeBubble, { passive: true });
+  setTimeout(positionHomeSwipeBubble, 400);
 
   // --- BACK BUTTON RESET ---
   // Ensuring the "Add to Bag" button resets when navigating back
