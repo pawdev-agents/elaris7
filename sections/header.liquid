@@ -1,4 +1,7 @@
-<header class="site-header {% if template == 'index' %}is-home{% endif %}">
+{%- if template.name == 'product' -%}
+  {{ 'styles.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+<header class="site-header{% if template == 'index' %} is-home{% endif %}{% if template.name == 'product' %} is-product{% endif %}">
   {%- assign mega_names = "NIGHT CREAM,TRANEXAMIC SERUM,ANTI FRIZZ KERATIN SERUM,GLOW SERUM,GLUTATHIONE BRIGHTENING CREAM,FLORAL BLOSSOM HAIR MIST,CENTELLA FACE WASH,ANTI ACNE SERUM ( TEA TREE OIL),TINTED CENTELLA SUNSCREEN SPF 60+,KOREAN BRIGHTENING CLEANSER,CENTELLA HYDRA MOISTURIZER,GLYCOLIC RENEWAL TONER,OIL TO FOAM CLEANSER (MAKEUP REMOVAL),HAIR REGROWTH SPRAY,SKIN REFINING TONER" | split: "," -%}
   {%- assign mega_images = "night-cream.png,tranexamic-serum.png,keratin-serum.png,glow-serum-100.png,glutathione-cream-100.png,hair-mist.png,facewash-100.png,anti-acne-100.png,sunscreen-100.png,rc-gal-1.png,moisturizer-100.png,renewal-toner-100.png,oil-to-foam-main.png,hair-regrow-main.png,skin-refining-toner-main.png" | split: "," -%}
   {%- assign mega_descs = "To Restore & Protect,Even & Illuminate,Repair & Smooth Hair,Smooth Control Glow,Glow & Repair,Fresh Floral Touch,Gentle Daily Cleanser,Targeted Spot Control,Premium Solar Protection,Intense Clarity Refresh,Plumping Hydration Boost,Refining Skin Texture,Deep Double Cleansing,Healthy Hair Growth,Refining Skin Texture" | split: "," -%}
@@ -929,6 +932,85 @@ body.menu-open { overflow: hidden; }
 @media (max-width: 1024px) {
   .mega-products-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Product PDPs (layout none): match homepage centered E7 logo — not stretched or pushed right */
+@media (min-width: 851px) {
+  .site-header.is-product .header-main {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: center !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 15px 40px !important;
+    overflow: visible !important;
+  }
+
+  .site-header.is-product .header-nav.header-left {
+    justify-self: start !important;
+  }
+
+  .site-header.is-product .header-nav.header-right {
+    justify-self: end !important;
+  }
+
+  .site-header.is-product .header-logo {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    justify-self: center !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 0 40px !important;
+    pointer-events: auto !important;
+    max-height: none !important;
+    width: auto !important;
+  }
+
+  .site-header.is-product .header-logo .logo-link,
+  .site-header.is-product .header-logo picture {
+    display: inline-flex !important;
+    align-items: center !important;
+    width: auto !important;
+    max-width: none !important;
+    line-height: 0 !important;
+    background: transparent !important;
+  }
+
+  .site-header.is-product .header-logo .site-logo-img,
+  .site-header.is-product .header-logo img {
+    display: block !important;
+    height: 56px !important;
+    width: auto !important;
+    max-width: 160px !important;
+    min-width: 0 !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    flex: none !important;
+    background: transparent !important;
+  }
+
+  .site-header.is-product .menu-trigger {
+    display: none !important;
+  }
+}
+
+@media (max-width: 850px) {
+  .site-header.is-product .header-logo .site-logo-img,
+  .site-header.is-product .header-logo img {
+    height: 40px !important;
+    max-height: 40px !important;
+    width: auto !important;
+    max-width: 110px !important;
+    object-fit: contain !important;
   }
 }
 </style>
