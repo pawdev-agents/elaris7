@@ -31,14 +31,17 @@
     </nav>
     <div class="header-logo">
       <a href="{{ routes.root_url }}" class="logo-link" aria-label="Elaris7 home">
-        <img
-          src="{{ 'elaris-logo.jpeg' | asset_url }}"
-          alt="Elaris7"
-          class="site-logo-img"
-          width="180"
-          height="60"
-          loading="eager"
-        >
+        <picture>
+          <source media="(max-width: 850px)" srcset="{{ 'elaris-logo-mobile.png' | asset_url }}">
+          <img
+            src="{{ 'elaris-logo.jpeg' | asset_url }}"
+            alt="Elaris7"
+            class="site-logo-img"
+            width="180"
+            height="60"
+            loading="eager"
+          >
+        </picture>
       </a>
     </div>
     <nav class="header-nav header-right">
@@ -95,7 +98,7 @@
       <div class="menu-close" id="menu-close-btn">&times;</div>
       <a href="{{ routes.root_url }}" class="menu-logo-small" aria-label="Elaris7 home">
         <img
-          src="{{ 'elaris-logo.jpeg' | asset_url }}"
+          src="{{ 'elaris-logo-mobile.png' | asset_url }}"
           alt="Elaris7"
           class="menu-logo-img"
           width="150"

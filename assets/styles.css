@@ -267,11 +267,12 @@ a { color: inherit; text-decoration: none; }
   .header-logo {
     position: absolute;
     left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    max-height: 50px;
+    top: 4px;
+    bottom: auto;
+    transform: translateX(-50%);
+    max-height: 40px;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     pointer-events: none;
   }
@@ -282,19 +283,24 @@ a { color: inherit; text-decoration: none; }
     justify-content: center;
     line-height: 0;
     text-decoration: none;
-    max-height: 44px;
+    max-height: 38px;
     overflow: hidden;
     pointer-events: auto;
   }
 
   .header-logo .site-logo-img {
-    height: 44px;
-    max-height: 44px;
+    height: 38px;
+    max-height: 38px;
     width: auto;
-    max-width: 130px;
+    max-width: 120px;
     display: block;
     object-fit: contain;
-    object-position: center;
+    object-position: top center;
+  }
+
+  .mobile-hero-slider,
+  .hero-block {
+    margin-top: 10px;
   }
 
   .mobile-header-icons {
@@ -1284,7 +1290,7 @@ a { color: inherit; text-decoration: none; }
   }
 
   .swipe-bubble {
-    right: -18px;
+    right: -32px;
   }
 }
 
