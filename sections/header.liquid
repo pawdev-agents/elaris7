@@ -30,7 +30,16 @@
       </ul>
     </nav>
     <div class="header-logo">
-      <a href="{{ routes.root_url }}" class="logo-text">Elaris7</a>
+      <a href="{{ routes.root_url }}" class="logo-link" aria-label="Elaris7 home">
+        <img
+          src="{{ 'elaris-logo.jpeg' | asset_url }}"
+          alt="Elaris7"
+          class="site-logo-img"
+          width="140"
+          height="48"
+          loading="eager"
+        >
+      </a>
     </div>
     <nav class="header-nav header-right">
       <ul class="desktop-only site-nav">
@@ -84,7 +93,16 @@
   <div class="menu-inner">
     <div class="menu-top">
       <div class="menu-close" id="menu-close-btn">&times;</div>
-      <a href="{{ routes.root_url }}" class="menu-logo-small">Elaris7</a>
+      <a href="{{ routes.root_url }}" class="menu-logo-small" aria-label="Elaris7 home">
+        <img
+          src="{{ 'elaris-logo.jpeg' | asset_url }}"
+          alt="Elaris7"
+          class="menu-logo-img"
+          width="120"
+          height="40"
+          loading="eager"
+        >
+      </a>
       <div class="menu-icons"></div>
     </div>
     
@@ -544,14 +562,20 @@
 .menu-close:hover { transform: rotate(90deg); }
 
 .menu-logo-small {
-  font-family: 'Inter', sans-serif;
-  font-weight: 800;
-  font-size: 1.5rem;
-  letter-spacing: -0.05em;
-  color: #000;
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  line-height: 0;
+}
+
+.menu-logo-img {
+  height: 32px;
+  width: auto;
+  display: block;
+  object-fit: contain;
 }
 
 .menu-tabs-container {
