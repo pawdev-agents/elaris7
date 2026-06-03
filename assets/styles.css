@@ -1216,10 +1216,17 @@ a { color: inherit; text-decoration: none; }
     transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.product-scroll-section .card-rhode-image {
+  background-color: transparent;
+}
+
 .product-scroll-section .product-main-img,
 .product-scroll-section .card-rhode-image img:not(.card-hover-bg) {
   transform: scale(0.92);
   max-height: 320px;
+  mix-blend-mode: normal;
+  -webkit-mix-blend-mode: normal;
+  filter: none;
 }
 
 @media (max-width: 768px) {

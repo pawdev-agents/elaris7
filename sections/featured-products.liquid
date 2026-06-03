@@ -11,13 +11,17 @@
     .product-scroll-section .card-rhode-image {
       background-color: #f6f5f3;
     }
+    .product-scroll-section .card-rhode-image {
+      background-color: transparent;
+    }
     .product-scroll-section .product-main-img,
     .product-scroll-section .card-rhode-image img:not(.card-hover-bg) {
-      mix-blend-mode: multiply;
-      -webkit-mix-blend-mode: multiply;
+      mix-blend-mode: normal;
+      -webkit-mix-blend-mode: normal;
       width: auto !important;
       height: auto !important;
       max-width: 88%;
+      filter: none;
     }
     @media (max-width: 768px) {
       .product-scroll-section .card-rhode {
@@ -189,7 +193,7 @@
     {% else %}
       {% comment %} Fallback Items if no blocks exist {% endcomment %}
       {%- assign fallback_names = "Oil to Foam Cleanser (makeup removal),Korean Brightening Cleanser,Hair Regrow Spray,Centella Night Cream,Tranexamic Brightening Serum,Anti Frizz Keratin Serum,Glow Serum,Glutathione Brightening Cream,Floral Blossom Hair Mist,Centella Face Wash,Anti Acne Serum ( Tea Tree Oil),Tinted Centella Sunscreen SPF 60+,Korean Brightening Cleanser,Centella Hydra Moisturizer,Glycolic Renewal Toner" | split: "," -%}
-      {%- assign fallback_images = "oil-to-foam-main.jpg,cleanser1.jpeg,hair-regrow-main.jpeg,night-cream.jpg,tranexamic-serum.jpg,keratin-serum.jpg,glow-serum-100.jpg,glutathione-cream-100.jpg,hair-mist.jpg,facewash-100.jpg,anti-acne-100.jpg,sunscreen-100.jpg,cleanser1.jpeg,moisturizer-100.jpg,renewal toner-100.jpg" | split: "," -%}
+      {%- assign fallback_images = "oil-to-foam-main.jpg,cleanser1.jpeg,hair-regrow-main.jpeg,night-cream.jpg,tranexamic-serum.jpg,keratin-serum.jpg,glow-serum-100.png,glutathione-cream-100.jpg,hair-mist.jpg,facewash-100.jpg,anti-acne-100.jpg,sunscreen-100.jpg,cleanser1.jpeg,moisturizer-100.jpg,renewal toner-100.jpg" | split: "," -%}
       {%- assign fallback_hovers = "oil-to-foam-hover.jpg,rc-gal-2.jpg,hair-mist-hover.jpg,night-cream-hover.jpg,tranexamic-meet-1.jpg,keratin-serum-hover.jpg,glow-serum-hover.jpg,deep-hydration-100.jpg,hair-mist-hover.jpg,deep-hydration-facewash.jpg,hover-anti-acne.png,sunscreen-hover.jpg,rc-gal-2.jpg,moisturizer-hover.jpg,toner-hover.jpg" | split: "," -%}
       {%- assign fallback_labels = "korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,anti-acne,korean-glass-skin,korean-brightening,korean-glass-skin,featured" | split: "," -%}
       
