@@ -28,25 +28,25 @@
         position: relative;
         overflow: visible;
       }
-      .product-scroll-section > .swipe-bubble--carousel {
+      .product-scroll-section > .swipe-bubble--overlay {
         display: flex !important;
         position: absolute;
-        top: 38%;
-        left: calc(16px + (100% - 32px) * 0.8 + 6px - 30px);
+        top: 50%;
+        left: calc(16px + (100% - 32px) * 0.8 - 29px);
         right: auto;
         transform: translateY(-50%);
-        width: 60px;
-        height: 60px;
-        z-index: 800;
+        width: 58px;
+        height: 58px;
+        z-index: 999;
         pointer-events: none;
+        background: #fff;
+        border-radius: 50%;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
       }
-      .product-scroll-section > .swipe-bubble--carousel span {
+      .product-scroll-section > .swipe-bubble--overlay span {
         font-size: 0.52rem;
         white-space: nowrap;
         letter-spacing: 0.02em;
-      }
-      .product-collection .swipe-bubble {
-        display: none !important;
       }
       .product-scroll-section .card-rhode {
         overflow: hidden;
@@ -71,9 +71,6 @@
     <button class="scroll-arrow next" id="scroll-next-btn">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
     </button>
-  </div>
-  <div class="swipe-bubble mobile-only swipe-bubble--carousel" aria-hidden="true">
-    <span>swipe</span>
   </div>
   <div class="product-collection" id="product-collection-scroll"><!-- NEW PRODUCTS (Hardcoded to ensure they show up even with blocks) -->
     <!-- Oil to Foam Cleanser -->
@@ -373,6 +370,9 @@
         <span style="font-size: 10px; font-weight: 800; color: #555; text-transform: uppercase; letter-spacing: 0.05em; border: 1px solid #555; padding: 4px 10px; border-radius: 20px;">SHOP THE SET</span>
       </div>
     </div>
+  </div>
+  <div class="swipe-bubble mobile-only swipe-bubble--overlay" aria-hidden="true">
+    <span>swipe</span>
   </div>
 </section>
 
