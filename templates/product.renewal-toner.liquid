@@ -1,4 +1,4 @@
-{% layout none %}
+﻿{% layout none %}
 
 
 <!DOCTYPE html>
@@ -2145,12 +2145,13 @@ a { color: inherit; text-decoration: none; }
       .thumb-item {
         width: 55px;
         height: 55px;
+        flex-shrink: 0;
         border-radius: 8px;
         overflow: hidden;
         cursor: pointer;
         border: 2px solid transparent;
         transition: all 0.3s ease;
-        background: white;
+        background: #f3f0ec;
       }
       .thumb-item:hover, .thumb-item.active {
         border-color: #002d5f;
@@ -2159,6 +2160,7 @@ a { color: inherit; text-decoration: none; }
         width: 100%;
         height: 100%;
         object-fit: cover;
+        display: block;
       }
       .gallery-main-viewport {
       border: 1px solid rgba(0,0,0,0.08);
@@ -2182,9 +2184,15 @@ a { color: inherit; text-decoration: none; }
         align-items: center;
         justify-content: center;
       }
+      .gallery-slide {
+        padding: 28px;
+        box-sizing: border-box;
+      }
       .gallery-slide img {
-        width: 100%;
-        height: 100%;
+        width: auto;
+        height: auto;
+        max-width: 82%;
+        max-height: 82%;
         object-fit: contain;
         background: #fff;
       }
@@ -2251,6 +2259,17 @@ a { color: inherit; text-decoration: none; }
       overflow: hidden;
           border-radius: 12px;
         }
+        .gallery-slide {
+          padding: 16px;
+        }
+        .gallery-slide img {
+          max-width: 88%;
+          max-height: 88%;
+        }
+        .thumb-item {
+          width: 52px;
+          height: 52px;
+        }
         .product-details {
           padding: 24px 20px;
           height: auto;
@@ -2263,7 +2282,7 @@ a { color: inherit; text-decoration: none; }
       <!-- Thumbnails on Left -->
       <div class="gallery-thumbnails">
         <div class="thumb-item active" onmouseover="scrollGallery(0, this)">
-          <img src="{{ "renewal-toner-100.png" | asset_url }}" alt="Thumb 1">
+          <img src="{{ "toner1.jpeg" | asset_url }}" alt="Thumb 1">
         </div>
         <div class="thumb-item" onmouseover="scrollGallery(1, this)">
           <img src="{{ "toner2.jpg" | asset_url }}" alt="Thumb 2">
@@ -2280,7 +2299,7 @@ a { color: inherit; text-decoration: none; }
       <div class="gallery-main-viewport">
         <div class="gallery-slider" id="productSlider">
           <div class="gallery-slide">
-            <img src="{{ "renewal-toner-100.png" | asset_url }}" alt="Main View 1">
+            <img src="{{ "toner1.jpeg" | asset_url }}" alt="Main View 1">
           </div>
           <div class="gallery-slide">
             <img src="{{ "toner2.jpg" | asset_url }}" alt="Main View 2">
@@ -2314,7 +2333,7 @@ a { color: inherit; text-decoration: none; }
           </div>
 
           <div class="product-meta">
-            <span class="product-subtitle">Pore Refining</span>
+            <span class="product-subtitle">Renew & Refine</span>
           </div>
 
           <div class="product-description">
@@ -2381,21 +2400,34 @@ a { color: inherit; text-decoration: none; }
 
           <div class="product-accordions accordions">
             <details class="accordion-item">
-              <summary><span>BENEFITS</span><span>+</span></summary><div class="accordion-content"><ul>                  <li>Refines pore size</li>
-                  <li>Smooths skin texture</li>
-                  <li>Prepares skin for hydration</li></ul></div>
+              <summary><span>BENEFITS</span><span>+</span></summary><div class="accordion-content"><ul>                  <li>Promotes gentle exfoliation to remove dead skin buildup</li>
+                  <li>Helps improve skin texture and overall smoothness</li>
+                  <li>Supports clearer pores and reduces congestion</li>
+                  <li>Enhances natural radiance and glow</li>
+                  <li>Balances hydration while refining the skin</li>
+                  <li>Helps improve uneven tone and dullness</li>
+                  <li>Leaves skin feeling fresh, renewed, and refined</li></ul></div>
             </details>
             <details class="accordion-item">
-              <summary><span>APPLICATION</span><span>+</span></summary><div class="accordion-content"><p style="margin:0;">Apply with a cotton pad or hands onto clean, dry skin.</p></div>
+              <summary><span>APPLICATION</span><span>+</span></summary><div class="accordion-content"><p style="margin:0;">After cleansing, apply the toner using a cotton pad or fingertips. Gently sweep or press onto face and neck, avoiding the eye area. Allow it to absorb fully before applying serum and moisturizer. Use sunscreen during the day.</p></div>
             </details>
             <details class="accordion-item">
-              <summary><span>ELARIS7 TRICKS</span><span>+</span></summary><div class="accordion-content"><ul></ul></div>
+              <summary><span>ELARIS7 TRICKS</span><span>+</span></summary><div class="accordion-content"><ul>                  <li>Start with 2–3 times a week and increase gradually</li>
+                  <li>Apply at night for enhanced skin renewal</li>
+                  <li>Always follow with hydration to maintain balance</li>
+                  <li>Use sunscreen daily to protect renewed skin</li></ul></div>
             </details>
             <details class="accordion-item">
-              <summary><span>KEY INGREDIENTS</span><span>+</span></summary><div class="accordion-content"><ul>                  <li>Glycolic Acid</li>
-                  <li>Lactic Acid</li>
-                  <li>Witch Hazel</li>
-                  <li>Honey</li></ul></div>
+              <summary><span>KEY INGREDIENTS</span><span>+</span></summary><div class="accordion-content"><ul>                  <li>Glycolic Acid (7%)</li>
+                  <li>Salicylic Acid</li>
+                  <li>Niacinamide (5%)</li>
+                  <li>Witch Hazel (5%)</li>
+                  <li>Hyaluronic Acid</li>
+                  <li>Panthenol</li>
+                  <li>Aloe Vera Extract</li>
+                  <li>Vitamin E</li>
+                  <li>Glycerin</li>
+                  <li>Rose Water</li></ul></div>
             </details>
           </div>
 
