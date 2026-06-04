@@ -2437,11 +2437,11 @@ a { color: inherit; text-decoration: none; }
 
     <!-- Meet the Product Section -->
     <section class="meet-product-section">
-      <h2 class="meet-title">Smooth. Refine. Renew.</h2>
+      <h2 class="meet-title">Smooth. Renew. Glow Deeper.</h2>
       <div class="meet-carousel-wrapper">
-        <div class="carousel-swipe-indicator">SWIPE ?</div>
+        <div class="carousel-swipe-indicator">SWIPE -></div>
         <div class="meet-carousel">
-          <img src="{{ "renewal-toner-100.png" | asset_url }}" alt="Product Image 1">
+          <img src="{{ "toner1.jpeg" | asset_url }}" alt="Product Image 1" class="meet-carousel-product">
           <img src="{{ "toner2.jpg" | asset_url }}" alt="Product Image 2">
           <img src="{{ "toner3.jpg" | asset_url }}" alt="Product Image 3">
           <img src="{{ "toner4.jpg" | asset_url }}" alt="Product Image 4">
@@ -2838,6 +2838,13 @@ a { color: inherit; text-decoration: none; }
       object-fit: cover;
       border-radius: 12px;
       scroll-snap-align: start;
+    }
+    .meet-carousel img.meet-carousel-product {
+      object-fit: contain;
+      object-position: center;
+      background: #f3f0ec;
+      padding: 12px;
+      box-sizing: border-box;
     }
 
     .carousel-arrow {
