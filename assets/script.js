@@ -1,3 +1,35 @@
+/* PDP meet-product carousel arrow — scroll on click (all product templates) */
+if (!window.__elarisMeetCarouselInit) {
+  window.__elarisMeetCarouselInit = true;
+
+  const meetCarouselStyle = document.createElement('style');
+  meetCarouselStyle.id = 'elaris-meet-carousel-fix';
+  meetCarouselStyle.textContent =
+    '.meet-product-section .carousel-arrow{pointer-events:auto !important;cursor:pointer;}' +
+    '.meet-product-section .carousel-arrow:hover{background:rgba(255,255,255,0.92) !important;}';
+  document.head.appendChild(meetCarouselStyle);
+
+  document.addEventListener('click', (e) => {
+    const arrow = e.target.closest('.meet-product-section .carousel-arrow');
+    if (!arrow) return;
+
+    const carousel = arrow.closest('.meet-carousel-wrapper')?.querySelector('.meet-carousel');
+    if (!carousel) return;
+
+    const firstSlide = carousel.querySelector('img, .meet-carousel-slide');
+    const gap = parseFloat(getComputedStyle(carousel).gap) || 16;
+    const step = firstSlide ? firstSlide.offsetWidth + gap : carousel.clientWidth * 0.85;
+    const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+    const next = carousel.scrollLeft + step;
+
+    if (next >= maxScroll - 2) {
+      carousel.scrollTo({ left: 0, behavior: 'smooth' });
+    } else {
+      carousel.scrollBy({ left: step, behavior: 'smooth' });
+    }
+  });
+}
+
 /* PDP FAQ accordion — single handler (do not duplicate in product templates) */
 if (!window.__elarisFaqInit) {
   window.__elarisFaqInit = true;
