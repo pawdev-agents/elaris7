@@ -4411,28 +4411,9 @@ a { color: inherit; text-decoration: none; }
   <script src="{{ 'script.js' | asset_url }}" defer></script>
 
   <script>
-    // FAQ accordion toggle
-    document.querySelectorAll('.faq-accordion .faq-item').forEach(item => {
-      const answer = item.querySelector('.faq-answer');
-      if (!answer) return;
+    // FAQ toggle: assets/script.js (question text + icon)
 
-      item.classList.remove('active');
-      answer.style.display = 'none';
-
-      item.addEventListener('click', () => {
-        const isOpen = item.classList.contains('active');
-
-        document.querySelectorAll('.faq-accordion .faq-item').forEach(other => {
-          other.classList.remove('active');
-          const otherAnswer = other.querySelector('.faq-answer');
-          if (otherAnswer) otherAnswer.style.display = 'none';
-        });
-
-        if (!isOpen) {
-          item.classList.add('active');
-          answer.style.display = 'block';
-        }
-      });
+;
     });
   </script>
 
