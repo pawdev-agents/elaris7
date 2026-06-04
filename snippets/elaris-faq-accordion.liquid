@@ -1,0 +1,27 @@
+<script>
+(function () {
+  function bindFaqAccordion() {
+    document.querySelectorAll('.faq-item').forEach(function (item) {
+      if (item.dataset.faqBound === '1') return;
+      item.dataset.faqBound = '1';
+
+      item.addEventListener('click', function (e) {
+        if (e.target.closest('.faq-answer')) return;
+
+        var icon = item.querySelector('.faq-icon');
+        var isActive = item.classList.toggle('active');
+        if (icon) {
+          icon.textContent = isActive ? '-' : '+';
+          icon.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindFaqAccordion);
+  } else {
+    bindFaqAccordion();
+  }
+})();
+</script>
