@@ -1,3 +1,31 @@
+/* Lazy-load below-fold images (PDP + collection) */
+if (!window.__elarisLazyImg) {
+  window.__elarisLazyImg = true;
+  const applyLazyImages = () => {
+    const skip = '.gallery-main-viewport img, .product-gallery .gallery-main-viewport img, .site-logo-img, .header-logo img';
+    document.querySelectorAll('img:not([loading])').forEach((img) => {
+      if (img.matches(skip)) return;
+      if (img.closest('.gallery-main-viewport') || img.closest('.product-gallery .gallery-thumbs')) {
+        if (!img.closest('.gallery-main-viewport')) img.loading = 'lazy';
+        return;
+      }
+      img.loading = 'lazy';
+      img.decoding = 'async';
+    });
+    const lcp = document.querySelector('.gallery-main-viewport img, .product-gallery img');
+    if (lcp) {
+      lcp.loading = 'eager';
+      lcp.fetchPriority = 'high';
+      lcp.decoding = 'sync';
+    }
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyLazyImages);
+  } else {
+    applyLazyImages();
+  }
+}
+
 /* PDP meet-product carousel arrow — scroll on click (all product templates) */
 if (!window.__elarisMeetCarouselInit) {
   window.__elarisMeetCarouselInit = true;
