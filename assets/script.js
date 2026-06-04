@@ -1,3 +1,17 @@
+/* PDP FAQ accordion — runs without DOMContentLoaded (layout-none product pages) */
+document.addEventListener('click', (e) => {
+  const item = e.target.closest('.faq-item');
+  if (!item || !item.closest('.faq-section')) return;
+  if (e.target.closest('.faq-answer')) return;
+
+  const icon = item.querySelector('.faq-icon');
+  const isActive = item.classList.toggle('active');
+  if (icon) {
+    icon.textContent = isActive ? '-' : '+';
+    icon.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+  }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   const scrollArea = document.getElementById('product-slider') || document.getElementById('product-collection-scroll') || document.querySelector('.product-collection');
   const header = document.querySelector('.site-header');

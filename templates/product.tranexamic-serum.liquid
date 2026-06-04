@@ -4219,7 +4219,22 @@ a { color: inherit; text-decoration: none; }
 
                     
   <script src="{{ 'script.js' | asset_url }}" defer></script>
-  {% render 'elaris-faq-accordion' %}
+  <script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var item = e.target.closest('.faq-item');
+    if (!item || !item.closest('.faq-section')) return;
+    if (e.target.closest('.faq-answer')) return;
+
+    var icon = item.querySelector('.faq-icon');
+    var isActive = item.classList.toggle('active');
+    if (icon) {
+      icon.textContent = isActive ? '-' : '+';
+      icon.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+    }
+  });
+})();
+</script>
 
 
     <script>
