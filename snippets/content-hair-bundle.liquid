@@ -50,6 +50,15 @@
     .faq-item { border-top: 1px solid #ddd; padding: 25px 0; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
     .faq-q { font-size: 12px; font-weight: 800; text-transform: uppercase; }
 
+    .results-are-in-section { background: #f2f0ed; border-radius: 12px; padding: 60px; margin-bottom: 20px; }
+    .results-are-in-title { font-size: 2rem; font-weight: 800; margin: 0 0 40px 0; line-height: 1.15; color: #5b5a53; text-align: center; }
+    .results-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; }
+    .results-item { border-bottom: 1px solid rgba(0,0,0,0.08); padding: 24px 0; text-align: left; }
+    .results-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .results-product { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #5b5a53; margin-bottom: 10px; }
+    .results-stat { font-size: 15px; line-height: 1.55; color: #444; margin: 0; }
+    .results-pct { font-size: 1.75rem; font-weight: 800; color: #1a2744; margin-right: 6px; }
+
     @media (max-width: 1024px) {
         .pdp-main-box { grid-template-columns: 1fr; height: auto; min-height: auto; }
         .gallery-wrap { height: auto; min-height: 300px; }
@@ -62,6 +71,9 @@
         .island-card--ingredients { min-height: auto; }
         .bd-row { flex-direction: column; gap: 10px; align-items: flex-start; }
         .bd-label { width: 100%; margin-bottom: 0; }
+        .results-are-in-section { padding: 40px 20px; }
+        .results-are-in-title { font-size: 1.6rem; }
+        .results-pct { font-size: 1.5rem; }
         .product-title { font-size: 36px; }
     }
 </style>
@@ -136,7 +148,7 @@
 
     <!-- 4. Meet the Product Section (4 Image Carousel) -->
     <div style="background: #fff; border-radius: 12px; padding: 80px 40px; margin-bottom: 20px; text-align: center;">
-        <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 50px;">meet the essentials</h2>
+        <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 50px; line-height: 1.2; max-width: 900px; margin-left: auto; margin-right: auto;">The clinically tested performance of the E7 Hair Care Set:</h2>
         <div style="display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none;">
             <img src="{{ 'v2-hair-1.jpeg' | asset_url }}" style="flex: 0 0 23%; min-width: 250px; border-radius: 12px; aspect-ratio: 4/5; object-fit: cover;">
             <img src="{{ 'v2-hair-2.jpg' | asset_url }}" style="flex: 0 0 23%; min-width: 250px; border-radius: 12px; aspect-ratio: 4/5; object-fit: cover;">
@@ -144,6 +156,25 @@
             <img src="{{ 'v2-hair-4.jpg' | asset_url }}" style="flex: 0 0 23%; min-width: 250px; border-radius: 12px; aspect-ratio: 4/5; object-fit: cover;">
         </div>
     </div>
+
+    <!-- Results Are In -->
+    <section class="results-are-in-section">
+        <h2 class="results-are-in-title">Results Are In</h2>
+        <div class="results-list">
+            <div class="results-item">
+                <div class="results-product">E7 ANTI FRIZZ KERATIN SERUM:</div>
+                <p class="results-stat"><span class="results-pct">96%</span> agreed it tames frizz and leaves hair silky and smooth</p>
+            </div>
+            <div class="results-item">
+                <div class="results-product">E7 HAIR REGROWTH SPRAY:</div>
+                <p class="results-stat"><span class="results-pct">94%</span> agreed it strengthens roots and reduces hair fall</p>
+            </div>
+            <div class="results-item">
+                <div class="results-product">E7 FLORAL BLOSSOM HAIR MIST:</div>
+                <p class="results-stat"><span class="results-pct">97%</span> agreed it refreshes hair instantly and leaves a natural shine</p>
+            </div>
+        </div>
+    </section>
 
     <!-- 5. FAQ Section -->
     <section class="discovery-grid">
