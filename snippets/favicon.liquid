@@ -1,0 +1,12 @@
+{%- comment -%} Global favicon — include in theme layout and standalone PDP heads {%- endcomment -%}
+{%- if settings.favicon != blank -%}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  <link rel="icon" type="image/png" sizes="48x48" href="{{ settings.favicon | image_url: width: 48, height: 48 }}">
+  <link rel="shortcut icon" href="{{ settings.favicon | image_url: width: 32, height: 32 }}" type="image/png">
+  <link rel="apple-touch-icon" sizes="192x192" href="{{ settings.favicon | image_url: width: 192, height: 192 }}">
+{%- else -%}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ 'favicon-32.png' | asset_url }}">
+  <link rel="icon" type="image/png" sizes="48x48" href="{{ 'favicon-48.png' | asset_url }}">
+  <link rel="shortcut icon" href="{{ 'favicon-32.png' | asset_url }}" type="image/png">
+  <link rel="apple-touch-icon" sizes="192x192" href="{{ 'favicon-192.png' | asset_url }}">
+{%- endif -%}
