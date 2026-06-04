@@ -35,10 +35,12 @@
     .island-card img { width: 100%; height: 100%; object-fit: cover; }
 
     /* Breakdown / Results */
-    .breakdown-content { background: #f2f0ed; padding: 60px; display: flex; flex-direction: column; justify-content: center; height: 100%; }
-    .bd-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 40px; }
-    .bd-row { border-bottom: 1px solid rgba(0,0,0,0.05); padding: 20px 0; display: flex; gap: 30px; }
-    .bd-label { font-weight: 800; font-size: 12px; width: 100px; }
+    .island-card--ingredients { height: auto; min-height: 600px; overflow: visible; }
+    .breakdown-content { background: #f2f0ed; padding: 60px; display: flex; flex-direction: column; justify-content: flex-start; height: auto; min-height: 100%; overflow: visible; }
+    .bd-title { font-size: 2.5rem; font-weight: 800; margin: 0 0 40px 0; line-height: 1.15; letter-spacing: -0.02em; }
+    .bd-row { border-bottom: 1px solid rgba(0,0,0,0.05); padding: 20px 0; display: flex; gap: 30px; align-items: center; }
+    .bd-row:last-child { border-bottom: none; }
+    .bd-label { font-weight: 800; font-size: 13px; width: auto; flex: 1; text-transform: none; letter-spacing: 0.01em; color: #333; }
     .bd-val { font-size: 14px; color: #555; }
 
     /* FAQ */
@@ -54,7 +56,9 @@
         .discovery-grid { grid-template-columns: 1fr; gap: 10px; }
         .island-card { height: auto; min-height: 400px; }
         .breakdown-content, .faq-text-side { padding: 40px 20px; height: auto; }
-        .bd-title, .faq-title { font-size: 32px; margin-bottom: 25px; }
+        .bd-title, .faq-title { font-size: 32px; margin-bottom: 25px; line-height: 1.2; }
+        .island-card--ingredients { min-height: auto; }
+        .breakdown-content { padding: 40px 20px; }
         .bd-row { flex-direction: column; gap: 10px; align-items: flex-start; }
         .bd-label { width: 100%; margin-bottom: 0; }
         .pdp-wrapper { padding-top: 120px !important; }
@@ -111,29 +115,26 @@
 
     <!-- 3. Product Breakdown Section (Text with Image) -->
     <section class="discovery-grid">
-        <div class="island-card">
+        <div class="island-card island-card--ingredients">
             <div class="breakdown-content">
                 <h2 class="bd-title">Research-Backed Ingredients</h2>
                 <div class="bd-row">
-                    <span class="bd-label">CENTELLA ASIATICA:</span><span class="bd-val">Soothing and skin-repairing focus</span>
+                    <span class="bd-label">Centella Asiatica</span>
                 </div>
                 <div class="bd-row">
-                    <span class="bd-label">HYALURONIC ACID:</span><span class="bd-val">Multi-depth hydration</span>
+                    <span class="bd-label">Hyaluronic Acid</span>
                 </div>
                 <div class="bd-row">
-                    <span class="bd-label">VITAMIN C:</span><span class="bd-val">Brightening and antioxidant protection</span>
+                    <span class="bd-label">Vitamin C Complex</span>
                 </div>
                 <div class="bd-row">
-                    <span class="bd-label">CERAMIDES:</span><span class="bd-val">Skin barrier reinforcement</span>
+                    <span class="bd-label">Ceramides</span>
                 </div>
                 <div class="bd-row">
-                    <span class="bd-label">PEPTIDES:</span><span class="bd-val">Skin firming and elasticity support</span>
+                    <span class="bd-label">Peptides</span>
                 </div>
                 <div class="bd-row">
-                  <span class="bd-label">BRIGHTENING:</span><span class="bd-val">Advanced radiance complexes</span>
-                </div>
-                <div class="bd-row">
-                  <span class="bd-label">MOISTURE-LOCK:</span><span class="bd-val">Technology for 24-hour hydration</span>
+                    <span class="bd-label">Brightening Complexes</span>
                 </div>
             </div>
         </div>
