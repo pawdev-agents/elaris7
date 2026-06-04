@@ -3549,7 +3549,7 @@ a { color: inherit; text-decoration: none; }
     }
 
     .faq-item.active .faq-icon {
-      transform: rotate(45deg);
+      transform: none;
     }
 
     .faq-icon {
@@ -4244,6 +4244,7 @@ a { color: inherit; text-decoration: none; }
     var isActive = item.classList.toggle('active');
     if (icon) {
       icon.textContent = isActive ? '-' : '+';
+      icon.style.transform = 'none';
       icon.setAttribute('aria-expanded', isActive ? 'true' : 'false');
     }
   });

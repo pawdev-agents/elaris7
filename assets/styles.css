@@ -2435,6 +2435,16 @@ a { color: inherit; text-decoration: none; }
   }
 }
 
+/* FAQ icon: + when closed, - when open (no rotate — avoids slanted X shape) */
+.faq-section .faq-item.active .faq-icon {
+  transform: none !important;
+}
+
+.faq-section .faq-icon {
+  transform: none !important;
+  transition: none;
+}
+
 /* FAQ: question row is clickable (toggle handled in script.js) */
 .faq-section .faq-question,
 .faq-content .faq-question,

@@ -8,6 +8,7 @@ document.addEventListener('click', (e) => {
   const isActive = item.classList.toggle('active');
   if (icon) {
     icon.textContent = isActive ? '-' : '+';
+    icon.style.transform = 'none';
     icon.setAttribute('aria-expanded', isActive ? 'true' : 'false');
   }
 });

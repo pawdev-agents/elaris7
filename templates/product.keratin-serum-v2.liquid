@@ -2602,6 +2602,7 @@ a { color: inherit; text-decoration: none; }
     var isActive = item.classList.toggle('active');
     if (icon) {
       icon.textContent = isActive ? '-' : '+';
+      icon.style.transform = 'none';
       icon.setAttribute('aria-expanded', isActive ? 'true' : 'false');
     }
   });
