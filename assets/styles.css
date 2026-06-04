@@ -2435,15 +2435,25 @@ a { color: inherit; text-decoration: none; }
   }
 }
 
+/* FAQ: question row is clickable (toggle handled in script.js) */
+.faq-section .faq-question,
+.faq-content .faq-question,
+.faq-section .faq-qa,
+.faq-content .faq-qa {
+  cursor: pointer;
+}
+
 /* FAQ copy: black on PDPs and shared FAQ blocks (beats single-class rules in template <style>) */
 .faq-section .faq-title,
 .faq-section .faq-subtitle,
 .faq-section .faq-question,
+.faq-section .faq-qa,
 .faq-section .faq-answer,
 .faq-section .faq-answer p,
 .faq-content .faq-title,
 .faq-content .faq-subtitle,
 .faq-content .faq-question,
+.faq-content .faq-qa,
 .faq-content .faq-answer,
 .faq-content .faq-answer p {
   color: #000;
@@ -2452,6 +2462,7 @@ a { color: inherit; text-decoration: none; }
 /* sections/faq.liquid */
 #faq h2,
 #faq .faq-question,
+#faq .faq-qa,
 #faq .faq-answer,
 #faq .faq-answer p {
   color: #000;

@@ -474,6 +474,26 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', positionHomeSwipeBubble, { passive: true });
   setTimeout(positionHomeSwipeBubble, 400);
 
+  // FAQ: open/close on question text or + icon (all PDP FAQ sections)
+  document.addEventListener('click', (e) => {
+    const item = e.target.closest('.faq-item');
+    if (!item) return;
+    if (e.target.closest('.faq-answer')) return;
+
+    const icon = item.querySelector('.faq-icon');
+    const onQuestion = e.target.closest('.faq-question');
+    const onIcon = e.target.closest('.faq-icon');
+    const onQa = e.target.closest('.faq-qa') && !e.target.closest('.faq-answer');
+
+    if (!onQuestion && !onIcon && !onQa) return;
+
+    const isActive = item.classList.toggle('active');
+    if (icon) {
+      icon.textContent = isActive ? '-' : '+';
+      icon.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+    }
+  });
+
   // --- BACK BUTTON RESET ---
   // Ensuring the "Add to Bag" button resets when navigating back
   window.addEventListener('pageshow', () => {

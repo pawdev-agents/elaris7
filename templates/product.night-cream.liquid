@@ -4401,18 +4401,7 @@ a { color: inherit; text-decoration: none; }
   <script src="./assets/script.js" defer></script>
 
             <script>
-    // FAQ accordion toggle
-    document.querySelectorAll('.faq-item').forEach(item => {
-      const icon = item.querySelector('.faq-icon');
-      if (!icon) return;
-
-      icon.addEventListener('click', function(e) {
-        e.stopPropagation();
-        const isActive = item.classList.toggle('active');
-        this.textContent = isActive ? '-' : '+';
-        this.setAttribute('aria-expanded', isActive ? 'true' : 'false');
-      });
-    });
+    // FAQ toggle: assets/script.js (question text + icon)
 
     // Main Add to Cart Logic
     document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
