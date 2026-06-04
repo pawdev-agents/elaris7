@@ -35,11 +35,22 @@
     .island-card img { width: 100%; height: 100%; object-fit: cover; }
 
     /* Breakdown / Results */
-    .breakdown-content { background: #f2f0ed; padding: 60px; display: flex; flex-direction: column; justify-content: center; height: 100%; }
-    .bd-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 40px; }
-    .bd-row { border-bottom: 1px solid rgba(0,0,0,0.05); padding: 20px 0; display: flex; gap: 30px; }
-    .bd-label { font-weight: 800; font-size: 12px; width: 100px; }
-    .bd-val { font-size: 14px; color: #555; }
+    .island-card--ingredients { height: auto; min-height: 600px; overflow: visible; }
+    .breakdown-content { background: #f2f0ed; padding: 60px; display: flex; flex-direction: column; justify-content: flex-start; height: auto; min-height: 100%; overflow: visible; }
+    .bd-title { font-size: 2.5rem; font-weight: 800; margin: 0 0 40px 0; line-height: 1.15; letter-spacing: -0.02em; }
+    .bd-row { border-bottom: 1px solid rgba(0,0,0,0.05); padding: 16px 0; display: flex; gap: 24px; align-items: flex-start; }
+    .bd-row:last-child { border-bottom: none; }
+    .bd-label { font-weight: 700; font-size: 13px; width: 38%; flex-shrink: 0; text-transform: none; color: #333; line-height: 1.4; }
+    .bd-val { font-size: 14px; color: #555; line-height: 1.45; flex: 1; }
+
+    .results-are-in-section { background: #f2f0ed; border-radius: 12px; padding: 60px; margin-bottom: 20px; }
+    .results-are-in-title { font-size: 2rem; font-weight: 800; margin: 0 0 40px 0; line-height: 1.15; color: #5b5a53; text-align: center; }
+    .results-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; }
+    .results-item { border-bottom: 1px solid rgba(0,0,0,0.08); padding: 24px 0; text-align: left; }
+    .results-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .results-product { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #5b5a53; margin-bottom: 10px; }
+    .results-stat { font-size: 15px; line-height: 1.55; color: #444; margin: 0; }
+    .results-pct { font-size: 1.75rem; font-weight: 800; color: #1a2744; margin-right: 6px; }
 
     /* FAQ */
     .faq-text-side { padding: 80px 60px; background: #f2f0ed; height: 100%; display: flex; flex-direction: column; justify-content: center; }
@@ -54,9 +65,13 @@
         .discovery-grid { grid-template-columns: 1fr; gap: 10px; }
         .island-card { height: auto; min-height: 400px; }
         .breakdown-content, .faq-text-side { padding: 40px 20px; height: auto; }
-        .bd-title, .faq-title { font-size: 32px; margin-bottom: 25px; }
-        .bd-row { flex-direction: column; gap: 10px; align-items: flex-start; }
+        .bd-title, .faq-title { font-size: 32px; margin-bottom: 25px; line-height: 1.2; }
+        .island-card--ingredients { min-height: auto; }
+        .bd-row { flex-direction: column; gap: 8px; align-items: flex-start; }
         .bd-label { width: 100%; margin-bottom: 0; }
+        .results-are-in-section { padding: 40px 20px; }
+        .results-are-in-title { font-size: 1.6rem; }
+        .results-pct { font-size: 1.5rem; }
         .pdp-wrapper { padding-top: 120px !important; }
         .product-title { font-size: 36px; }
     }
@@ -109,39 +124,19 @@
 
     <!-- 3. Product Breakdown Section (Text with Image) -->
     <section class="discovery-grid">
-        <div class="island-card">
+        <div class="island-card island-card--ingredients">
             <div class="breakdown-content">
                 <h2 class="bd-title">Research-Backed Ingredients</h2>
-                <div class="bd-row">
-                    <span class="bd-label">Honey:</span><span class="bd-val">Soothes, nourishes, and supports natural glow</span>
-                </div>
-                <div class="bd-row">
-                    <span class="bd-label">Centella Asiatica:</span><span class="bd-val">Repairs skin barrier and calms irritation</span>
-                </div>
-                <div class="bd-row">
-                    <span class="bd-label">Glutathione:</span><span class="bd-val">Powerful antioxidant that brightens skin</span>
-                </div>
-                <div class="bd-row">
-                    <span class="bd-label">Alpha Arbutin:</span><span class="bd-val">Reduces dark spots and uneven tone</span>
-                </div>
-                <div class="bd-row">
-                    <span class="bd-label">Kojic Acid Dipalmitate:</span><span class="bd-val">Improves skin clarity</span>
-                </div>
-                <div class="bd-row">
-                  <span class="bd-label">Niacinamide:</span><span class="bd-val">Controls oil, refines texture, enhances brightness</span>
-                </div>
-                <div class="bd-row">
-                  <span class="bd-label">Sodium Ascorbyl Phosphate (Vitamin C):</span><span class="bd-val">Supports even complexion</span>
-                </div>
-                <div class="bd-row">
-                  <span class="bd-label">Hyaluronic Acid & Glycerin:</span><span class="bd-val">Provide lasting hydration</span>
-                </div>
-                <div class="bd-row">
-                  <span class="bd-label">Tocopheryl Acetate (Vitamin E):</span><span class="bd-val">Antioxidant protection</span>
-                </div>
-                <div class="bd-row">
-                  <span class="bd-label">Amla Extract:</span><span class="bd-val">Defends against environmental stress and supports radiance</span>
-                </div>
+                <div class="bd-row"><span class="bd-label">Honey</span><span class="bd-val">Soothes, nourishes, and supports natural glow</span></div>
+                <div class="bd-row"><span class="bd-label">Centella Asiatica</span><span class="bd-val">Repairs skin barrier and calms irritation</span></div>
+                <div class="bd-row"><span class="bd-label">Glutathione</span><span class="bd-val">Powerful antioxidant that brightens skin</span></div>
+                <div class="bd-row"><span class="bd-label">Alpha Arbutin</span><span class="bd-val">Reduces dark spots and uneven tone</span></div>
+                <div class="bd-row"><span class="bd-label">Kojic Acid Dipalmitate</span><span class="bd-val">Improves skin clarity</span></div>
+                <div class="bd-row"><span class="bd-label">Niacinamide</span><span class="bd-val">Controls oil, refines texture, enhances brightness</span></div>
+                <div class="bd-row"><span class="bd-label">Sodium Ascorbyl Phosphate (Vitamin C)</span><span class="bd-val">Supports even complexion</span></div>
+                <div class="bd-row"><span class="bd-label">Hyaluronic Acid &amp; Glycerin</span><span class="bd-val">Provide lasting hydration</span></div>
+                <div class="bd-row"><span class="bd-label">Tocopheryl Acetate (Vitamin E)</span><span class="bd-val">Antioxidant protection</span></div>
+                <div class="bd-row"><span class="bd-label">Amla Extract</span><span class="bd-val">Defends against environmental stress and supports radiance</span></div>
             </div>
         </div>
         <div class="island-card"><img src="{{ 'textimage.jpg' | asset_url }}"></div>
@@ -157,6 +152,29 @@
             <img src="{{ 'brightning4.jpg' | asset_url }}" style="flex: 0 0 23%; min-width: 250px; border-radius: 12px; aspect-ratio: 4/5; object-fit: cover;">
         </div>
     </div>
+
+    <!-- Results Are In -->
+    <section class="results-are-in-section">
+        <h2 class="results-are-in-title">Results Are In</h2>
+        <div class="results-list">
+            <div class="results-item">
+                <div class="results-product">E7 BRIGHTENING GEL CLEANSER:</div>
+                <p class="results-stat"><span class="results-pct">95%</span> agreed it cleanses effectively without drying the skin</p>
+            </div>
+            <div class="results-item">
+                <div class="results-product">E7 GLOW RENEWAL TONER:</div>
+                <p class="results-stat"><span class="results-pct">93%</span> agreed it smooths texture and reveals a radiant glow</p>
+            </div>
+            <div class="results-item">
+                <div class="results-product">E7 TRANEXAMIC BRIGHTENING SERUM:</div>
+                <p class="results-stat"><span class="results-pct">96%</span> agreed it reduces dark spots and brightens skin</p>
+            </div>
+            <div class="results-item">
+                <div class="results-product">E7 KOREAN GEL SUNSCREEN:</div>
+                <p class="results-stat"><span class="results-pct">97%</span> agreed it protects against sun damage while maintaining hydration</p>
+            </div>
+        </div>
+    </section>
 
     <!-- 5. FAQ Section -->
     <section class="discovery-grid">
@@ -202,6 +220,9 @@
         </div>
         <div class="island-card"><img src="{{ 'bright-faq.jpg' | asset_url }}"></div>
     </section>
+
+    <!-- Reviews Section -->
+    {% section 'product-reviews' %}
 </main>
 
 {% section 'footer' %}
