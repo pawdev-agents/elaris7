@@ -36,10 +36,12 @@
     .island-card img { width: 100%; height: 100%; object-fit: cover; }
 
     /* Breakdown / Results */
-    .breakdown-content { background: #f2f0ed; padding: 60px; display: flex; flex-direction: column; justify-content: center; height: 100%; }
-    .bd-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 40px; }
-    .bd-row { border-bottom: 1px solid rgba(0,0,0,0.05); padding: 20px 0; display: flex; gap: 30px; }
-    .bd-label { font-weight: 800; font-size: 12px; width: 100px; }
+    .island-card--ingredients { height: auto; min-height: 600px; overflow: visible; }
+    .breakdown-content { background: #f2f0ed; padding: 60px; display: flex; flex-direction: column; justify-content: flex-start; height: auto; min-height: 100%; overflow: visible; }
+    .bd-title { font-size: 2.5rem; font-weight: 800; margin: 0 0 40px 0; line-height: 1.15; letter-spacing: -0.02em; }
+    .bd-row { border-bottom: 1px solid rgba(0,0,0,0.05); padding: 16px 0; display: flex; gap: 30px; align-items: flex-start; }
+    .bd-row:last-child { border-bottom: none; }
+    .bd-label { font-weight: 700; font-size: 13px; width: auto; flex: 1; text-transform: none; letter-spacing: 0.01em; color: #333; line-height: 1.4; }
     .bd-val { font-size: 14px; color: #555; }
 
     /* FAQ */
@@ -56,7 +58,8 @@
         .discovery-grid { grid-template-columns: 1fr; gap: 10px; }
         .island-card { height: auto; min-height: 400px; }
         .breakdown-content, .faq-text-side { padding: 40px 20px; height: auto; }
-        .bd-title, .faq-title { font-size: 32px; margin-bottom: 25px; }
+        .bd-title, .faq-title { font-size: 32px; margin-bottom: 25px; line-height: 1.2; }
+        .island-card--ingredients { min-height: auto; }
         .bd-row { flex-direction: column; gap: 10px; align-items: flex-start; }
         .bd-label { width: 100%; margin-bottom: 0; }
         .product-title { font-size: 36px; }
@@ -108,24 +111,24 @@
 
     <!-- 3. Product Breakdown Section (Text with Image) -->
     <section class="discovery-grid">
-        <div class="island-card">
+        <div class="island-card island-card--ingredients">
             <div class="breakdown-content">
                 <h2 class="bd-title">Research-Backed Ingredients</h2>
-                <div class="bd-row"><span class="bd-label">Argan Oil:</span><span class="bd-val">Deep nourishment and shine</span></div>
-                <div class="bd-row"><span class="bd-label">Wheat Germ Oil:</span><span class="bd-val">Vitamin-rich repair</span></div>
-                <div class="bd-row"><span class="bd-label">Almond Oil:</span><span class="bd-val">Softness and strength</span></div>
-                <div class="bd-row"><span class="bd-label">Olive Oil:</span><span class="bd-val">Natural conditioning</span></div>
-                <div class="bd-row"><span class="bd-label">Coconut Oil:</span><span class="bd-val">Moisture retention</span></div>
-                <div class="bd-row"><span class="bd-label">Flaxseed Oil:</span><span class="bd-val">Omega-3 for hair health</span></div>
-                <div class="bd-row"><span class="bd-label">Shea Butter:</span><span class="bd-val">Intense hydration</span></div>
-                <div class="bd-row"><span class="bd-label">Squalene:</span><span class="bd-val">Weightless moisture</span></div>
-                <div class="bd-row"><span class="bd-label">Niacinamide:</span><span class="bd-val">Scalp health support</span></div>
-                <div class="bd-row"><span class="bd-label">Anagain™:</span><span class="bd-val">Stimulates hair growth</span></div>
-                <div class="bd-row"><span class="bd-label">Procapil®:</span><span class="bd-val">Strengthens hair from the root</span></div>
-                <div class="bd-row"><span class="bd-label">Rosemary Extract:</span><span class="bd-val">Improves circulation</span></div>
-                <div class="bd-row"><span class="bd-label">Acetyl Tetrapeptide-3:</span><span class="bd-val">Supports hair density</span></div>
-                <div class="bd-row"><span class="bd-label">Panthenol:</span><span class="bd-val">Pro-vitamin B5 for volume</span></div>
-                <div class="bd-row"><span class="bd-label">Propanediol:</span><span class="bd-val">Enhanced ingredient absorption</span></div>
+                <div class="bd-row"><span class="bd-label">Argan Oil</span></div>
+                <div class="bd-row"><span class="bd-label">Wheat Germ Oil</span></div>
+                <div class="bd-row"><span class="bd-label">Almond Oil</span></div>
+                <div class="bd-row"><span class="bd-label">Olive Oil</span></div>
+                <div class="bd-row"><span class="bd-label">Coconut Oil</span></div>
+                <div class="bd-row"><span class="bd-label">Flaxseed Oil</span></div>
+                <div class="bd-row"><span class="bd-label">Shea Butter</span></div>
+                <div class="bd-row"><span class="bd-label">Squalene</span></div>
+                <div class="bd-row"><span class="bd-label">Niacinamide</span></div>
+                <div class="bd-row"><span class="bd-label">Anagain&trade; (Pisum Sativum Sprout Extract)</span></div>
+                <div class="bd-row"><span class="bd-label">Procapil&reg; (Biotinyl-Tripeptide-1, Apigenin, Oleanolic Acid)</span></div>
+                <div class="bd-row"><span class="bd-label">Rosemary Extract</span></div>
+                <div class="bd-row"><span class="bd-label">Acetyl Tetrapeptide-3</span></div>
+                <div class="bd-row"><span class="bd-label">Panthenol</span></div>
+                <div class="bd-row"><span class="bd-label">Propanediol</span></div>
             </div>
         </div>
         <div class="island-card"><img src="{{ 'hairtextimage.jpg' | asset_url }}"></div>
