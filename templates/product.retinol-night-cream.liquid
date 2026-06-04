@@ -2389,25 +2389,6 @@ a { color: inherit; text-decoration: none; }
         <img src="https://images.unsplash.com/photo-1629198688000-71f23e745b6e?q=80&w=800" alt="Barrier Butter Tubes">
       </div>
     </section>
-
-<script>
-(function () {
-  document.addEventListener('click', function (e) {
-    var item = e.target.closest('.faq-item');
-    if (!item || !item.closest('.faq-section')) return;
-    if (e.target.closest('.faq-answer')) return;
-
-    var icon = item.querySelector('.faq-icon');
-    var isActive = item.classList.toggle('active');
-    if (icon) {
-      icon.textContent = isActive ? '-' : '+';
-      icon.style.transform = 'none';
-      icon.setAttribute('aria-expanded', isActive ? 'true' : 'false');
-    }
-  });
-})();
-</script>
-
     <!-- Reviews Section -->
     <section class="reviews-section">
       <div class="reviews-header">

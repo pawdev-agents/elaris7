@@ -2577,25 +2577,6 @@ a { color: inherit; text-decoration: none; }
         <img src="{{ "v2-hair-faq.jpg" | asset_url }}" alt="FAQ View">
       </div>
     </section>
-
-<script>
-(function () {
-  document.addEventListener('click', function (e) {
-    var item = e.target.closest('.faq-item');
-    if (!item || !item.closest('.faq-section')) return;
-    if (e.target.closest('.faq-answer')) return;
-
-    var icon = item.querySelector('.faq-icon');
-    var isActive = item.classList.toggle('active');
-    if (icon) {
-      icon.textContent = isActive ? '-' : '+';
-      icon.style.transform = 'none';
-      icon.setAttribute('aria-expanded', isActive ? 'true' : 'false');
-    }
-  });
-})();
-</script>
-
     <!-- Reviews Section -->
     {% section 'product-reviews' %}
 

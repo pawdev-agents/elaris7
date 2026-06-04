@@ -1,17 +1,29 @@
-/* PDP FAQ accordion — runs without DOMContentLoaded (layout-none product pages) */
-document.addEventListener('click', (e) => {
-  const item = e.target.closest('.faq-item');
-  if (!item || !item.closest('.faq-section')) return;
-  if (e.target.closest('.faq-answer')) return;
+/* PDP FAQ accordion — single handler (do not duplicate in product templates) */
+if (!window.__elarisFaqInit) {
+  window.__elarisFaqInit = true;
 
-  const icon = item.querySelector('.faq-icon');
-  const isActive = item.classList.toggle('active');
-  if (icon) {
-    icon.textContent = isActive ? '-' : '+';
-    icon.style.transform = 'none';
-    icon.setAttribute('aria-expanded', isActive ? 'true' : 'false');
-  }
-});
+  const faqFixStyle = document.createElement('style');
+  faqFixStyle.id = 'elaris-faq-fix';
+  faqFixStyle.textContent =
+    '.faq-section .faq-item.active .faq-answer{display:block !important;}' +
+    '.faq-section .faq-item.active .faq-icon{transform:none !important;}' +
+    '.faq-section .faq-icon{transform:none !important;}';
+  document.head.appendChild(faqFixStyle);
+
+  document.addEventListener('click', (e) => {
+    const item = e.target.closest('.faq-item');
+    if (!item || !item.closest('.faq-section')) return;
+    if (e.target.closest('.faq-answer')) return;
+
+    const icon = item.querySelector('.faq-icon');
+    const isActive = item.classList.toggle('active');
+    if (icon) {
+      icon.textContent = isActive ? '-' : '+';
+      icon.style.transform = 'none';
+      icon.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+    }
+  });
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   const scrollArea = document.getElementById('product-slider') || document.getElementById('product-collection-scroll') || document.querySelector('.product-collection');
