@@ -48,6 +48,15 @@
     .faq-item { border-top: 1px solid #ddd; padding: 25px 0; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
     .faq-q { font-size: 12px; font-weight: 800; text-transform: uppercase; }
 
+    .results-are-in-section { background: #f2f0ed; border-radius: 12px; padding: 60px; margin-bottom: 20px; }
+    .results-are-in-title { font-size: 2rem; font-weight: 800; margin: 0 0 40px 0; line-height: 1.15; color: #5b5a53; text-align: center; }
+    .results-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; }
+    .results-item { border-bottom: 1px solid rgba(0,0,0,0.08); padding: 24px 0; text-align: left; }
+    .results-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .results-product { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #5b5a53; margin-bottom: 10px; }
+    .results-stat { font-size: 15px; line-height: 1.55; color: #444; margin: 0; }
+    .results-pct { font-size: 1.75rem; font-weight: 800; color: #1a2744; margin-right: 6px; }
+
     @media (max-width: 1024px) {
         .pdp-main-box { grid-template-columns: 1fr; height: auto; min-height: auto; }
         .gallery-wrap { height: auto; min-height: 300px; }
@@ -59,6 +68,9 @@
         .bd-title, .faq-title { font-size: 32px; margin-bottom: 25px; }
         .bd-row { flex-direction: column; gap: 10px; align-items: flex-start; }
         .bd-label { width: 100%; margin-bottom: 0; }
+        .results-are-in-section { padding: 40px 20px; }
+        .results-are-in-title { font-size: 1.6rem; }
+        .results-pct { font-size: 1.5rem; }
         .product-title { font-size: 36px; }
     }
 </style>
@@ -148,6 +160,33 @@
             <img src="{{ 'glass4.jpeg' | asset_url }}" style="flex: 0 0 23%; min-width: 250px; border-radius: 12px; aspect-ratio: 4/5; object-fit: cover;">
         </div>
     </div>
+
+    <!-- Results Are In -->
+    <section class="results-are-in-section">
+        <h2 class="results-are-in-title">Results Are In</h2>
+        <div class="results-list">
+            <div class="results-item">
+                <div class="results-product">E7 CENTELLA FACE WASH:</div>
+                <p class="results-stat"><span class="results-pct">98%</span> agreed it removes dirt, oil, and impurities without drying skin</p>
+            </div>
+            <div class="results-item">
+                <div class="results-product">E7 CENTELLA SERUM:</div>
+                <p class="results-stat"><span class="results-pct">94%</span> agreed it visibly brightens skin and evens tone</p>
+            </div>
+            <div class="results-item">
+                <div class="results-product">E7 CENTELLA MOISTURIZER:</div>
+                <p class="results-stat"><span class="results-pct">95%</span> agreed it leaves skin soft, hydrated, and luminous</p>
+            </div>
+            <div class="results-item">
+                <div class="results-product">E7 CENTELLA SUNSCREEN SPF60+:</div>
+                <p class="results-stat"><span class="results-pct">97%</span> agreed it protects against sun damage while keeping skin hydrated</p>
+            </div>
+            <div class="results-item">
+                <div class="results-product">E7 CENTELLA NIGHT CREAM:</div>
+                <p class="results-stat"><span class="results-pct">96%</span> agreed it improves skin texture and radiance by morning</p>
+            </div>
+        </div>
+    </section>
 
     <!-- 5. FAQ Section -->
     <section class="discovery-grid">
