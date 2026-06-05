@@ -23,6 +23,11 @@
       transform: scale(0.76);
       filter: none;
     }
+    .product-scroll-section .product-main-img--cutout {
+      background: transparent !important;
+      mix-blend-mode: normal !important;
+      -webkit-mix-blend-mode: normal !important;
+    }
     @media (max-width: 768px) {
       .product-scroll-section {
         position: relative;
@@ -87,7 +92,7 @@
           <span class="card-brand-label">oil-to-foam</span>
         </div>
         <div class="card-rhode-image">
-          <img src="{{ 'oil-to-foam-main.png' | asset_url }}" alt="Oil to Foam Cleanser" class="product-main-img">
+          <img src="{{ 'oil-to-foam-main.png' | asset_url }}" alt="Oil to Foam Cleanser" class="product-main-img product-main-img--cutout">
         </div>
         <div class="card-rhode-footer">
           <div class="card-meta">
@@ -110,7 +115,7 @@
           <span class="card-brand-label">toner</span>
         </div>
         <div class="card-rhode-image">
-          <img src="{{ 'skin-refining-toner-main.png' | asset_url }}" alt="Skin Refining Toner" class="product-main-img">
+          <img src="{{ 'skin-refining-toner-main.png' | asset_url }}" alt="Skin Refining Toner" class="product-main-img product-main-img--cutout">
         </div>
         <div class="card-rhode-footer">
           <div class="card-meta">

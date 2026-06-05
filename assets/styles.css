@@ -1310,6 +1310,13 @@ a { color: inherit; text-decoration: none; }
     transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.product-main-img--cutout {
+  mix-blend-mode: normal;
+  -webkit-mix-blend-mode: normal;
+  filter: none;
+  background: transparent;
+}
+
 .product-scroll-section .card-rhode-image {
   background-color: transparent;
   padding: 12px 20px 8px;
