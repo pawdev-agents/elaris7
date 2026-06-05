@@ -374,9 +374,10 @@ document.addEventListener('DOMContentLoaded', () => {
            }
         }
         if (cleanTarget.includes('brightening')) {
+           const itemHref = (item.querySelector('a')?.getAttribute('href') || item.getAttribute('href') || '').toLowerCase();
            const isExcluded = itemTitle.includes('skin refining') || itemTitle.includes('anti frizz') || itemTitle.includes('centella') || itemTitle.includes('anti acne') || itemTitle.includes('oil to foam') || itemTitle.includes('glow') || isBundle;
            if (!isExcluded) {
-              if (itemTitle.includes('tranexamic') || itemTitle.includes('glutathione') || itemTitle.includes('toner') || itemTitle.includes('serum') || itemTitle.includes('brightening') || itemTitle.includes('renewal') || itemTitle.includes('cleanser')) {
+              if (itemTitle.includes('tranexamic') || itemTitle.includes('glutathione') || itemTitle.includes('tone correcting') || itemTitle.includes('tone repairing') || itemTitle.includes('toner') || itemTitle.includes('serum') || itemTitle.includes('brightening') || itemTitle.includes('renewal') || itemTitle.includes('cleanser') || itemTitle.includes('correcting cream') || itemHref.includes('glutathione-cream') || itemHref.includes('renewal-cleanser') || itemHref.includes('tranexamic-serum')) {
                  matches = true;
               }
            }
