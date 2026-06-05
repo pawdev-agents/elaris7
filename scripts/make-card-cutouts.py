@@ -38,18 +38,32 @@ def remove_background(img: Image.Image) -> Image.Image:
     min_c = np.minimum(np.minimum(r, g), b)
     saturation = max_c - min_c
 
-    hard = (brightness >= 208) & (saturation <= 38)
-    soft = (brightness >= 192) & (brightness < 220) & (saturation <= 48)
+    hard = (brightness >= 175) & (saturation <= 55)
+    soft = (brightness >= 155) & (brightness < 200) & (saturation <= 65)
     alpha = np.where(hard, 0, 255).astype(np.uint8)
-    alpha[soft] = np.clip((220 - brightness[soft]) * 10, 0, 255).astype(np.uint8)
-    data[:, :, 3] = np.minimum(data[:, :, 3], alpha)
+    alpha[soft] = np.clip((200 - brightness[soft]) * 12, 0, 255).astype(np.uint8)
+
+    h, w = alpha.shape
+    border = np.concatenate(
+        [
+            data[0, :, :3].reshape(-1, 3),
+            data[-1, :, :3].reshape(-1, 3),
+            data[:, 0, :3].reshape(-1, 3),
+            data[:, -1, :3].reshape(-1, 3),
+        ]
+    )
+    bg = border.mean(axis=0)
+    dist = np.sqrt(((data[:, :, :3] - bg) ** 2).sum(axis=2))
+    alpha = np.where(dist < 28, 0, alpha)
+
+    data[:, :, 3] = np.minimum(data[:, :, 3], alpha.astype(np.uint8))
 
     result = Image.fromarray(data, "RGBA")
     bbox = result.getbbox()
     if not bbox:
         return result
     result = result.crop(bbox)
-    pad = 20
+    pad = 24
     w, h = result.size
     canvas = Image.new("RGBA", (w + pad * 2, h + pad * 2), (0, 0, 0, 0))
     canvas.paste(result, (pad, pad))
