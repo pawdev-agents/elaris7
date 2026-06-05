@@ -22,9 +22,10 @@
       >
       <p class="newsletter-sub">Glaze your inbox with tips, tricks & exclusive content from Elaris7.</p>
 
-      <div class="newsletter-form-wrap" id="newsletter-form-wrap"{% if form.posted_successfully? %} hidden{% endif %}>
+      <div class="newsletter-form-wrap" id="newsletter-form-wrap">
         {%- form 'customer', class: 'footer-newsletter-form', id: 'FooterNewsletterForm' -%}
           <input type="hidden" name="contact[tags]" value="newsletter">
+          <input type="hidden" name="contact[accepts_marketing]" value="true">
           <input
             type="email"
             name="contact[email]"
@@ -38,14 +39,12 @@
           <button type="submit" name="commit">SUBSCRIBE</button>
         {%- endform -%}
 
-        {%- if form.errors -%}
-          <p class="newsletter-error" role="alert">{{ form.errors | default_errors }}</p>
-        {%- endif -%}
-      </div>
-
-      <div id="newsletter-thank-you" class="newsletter-thank-you"{% unless form.posted_successfully? %} hidden{% endunless %} role="status" aria-live="polite">
-        <p class="newsletter-thank-you__title">Thank you!</p>
-        <p class="newsletter-thank-you__text">You're subscribed to Elaris7 updates.</p>
+        <p class="newsletter-thank-you" data-newsletter-thanks{% unless form.posted_successfully? %} hidden{% endunless %} role="status" aria-live="polite">
+          Thank you for subscribing!
+        </p>
+        <p class="newsletter-error" data-newsletter-error{% unless form.errors %} hidden{% endunless %} role="alert">
+          {%- if form.errors -%}{{ form.errors | default_errors }}{%- endif -%}
+        </p>
       </div>
 
     </div>
@@ -151,30 +150,98 @@
   }
 
   .site-footer-rhode .newsletter-thank-you {
-    background: #fff;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    border-radius: 4px;
-    padding: 16px 18px;
-    margin-bottom: 16px;
-  }
-
-  .site-footer-rhode .newsletter-thank-you__title {
-    font-size: 1rem;
-    font-weight: 800;
-    color: #000;
-    margin: 0 0 6px;
-  }
-
-  .site-footer-rhode .newsletter-thank-you__text {
     font-size: 0.9rem;
-    color: #333;
-    margin: 0;
+    font-weight: 700;
+    color: #1a2744;
+    margin: 12px 0 0;
     line-height: 1.45;
   }
 
   .site-footer-rhode .newsletter-error {
     font-size: 0.8rem;
     color: #b00020;
-    margin: 8px 0 0;
+    margin: 10px 0 0;
+    line-height: 1.4;
   }
 </style>
+
+<script>
+(function () {
+  if (window.__elarisFooterNewsletter) return;
+  window.__elarisFooterNewsletter = true;
+
+  function bindFooterNewsletter(form) {
+    if (!form || form.dataset.ajaxBound === 'true') return;
+    form.dataset.ajaxBound = 'true';
+
+    var wrap = form.closest('.newsletter-form-wrap');
+    var thanks = wrap ? wrap.querySelector('[data-newsletter-thanks]') : null;
+    var errorEl = wrap ? wrap.querySelector('[data-newsletter-error]') : null;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      var btn = form.querySelector('button[type="submit"]');
+      var originalLabel = btn ? btn.textContent : 'SUBSCRIBE';
+
+      if (errorEl) {
+        errorEl.hidden = true;
+        errorEl.textContent = '';
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'SUBSCRIBING...';
+      }
+
+      var action = form.getAttribute('action') || '/contact';
+
+      fetch(action, {
+        method: 'POST',
+        body: new FormData(form),
+        credentials: 'same-origin'
+      })
+        .then(function (res) {
+          return res.text().then(function (html) {
+            var hasError = /<div[^>]*class="errors"/i.test(html) || /already been taken/i.test(html);
+            if (!res.ok || hasError) {
+              if (errorEl) {
+                errorEl.textContent = hasError
+                  ? 'Please enter a valid email or try a different address.'
+                  : 'Something went wrong. Please try again.';
+                errorEl.hidden = false;
+              }
+              return;
+            }
+
+            if (thanks) thanks.hidden = false;
+            form.reset();
+          });
+        })
+        .catch(function () {
+          if (errorEl) {
+            errorEl.textContent = 'Something went wrong. Please try again.';
+            errorEl.hidden = false;
+          }
+        })
+        .finally(function () {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = originalLabel;
+          }
+        });
+    });
+  }
+
+  function initFooterNewsletter() {
+    document.querySelectorAll('#FooterNewsletterForm').forEach(bindFooterNewsletter);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFooterNewsletter);
+  } else {
+    initFooterNewsletter();
+  }
+})();
+</script>
