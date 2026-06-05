@@ -1,0 +1,11 @@
+{%- liquid
+  assign elaris_home_description = "Elaris7 blends Sunnah-inspired wisdom with science-backed skincare and haircare, delivering ethical, high-efficacy formulas for healthy beauty."
+  if template == 'index'
+    assign elaris_meta_description = elaris_home_description
+  else
+    assign elaris_meta_description = page_description | default: shop.description
+  endif
+-%}
+{%- if elaris_meta_description != blank -%}
+  <meta name="description" content="{{ elaris_meta_description | escape }}">
+{%- endif -%}

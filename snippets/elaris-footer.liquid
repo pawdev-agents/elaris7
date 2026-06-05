@@ -22,26 +22,31 @@
       >
       <p class="newsletter-sub">Glaze your inbox with tips, tricks & exclusive content from Elaris7.</p>
 
-      {%- form 'customer', class: 'footer-newsletter-form', id: 'FooterNewsletterForm' -%}
-        <input type="hidden" name="contact[tags]" value="newsletter">
-        <input
-          type="email"
-          name="contact[email]"
-          value="{% if form.email %}{{ form.email }}{% endif %}"
-          placeholder="Email Address"
-          required
-          autocorrect="off"
-          autocapitalize="off"
-          autocomplete="email"
-          aria-label="Email Address">
-        <button type="submit" name="commit">SUBSCRIBE</button>
-      {%- endform -%}
+      <div class="newsletter-form-wrap" id="newsletter-form-wrap"{% if form.posted_successfully? %} hidden{% endif %}>
+        {%- form 'customer', class: 'footer-newsletter-form', id: 'FooterNewsletterForm' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <input
+            type="email"
+            name="contact[email]"
+            value="{% if form.email %}{{ form.email }}{% endif %}"
+            placeholder="Email Address"
+            required
+            autocorrect="off"
+            autocapitalize="off"
+            autocomplete="email"
+            aria-label="Email Address">
+          <button type="submit" name="commit">SUBSCRIBE</button>
+        {%- endform -%}
 
-      {%- if form.posted_successfully? -%}
-        <p class="newsletter-disclaimer" role="status">Thanks for subscribing.</p>
-      {%- elsif form.errors -%}
-        <p class="newsletter-disclaimer" role="alert">{{ form.errors | default_errors }}</p>
-      {%- endif -%}
+        {%- if form.errors -%}
+          <p class="newsletter-error" role="alert">{{ form.errors | default_errors }}</p>
+        {%- endif -%}
+      </div>
+
+      <div id="newsletter-thank-you" class="newsletter-thank-you"{% unless form.posted_successfully? %} hidden{% endunless %} role="status" aria-live="polite">
+        <p class="newsletter-thank-you__title">Thank you!</p>
+        <p class="newsletter-thank-you__text">You're subscribed to Elaris7 updates.</p>
+      </div>
 
     </div>
 
@@ -143,5 +148,33 @@
     .site-footer-rhode .newsletter-column {
       grid-column: span 1;
     }
+  }
+
+  .site-footer-rhode .newsletter-thank-you {
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+
+  .site-footer-rhode .newsletter-thank-you__title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #000;
+    margin: 0 0 6px;
+  }
+
+  .site-footer-rhode .newsletter-thank-you__text {
+    font-size: 0.9rem;
+    color: #333;
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .site-footer-rhode .newsletter-error {
+    font-size: 0.8rem;
+    color: #b00020;
+    margin: 8px 0 0;
   }
 </style>

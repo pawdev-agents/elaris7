@@ -32,14 +32,17 @@
   {%- endcapture -%}
   <title>{{ seo_title | strip }}</title>
 
-  {%- if page_description -%}
-    <meta name="description" content="{{ page_description | escape }}">
-  {%- endif -%}
+  {% render 'seo-meta-description' %}
 
   {%- assign og_title = page_title -%}
   {%- assign og_url = canonical_url -%}
   {%- assign og_type = 'website' -%}
-  {%- assign og_description = page_description | default: shop.description | default: shop.name -%}
+  {%- assign elaris_home_description = "Elaris7 blends Sunnah-inspired wisdom with science-backed skincare and haircare, delivering ethical, high-efficacy formulas for healthy beauty." -%}
+  {%- if template == 'index' -%}
+    {%- assign og_description = elaris_home_description -%}
+  {%- else -%}
+    {%- assign og_description = page_description | default: shop.description | default: shop.name -%}
+  {%- endif -%}
 
 
   {% comment %} Template specific overides {% endcomment %}

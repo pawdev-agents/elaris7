@@ -1,3 +1,54 @@
+/* Footer newsletter — show Thank you without full page reload */
+if (!window.__elarisNewsletterInit) {
+  window.__elarisNewsletterInit = true;
+
+  const showNewsletterThankYou = () => {
+    const wrap = document.getElementById('newsletter-form-wrap');
+    const thanks = document.getElementById('newsletter-thank-you');
+    if (wrap) wrap.hidden = true;
+    if (thanks) thanks.hidden = false;
+  };
+
+  if (window.location.search.includes('form_type=customer') || window.location.hash === '#FooterNewsletterForm') {
+    showNewsletterThankYou();
+  }
+
+  document.addEventListener('submit', async (e) => {
+    const form = e.target.closest('#FooterNewsletterForm');
+    if (!form) return;
+
+    e.preventDefault();
+
+    const btn = form.querySelector('button[type="submit"]');
+    const originalLabel = btn ? btn.textContent : 'SUBSCRIBE';
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'SUBSCRIBING...';
+    }
+
+    try {
+      const res = await fetch('/contact', {
+        method: 'POST',
+        body: new FormData(form),
+        credentials: 'same-origin'
+      });
+
+      if (res.ok) {
+        showNewsletterThankYou();
+        form.reset();
+      } else if (btn) {
+        btn.disabled = false;
+        btn.textContent = originalLabel;
+      }
+    } catch (_err) {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = originalLabel;
+      }
+    }
+  });
+}
+
 /* Lazy-load below-fold images (PDP + collection) */
 if (!window.__elarisLazyImg) {
   window.__elarisLazyImg = true;
