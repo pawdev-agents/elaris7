@@ -1,4 +1,5 @@
 """Convert product card JPEGs to transparent PNGs for homepage carousel."""
+from collections import deque
 from pathlib import Path
 
 from PIL import Image
@@ -21,42 +22,47 @@ JOBS = [
     ("rc-gal-1.jpg", "rc-gal-1.png"),
     ("moisturizer-100.jpg", "moisturizer-100.png"),
     ("toner1.jpeg", "renewal-toner-100.png"),
-    ("oil-to-foam-main.jpg", "oil-to-foam-main.png"),
-    ("skin-refining-toner-main.jpeg", "skin-refining-toner-main.png"),
+    ("oil-to-foam-main.jpg", "oil-to-foam-main.png", 34),
+    ("skin-refining-toner-main.jpeg", "skin-refining-toner-main.png", 48),
     ("hair-regrow-main.jpeg", "hair-regrow-main.png"),
 ]
 
 
-def remove_background(img: Image.Image) -> Image.Image:
+def remove_background(img: Image.Image, tolerance: int = 32) -> Image.Image:
     img = img.convert("RGBA")
     data = np.array(img)
-    r = data[:, :, 0].astype(np.int16)
-    g = data[:, :, 1].astype(np.int16)
-    b = data[:, :, 2].astype(np.int16)
-    brightness = (r + g + b) / 3
-    max_c = np.maximum(np.maximum(r, g), b)
-    min_c = np.minimum(np.minimum(r, g), b)
-    saturation = max_c - min_c
+    h, w = data.shape[:2]
+    rgb = data[:, :, :3].astype(np.int16)
+    alpha = data[:, :, 3].copy()
 
-    hard = (brightness >= 175) & (saturation <= 55)
-    soft = (brightness >= 155) & (brightness < 200) & (saturation <= 65)
-    alpha = np.where(hard, 0, 255).astype(np.uint8)
-    alpha[soft] = np.clip((200 - brightness[soft]) * 12, 0, 255).astype(np.uint8)
-
-    h, w = alpha.shape
     border = np.concatenate(
-        [
-            data[0, :, :3].reshape(-1, 3),
-            data[-1, :, :3].reshape(-1, 3),
-            data[:, 0, :3].reshape(-1, 3),
-            data[:, -1, :3].reshape(-1, 3),
-        ]
+        [rgb[0, :, :], rgb[-1, :, :], rgb[:, 0, :], rgb[:, -1, :]]
     )
     bg = border.mean(axis=0)
-    dist = np.sqrt(((data[:, :, :3] - bg) ** 2).sum(axis=2))
-    alpha = np.where(dist < 28, 0, alpha)
+    dist = np.sqrt(((rgb - bg) ** 2).sum(axis=2))
 
-    data[:, :, 3] = np.minimum(data[:, :, 3], alpha.astype(np.uint8))
+    mask = np.zeros((h, w), dtype=bool)
+    queue = deque()
+    for x in range(w):
+        queue.append((0, x))
+        queue.append((h - 1, x))
+    for y in range(h):
+        queue.append((y, 0))
+        queue.append((y, w - 1))
+
+    while queue:
+        y, x = queue.popleft()
+        if y < 0 or y >= h or x < 0 or x >= w or mask[y, x]:
+            continue
+        if dist[y, x] <= tolerance:
+            mask[y, x] = True
+            queue.extend([(y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)])
+
+    edge = (dist > tolerance) & (dist <= tolerance + 20)
+    soft = np.clip((tolerance + 20 - dist[edge]) * 14, 0, 255).astype(np.uint8)
+    alpha[mask] = 0
+    alpha[edge] = np.minimum(alpha[edge], soft)
+    data[:, :, 3] = alpha
 
     result = Image.fromarray(data, "RGBA")
     bbox = result.getbbox()
@@ -64,21 +70,26 @@ def remove_background(img: Image.Image) -> Image.Image:
         return result
     result = result.crop(bbox)
     pad = 24
-    w, h = result.size
-    canvas = Image.new("RGBA", (w + pad * 2, h + pad * 2), (0, 0, 0, 0))
+    cw, ch = result.size
+    canvas = Image.new("RGBA", (cw + pad * 2, ch + pad * 2), (0, 0, 0, 0))
     canvas.paste(result, (pad, pad))
     return canvas
 
 
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    for src_name, out_name in JOBS:
+    for job in JOBS:
+        tolerance = 32
+        if len(job) == 3:
+            src_name, out_name, tolerance = job
+        else:
+            src_name, out_name = job
         src = SRC_DIR / src_name
         if not src.exists():
             print("SKIP missing:", src_name)
             continue
         out = OUT_DIR / out_name
-        cutout = remove_background(Image.open(src))
+        cutout = remove_background(Image.open(src), tolerance=tolerance)
         cutout.save(out, "PNG", optimize=True)
         print("OK", out_name, cutout.size)
 
