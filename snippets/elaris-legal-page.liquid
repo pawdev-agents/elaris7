@@ -3,7 +3,7 @@
   Pass `intro` and/or `content` (HTML string).
 {%- endcomment -%}
 
-<section class="elaris-legal-page">
+<section class="elaris-legal-page{% if page_class != blank %} {{ page_class }}{% endif %}">
   <div class="elaris-legal-page__inner">
     <h1 class="elaris-legal-page__title">{{ title | default: page.title | escape }}</h1>
 
