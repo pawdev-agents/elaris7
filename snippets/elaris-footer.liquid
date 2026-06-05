@@ -22,10 +22,11 @@
       >
       <p class="newsletter-sub">Glaze your inbox with tips, tricks & exclusive content from Elaris7.</p>
 
+      <iframe name="elaris-newsletter-frame" id="elaris-newsletter-frame" title="Newsletter response" hidden></iframe>
+
       <div class="newsletter-form-wrap" id="newsletter-form-wrap">
         {%- form 'customer', class: 'footer-newsletter-form', id: 'FooterNewsletterForm' -%}
           <input type="hidden" name="contact[tags]" value="newsletter">
-          <input type="hidden" name="contact[accepts_marketing]" value="true">
           <input
             type="email"
             name="contact[email]"
@@ -178,12 +179,35 @@
     var thanks = wrap ? wrap.querySelector('[data-newsletter-thanks]') : null;
     var errorEl = wrap ? wrap.querySelector('[data-newsletter-error]') : null;
 
+    var iframe = document.getElementById('elaris-newsletter-frame');
+    var pendingSubmit = false;
+
+    if (iframe) {
+      iframe.addEventListener('load', function () {
+        if (!pendingSubmit) return;
+        pendingSubmit = false;
+
+        if (thanks) thanks.hidden = false;
+        form.reset();
+        form.removeAttribute('target');
+
+        var btn = form.querySelector('button[type="submit"]');
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'SUBSCRIBE';
+        }
+      });
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       e.stopImmediatePropagation();
 
       var btn = form.querySelector('button[type="submit"]');
-      var originalLabel = btn ? btn.textContent : 'SUBSCRIBE';
+      var emailInput = form.querySelector('input[name="contact[email]"]');
+      var email = emailInput ? emailInput.value.trim() : '';
+
+      if (!email || !iframe) return;
 
       if (errorEl) {
         errorEl.hidden = true;
@@ -195,42 +219,9 @@
         btn.textContent = 'SUBSCRIBING...';
       }
 
-      var action = form.getAttribute('action') || '/contact';
-
-      fetch(action, {
-        method: 'POST',
-        body: new FormData(form),
-        credentials: 'same-origin'
-      })
-        .then(function (res) {
-          return res.text().then(function (html) {
-            var hasError = /<div[^>]*class="errors"/i.test(html) || /already been taken/i.test(html);
-            if (!res.ok || hasError) {
-              if (errorEl) {
-                errorEl.textContent = hasError
-                  ? 'Please enter a valid email or try a different address.'
-                  : 'Something went wrong. Please try again.';
-                errorEl.hidden = false;
-              }
-              return;
-            }
-
-            if (thanks) thanks.hidden = false;
-            form.reset();
-          });
-        })
-        .catch(function () {
-          if (errorEl) {
-            errorEl.textContent = 'Something went wrong. Please try again.';
-            errorEl.hidden = false;
-          }
-        })
-        .finally(function () {
-          if (btn) {
-            btn.disabled = false;
-            btn.textContent = originalLabel;
-          }
-        });
+      pendingSubmit = true;
+      form.setAttribute('target', 'elaris-newsletter-frame');
+      form.submit();
     });
   }
 
