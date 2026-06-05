@@ -11,6 +11,12 @@
     background-color: transparent !important;
     padding: 12px 20px 8px !important;
   }
+  .product-scroll-section .product-main-img--blend,
+  .product-scroll-section .card-rhode-image img.product-main-img--blend {
+    mix-blend-mode: multiply !important;
+    -webkit-mix-blend-mode: multiply !important;
+    filter: contrast(1.05) brightness(1.05) !important;
+  }
   .product-scroll-section .product-main-img,
   .product-scroll-section .card-rhode-image img:not(.card-hover-bg) {
     mix-blend-mode: normal !important;
@@ -301,7 +307,7 @@
               <span class="card-brand-label">toner</span>
             </div>
             <div class="card-rhode-image">
-              <img src="{{ 'skin-refining-toner-main.png' | asset_url }}" alt="Skin Refining Toner" class="product-main-img product-main-img--cutout">
+              <img src="{{ 'skin-refining-toner-main.jpeg' | asset_url }}" alt="Skin Refining Toner" class="product-main-img product-main-img--blend">
             </div>
             <div class="card-rhode-footer">
               <div class="card-meta">
