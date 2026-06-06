@@ -25,8 +25,8 @@
     <!-- Lifestyle Image Column -->
     <div class="split-cat-left" style="flex: 1;">
       {%- assign p_title = section.settings.product_title | downcase -%}
-      {%- if p_title contains 'korean brightening bundle' or p_title contains 'brightening' -%}
-        <img src="{{ 'home-tone-perfection.jpeg' | asset_url }}" class="split-cat-img" loading="lazy" alt="Korean Brightening Bundle">
+      {%- if p_title contains 'korean brightening bundle' or p_title contains 'brightening' or p_title contains 'tone perfection' -%}
+        <img src="{{ 'home-tone-perfection.jpeg' | asset_url }}" class="split-cat-img" loading="lazy" alt="Tone Perfection Bundle">
       {%- elsif p_title contains 'hair care bundle' or p_title contains 'hair care' -%}
         <img src="{{ 'home-hair-care-bundle.jpeg' | asset_url }}" class="split-cat-img" loading="lazy" alt="Hair Care Bundle">
       {%- elsif section.settings.image_left != blank -%}
@@ -46,14 +46,19 @@
 
       <!-- Product Details Overlay (Exact Bottom Left) -->
       <div class="product-overlay-details" style="position: absolute; bottom: 25px; left: 25px; text-align: left; z-index: 10;">
-        <h2 class="showcase-title" style="font-size: 1.15rem; font-weight: 800; color: {% if section.settings.white_text %}#ffffff !important{% else %}#5b5a53{% endif %}; margin-bottom: 15px; letter-spacing: -0.01em;">{{ section.settings.product_title | default: 'CENTELLA NIGHT CREAM' | upcase }}</h2>
+        {%- assign showcase_title = section.settings.product_title | default: 'CENTELLA NIGHT CREAM' -%}
+        {%- assign showcase_title_lc = showcase_title | downcase -%}
+        {%- if showcase_title_lc contains 'korean brightening' or showcase_title_lc contains 'brightening bundle' or showcase_title_lc contains 'tone perfection' -%}
+          {%- assign showcase_title = 'Tone Perfection Bundle' -%}
+        {%- endif -%}
+        <h2 class="showcase-title" style="font-size: 1.15rem; font-weight: 800; color: {% if section.settings.white_text %}#ffffff !important{% else %}#5b5a53{% endif %}; margin-bottom: 15px; letter-spacing: -0.01em;">{{ showcase_title | upcase }}</h2>
         
         {%- assign current_variant = section.settings.featured_product.first_available_variant -%}
         {%- assign p_url = section.settings.featured_product.url -%}
-        {%- assign p_title = section.settings.product_title | downcase -%}
+        {%- assign p_title = showcase_title_lc -%}
         
         {%- if p_url == blank -%}
-          {%- if p_title contains 'brightening' -%}
+          {%- if p_title contains 'brightening' or p_title contains 'tone perfection' -%}
             {%- assign p_url = '/products/elaris-7-korean-brightening-bundle' -%}
           {%- elsif p_title contains 'hair' -%}
             {%- assign p_url = '/products/elaris-7-korean-hair-care-bundle' -%}
@@ -64,7 +69,7 @@
 
         {%- assign p_price_label = section.settings.product_price -%}
         {%- if p_price_label == 'RS. 2,500' or p_price_label == blank or p_price_label contains '10,920' or p_price_label contains '7,935' -%}
-           {%- if p_title contains 'brightening' -%}
+           {%- if p_title contains 'brightening' or p_title contains 'tone perfection' -%}
              {%- assign p_price_label = 'Rs. 10,784 Rs. 5,392' -%}
            {%- elsif p_title contains 'hair' -%}
              {%- assign p_price_label = 'Rs. 8,430 Rs. 4,215' -%}
