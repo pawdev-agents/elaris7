@@ -102,20 +102,6 @@
             "product_link": "/products/anti-frizz-keratin-serum"
           }
         },
-        "block_glow": {
-          "type": "product",
-          "settings": {
-            "title": "Glow Serum",
-            "price": "Rs. 2,540",
-            "subtitle": "Premium Korean skincare formula",
-            "brand_label": "serum",
-            "badge": "",
-            "reviews": "12k",
-            "asset_image": "glow-serum-100.png",
-            "asset_hover_image": "glow-serum-hover.jpg",
-            "product_link": "/products/e7-korean-glass-skin-centella-sunscreen-spf50-copy"
-          }
-        },
         "block_glutathione": {
           "type": "product",
           "settings": {
@@ -128,6 +114,20 @@
             "asset_image": "glutathione-cream-100.png",
             "asset_hover_image": "deep-hydration-100.jpg",
             "product_link": "/products/glutathione-cream"
+          }
+        },
+        "block_glow": {
+          "type": "product",
+          "settings": {
+            "title": "Glow Serum",
+            "price": "Rs. 2,540",
+            "subtitle": "Premium Korean skincare formula",
+            "brand_label": "serum",
+            "badge": "",
+            "reviews": "12k",
+            "asset_image": "glow-serum-100.png",
+            "asset_hover_image": "glow-serum-hover.jpg",
+            "product_link": "/products/e7-korean-glass-skin-centella-sunscreen-spf50-copy"
           }
         },
         "block_hair_mist": {
@@ -186,20 +186,6 @@
             "product_link": "/products/e7-korean-glass-skin-centella-face-wash-copy"
           }
         },
-        "block_cleanser": {
-          "type": "product",
-          "settings": {
-            "title": "Tone Repairing Cleanser",
-            "price": "Rs. 2,850",
-            "subtitle": "Premium Korean skincare formula",
-            "brand_label": "cleanser",
-            "badge": "",
-            "reviews": "10k",
-            "asset_image": "rc-gal-1.png",
-            "asset_hover_image": "rc-gal-2.jpg",
-            "product_link": "/products/renewal-cleanser"
-          }
-        },
         "block_moisturizer": {
           "type": "product",
           "settings": {
@@ -212,6 +198,20 @@
             "asset_image": "moisturizer-100.png",
             "asset_hover_image": "moisturizer-hover.jpg",
             "product_link": "/products/centella-moisturizer"
+          }
+        },
+        "product_k4hpEj": {
+          "type": "product",
+          "settings": {
+            "title": "Anti Acne Serum",
+            "price": "Rs. 1,500",
+            "subtitle": "Premium Korean skincare formula",
+            "brand_label": "anti-acne",
+            "badge": "new shades",
+            "reviews": "16k",
+            "asset_image": "",
+            "asset_hover_image": "",
+            "product_link": ""
           }
         },
         "block_toner": {
@@ -228,6 +228,20 @@
             "product_link": "/products/renewal-toner"
           }
         },
+        "block_set_4": {
+          "type": "product",
+          "settings": {
+            "title": "TONE PERFECTION BUNDLE",
+            "price": "Rs. 5,900",
+            "subtitle": "Radiance and glow essential",
+            "brand_label": "set",
+            "badge": "limited",
+            "reviews": "15k",
+            "asset_image": "new-bundle-banner.jpg",
+            "asset_hover_image": "",
+            "product_link": "/products/e7-complete-glass-skin-set"
+          }
+        },
         "block_set_1": {
           "type": "product",
           "settings": {
@@ -240,6 +254,20 @@
             "asset_image": "new-bundle-banner.jpg",
             "asset_hover_image": "",
             "product_link": "/products/e7-complete-glass-skin-set"
+          }
+        },
+        "block_cleanser": {
+          "type": "product",
+          "settings": {
+            "title": "Tone Repairing Cleanser",
+            "price": "Rs. 2,850",
+            "subtitle": "Premium Korean skincare formula",
+            "brand_label": "cleanser",
+            "badge": "",
+            "reviews": "10k",
+            "asset_image": "rc-gal-1.png",
+            "asset_hover_image": "rc-gal-2.jpg",
+            "product_link": "/products/renewal-cleanser"
           }
         },
         "block_set_2": {
@@ -269,39 +297,26 @@
             "asset_hover_image": "",
             "product_link": "/products/e7-complete-glass-skin-set"
           }
-        },
-        "block_set_4": {
-          "type": "product",
-          "settings": {
-            "title": "TONE PERFECTION BUNDLE",
-            "price": "Rs. 5,900",
-            "subtitle": "Radiance and glow essential",
-            "brand_label": "set",
-            "badge": "limited",
-            "reviews": "15k",
-            "asset_image": "new-bundle-banner.jpg",
-            "asset_hover_image": "",
-            "product_link": "/products/e7-complete-glass-skin-set"
-          }
         }
       },
       "block_order": [
         "block_night_cream",
         "block_tranexamic",
         "block_keratin",
-        "block_glow",
         "block_glutathione",
+        "block_glow",
         "block_hair_mist",
         "block_face_wash",
         "block_anti_acne",
         "block_sunscreen",
-        "block_cleanser",
         "block_moisturizer",
+        "product_k4hpEj",
         "block_toner",
+        "block_set_4",
         "block_set_1",
+        "block_cleanser",
         "block_set_2",
-        "block_set_3",
-        "block_set_4"
+        "block_set_3"
       ],
       "settings": {
         "collection": "",
