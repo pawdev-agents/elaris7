@@ -270,7 +270,11 @@
              <a href="{{ bundle_href }}" class="card-link-wrapper">
                {% if phov != blank and phov != 'none' %}<img src="{{ phov }}" class="card-hover-bg" alt="Hover">{% endif %}
                <div class="card-rhode-top"><span class="card-brand-label">{{ plab | split: ' ' | last }}</span></div>
-               <div class="card-rhode-image"><img src="{{ pimg }}" class="product-main-img" alt="{{ pname }}"></div>
+               {%- assign card_img_class = 'product-main-img' -%}
+               {%- if pname == 'Glow Serum' -%}
+                 {%- assign card_img_class = 'product-main-img product-main-img--cutout product-main-img--glow-serum' -%}
+               {%- endif -%}
+               <div class="card-rhode-image"><img src="{{ pimg }}" class="{{ card_img_class }}" alt="{{ pname }}"></div>
                <div class="card-rhode-footer">
                  <div class="card-meta"><h3 class="card-name">{{ pname | upcase }}</h3></div>
                  <span class="btn-rhode-buy-pill">BUY - RS. {{ c_price }}</span>
