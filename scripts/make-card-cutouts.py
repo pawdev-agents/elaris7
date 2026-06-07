@@ -22,8 +22,8 @@ JOBS = [
     ("rc-gal-1.jpg", "rc-gal-1.png"),
     ("moisturizer-100.jpg", "moisturizer-100.png"),
     ("toner1.jpeg", "renewal-toner-100.png"),
-    ("oil-to-foam-main.jpg", "oil-to-foam-main.png", 34),
-    ("skin-refining-toner-main.jpeg", "skin-refining-toner-main.png", 48),
+    ("oil-to-foam-main.jpg", "oil-to-foam-main.png", 72),
+    ("skin-refining-toner-main.jpeg", "skin-refining-toner-main.png", 78),
     ("hair-regrow-main.jpeg", "hair-regrow-main.png"),
 ]
 
