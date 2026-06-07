@@ -194,7 +194,7 @@
            <a href="/products/oil-to-foam-cleanser" class="card-link-wrapper">
              <img src="{{ 'oil-to-foam-hover.jpg' | asset_url }}" class="card-hover-bg" alt="Oil to Foam Cleanser Hover">
              <div class="card-rhode-top"><span class="card-brand-label">oil-to-foam</span></div>
-             <div class="card-rhode-image"><img src="{{ 'oil-to-foam-card-v5.png' | asset_url }}" alt="Oil to Foam Cleanser" class="product-main-img product-main-img--cutout product-main-img--oil-to-foam-card"></div>
+             <div class="card-rhode-image"><img src="{{ 'oil-to-foam-card-v6.png' | asset_url }}" alt="Oil to Foam Cleanser" class="product-main-img product-main-img--cutout product-main-img--oil-to-foam-card"></div>
              <div class="card-rhode-footer">
                <div class="card-meta"><h3 class="card-name">OIL TO FOAM CLEANSER (makeup removal)</h3></div>
                <span class="btn-rhode-buy-pill">BUY - RS. 2,820</span>
@@ -206,7 +206,7 @@
            <a href="/products/skin-refining-toner" class="card-link-wrapper">
              <img src="{{ 'skin-refining-toner-hover.jpg' | asset_url }}" class="card-hover-bg" alt="Skin Refining Toner Hover">
              <div class="card-rhode-top"><span class="card-brand-label">toner</span></div>
-             <div class="card-rhode-image"><img src="{{ 'skin-refining-toner-card-v5.png' | asset_url }}" alt="Skin Refining Toner" class="product-main-img product-main-img--cutout product-main-img--skin-refining-toner-card"></div>
+             <div class="card-rhode-image"><img src="{{ 'skin-refining-toner-card-v6.png' | asset_url }}" alt="Skin Refining Toner" class="product-main-img product-main-img--cutout product-main-img--skin-refining-toner-card"></div>
              <div class="card-rhode-footer">
                <div class="card-meta"><h3 class="card-name">SKIN REFINING TONER</h3></div>
                <span class="btn-rhode-buy-pill">BUY - RS. 2,780</span>
@@ -442,6 +442,25 @@
     .glass-collection-bundle-card .glass-bundle-card-img {
       max-height: 200px !important;
       max-width: 92% !important;
+    }
+  }
+
+  .collection-grid-rhode .product-main-img--oil-to-foam-card,
+  .collection-grid-rhode .product-main-img--skin-refining-toner-card {
+    max-width: 92% !important;
+    max-height: 360px !important;
+    transform: scale(1.3) !important;
+    mix-blend-mode: normal !important;
+    -webkit-mix-blend-mode: normal !important;
+    filter: none !important;
+  }
+
+  @media (max-width: 768px) {
+    .collection-grid-rhode .product-main-img--oil-to-foam-card,
+    .collection-grid-rhode .product-main-img--skin-refining-toner-card {
+      max-width: 88% !important;
+      max-height: 300px !important;
+      transform: scale(1.2) !important;
     }
   }
 </style>
