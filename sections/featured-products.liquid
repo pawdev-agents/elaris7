@@ -87,7 +87,7 @@
           <span class="card-brand-label">oil-to-foam</span>
         </div>
         <div class="card-rhode-image">
-          <img src="{{ 'oil-to-foam-card.png' | asset_url }}" alt="Oil to Foam Cleanser" class="product-main-img product-main-img--cutout">
+          <img src="{{ 'oil-to-foam-card-v3.png' | asset_url }}" alt="Oil to Foam Cleanser" class="product-main-img product-main-img--cutout" data-card-image="oil-to-foam">
         </div>
         <div class="card-rhode-footer">
           <div class="card-meta">
@@ -110,7 +110,7 @@
           <span class="card-brand-label">toner</span>
         </div>
         <div class="card-rhode-image">
-          <img src="{{ 'skin-refining-toner-card.png' | asset_url }}" alt="Skin Refining Toner" class="product-main-img product-main-img--cutout">
+          <img src="{{ 'skin-refining-toner-card-v3.png' | asset_url }}" alt="Skin Refining Toner" class="product-main-img product-main-img--cutout" data-card-image="skin-refining-toner">
         </div>
         <div class="card-rhode-footer">
           <div class="card-meta">
@@ -229,7 +229,7 @@
     {% else %}
       {% comment %} Fallback Items if no blocks exist {% endcomment %}
       {%- assign fallback_names = "Oil to Foam Cleanser (makeup removal),Tone Repairing Cleanser,Hair Regrow Spray,Centella Night Cream,Tranexamic Serum,Anti Frizz Keratin Serum,Glow Serum,Tone Correcting Cream,Floral Blossom Hair Mist,Centella Face Wash,Anti Acne Serum ( Tea Tree Oil),Tinted Centella Sunscreen SPF 60+,Tone Repairing Cleanser,Centella Hydra Moisturizer,Glycolic Renewal Toner" | split: "," -%}
-      {%- assign fallback_images = "oil-to-foam-card.png,rc-gal-1.png,hair-regrow-main.png,night-cream.png,tranexamic-serum.png,keratin-serum.png,glow-serum-100.png,glutathione-cream-100.png,hair-mist.png,facewash-100.png,anti-acne-100.png,sunscreen-100.png,rc-gal-1.png,moisturizer-100.png,renewal-toner-100.png" | split: "," -%}
+      {%- assign fallback_images = "oil-to-foam-card-v3.png,rc-gal-1.png,hair-regrow-main.png,night-cream.png,tranexamic-serum.png,keratin-serum.png,glow-serum-100.png,glutathione-cream-100.png,hair-mist.png,facewash-100.png,anti-acne-100.png,sunscreen-100.png,rc-gal-1.png,moisturizer-100.png,renewal-toner-100.png" | split: "," -%}
       {%- assign fallback_hovers = "oil-to-foam-hover.jpg,rc-gal-2.jpg,hair-mist-hover.jpg,night-cream-hover.jpg,tranexamic-meet-1.jpg,keratin-serum-hover.jpg,glow-serum-hover.jpg,deep-hydration-100.jpg,hair-mist-hover.jpg,deep-hydration-facewash.jpg,hover-anti-acne.png,sunscreen-hover.jpg,rc-gal-2.jpg,moisturizer-hover.jpg,toner-hover.jpg" | split: "," -%}
       {%- assign fallback_labels = "korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,anti-acne,korean-glass-skin,korean-brightening,korean-glass-skin,featured" | split: "," -%}
       
@@ -502,6 +502,24 @@
     document.addEventListener('shopify:section:load', function(event) {
        initProductSlider();
     });
+  })();
+
+  (function fixFeaturedCardImages() {
+    var oilUrl = {{ 'oil-to-foam-card-v3.png' | asset_url | json }};
+    var skinUrl = {{ 'skin-refining-toner-card-v3.png' | asset_url | json }};
+    function apply() {
+      document.querySelectorAll('a[href*="/products/oil-to-foam-cleanser"] .product-main-img').forEach(function(img) {
+        img.src = oilUrl;
+        img.classList.add('product-main-img--cutout');
+      });
+      document.querySelectorAll('a[href*="/products/skin-refining-toner"] .product-main-img').forEach(function(img) {
+        img.src = skinUrl;
+        img.classList.add('product-main-img--cutout');
+      });
+    }
+    apply();
+    document.addEventListener('DOMContentLoaded', apply);
+    setTimeout(apply, 200);
   })();
 </script>
 

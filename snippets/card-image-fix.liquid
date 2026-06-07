@@ -1,0 +1,17 @@
+<script>
+  (function fixGlassSkinCardImages() {
+    function apply() {
+      document.querySelectorAll('a[href*="/products/oil-to-foam-cleanser"] .product-main-img').forEach(function(img) {
+        img.src = {{ 'oil-to-foam-card-v3.png' | asset_url | json }};
+        img.classList.add('product-main-img--cutout');
+      });
+      document.querySelectorAll('a[href*="/products/skin-refining-toner"] .product-main-img').forEach(function(img) {
+        img.src = {{ 'skin-refining-toner-card-v3.png' | asset_url | json }};
+        img.classList.add('product-main-img--cutout');
+      });
+    }
+    apply();
+    document.addEventListener('DOMContentLoaded', apply);
+    document.addEventListener('shopify:section:load', apply);
+  })();
+</script>

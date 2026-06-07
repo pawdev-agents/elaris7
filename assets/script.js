@@ -572,6 +572,40 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', positionHomeSwipeBubble, { passive: true });
   setTimeout(positionHomeSwipeBubble, 400);
 
+  // Force new transparent card images (bypass stale CDN jpeg/png names)
+  (function fixGlassSkinCardImages() {
+    const rules = [
+      {
+        selector: 'a[href*="/products/oil-to-foam-cleanser"] .product-main-img',
+        file: 'oil-to-foam-card-v3.png',
+        pattern: /oil-to-foam-main\.(jpe?g|png)/i
+      },
+      {
+        selector: 'a[href*="/products/skin-refining-toner"] .product-main-img',
+        file: 'skin-refining-toner-card-v3.png',
+        pattern: /skin-refining-toner-main\.(jpe?g|png)/i
+      }
+    ];
+
+    function apply() {
+      rules.forEach(function(rule) {
+        document.querySelectorAll(rule.selector).forEach(function(img) {
+          if (!img.src) return;
+          const nextSrc = img.src.replace(rule.pattern, rule.file).split('?')[0];
+          if (nextSrc !== img.src.split('?')[0]) {
+            img.src = nextSrc;
+            img.classList.add('product-main-img--cutout');
+          }
+        });
+      });
+    }
+
+    apply();
+    document.addEventListener('shopify:section:load', apply);
+    setTimeout(apply, 100);
+    setTimeout(apply, 800);
+  })();
+
   // --- BACK BUTTON RESET ---
   // Ensuring the "Add to Bag" button resets when navigating back
   window.addEventListener('pageshow', () => {
