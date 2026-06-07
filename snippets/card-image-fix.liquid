@@ -3,11 +3,11 @@
     function apply() {
       document.querySelectorAll('a[href*="/products/oil-to-foam-cleanser"] .product-main-img').forEach(function(img) {
         img.src = {{ 'oil-to-foam-card-v3.png' | asset_url | json }};
-        img.classList.add('product-main-img--cutout');
+        img.classList.add('product-main-img--cutout', 'product-main-img--oil-to-foam-card');
       });
       document.querySelectorAll('a[href*="/products/skin-refining-toner"] .product-main-img').forEach(function(img) {
         img.src = {{ 'skin-refining-toner-card-v3.png' | asset_url | json }};
-        img.classList.add('product-main-img--cutout');
+        img.classList.add('product-main-img--cutout', 'product-main-img--skin-refining-toner-card');
       });
     }
     apply();

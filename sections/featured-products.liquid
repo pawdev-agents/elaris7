@@ -23,6 +23,24 @@
       transform: scale(0.76);
       filter: none;
     }
+    .product-scroll-section .product-main-img--oil-to-foam-card,
+    .product-scroll-section .product-main-img--skin-refining-toner-card {
+      max-width: 100% !important;
+      max-height: 360px !important;
+      transform-origin: center center;
+    }
+    .product-scroll-section .product-main-img--oil-to-foam-card {
+      transform: scale(5.4) !important;
+    }
+    .product-scroll-section .product-main-img--skin-refining-toner-card {
+      transform: scale(4.4) !important;
+    }
+    .product-scroll-section .card-rhode:hover .product-main-img--oil-to-foam-card {
+      transform: scale(5.6) !important;
+    }
+    .product-scroll-section .card-rhode:hover .product-main-img--skin-refining-toner-card {
+      transform: scale(4.6) !important;
+    }
     @media (max-width: 768px) {
       .product-scroll-section {
         position: relative;
@@ -67,6 +85,22 @@
         max-height: 220px !important;
         transform: scale(0.72);
       }
+      .product-scroll-section .product-main-img--oil-to-foam-card {
+        max-width: 100% !important;
+        max-height: 300px !important;
+        transform: scale(4.6) !important;
+      }
+      .product-scroll-section .product-main-img--skin-refining-toner-card {
+        max-width: 100% !important;
+        max-height: 300px !important;
+        transform: scale(3.8) !important;
+      }
+      .product-scroll-section .card-rhode:hover .product-main-img--oil-to-foam-card {
+        transform: scale(4.8) !important;
+      }
+      .product-scroll-section .card-rhode:hover .product-main-img--skin-refining-toner-card {
+        transform: scale(4.0) !important;
+      }
     }
   </style>
   <!-- Scroll Controls -->
@@ -87,7 +121,7 @@
           <span class="card-brand-label">oil-to-foam</span>
         </div>
         <div class="card-rhode-image">
-          <img src="{{ 'oil-to-foam-card-v3.png' | asset_url }}" alt="Oil to Foam Cleanser" class="product-main-img product-main-img--cutout" data-card-image="oil-to-foam">
+          <img src="{{ 'oil-to-foam-card-v3.png' | asset_url }}" alt="Oil to Foam Cleanser" class="product-main-img product-main-img--cutout product-main-img--oil-to-foam-card" data-card-image="oil-to-foam">
         </div>
         <div class="card-rhode-footer">
           <div class="card-meta">
@@ -110,7 +144,7 @@
           <span class="card-brand-label">toner</span>
         </div>
         <div class="card-rhode-image">
-          <img src="{{ 'skin-refining-toner-card-v3.png' | asset_url }}" alt="Skin Refining Toner" class="product-main-img product-main-img--cutout" data-card-image="skin-refining-toner">
+          <img src="{{ 'skin-refining-toner-card-v3.png' | asset_url }}" alt="Skin Refining Toner" class="product-main-img product-main-img--cutout product-main-img--skin-refining-toner-card" data-card-image="skin-refining-toner">
         </div>
         <div class="card-rhode-footer">
           <div class="card-meta">
@@ -510,11 +544,11 @@
     function apply() {
       document.querySelectorAll('a[href*="/products/oil-to-foam-cleanser"] .product-main-img').forEach(function(img) {
         img.src = oilUrl;
-        img.classList.add('product-main-img--cutout');
+        img.classList.add('product-main-img--cutout', 'product-main-img--oil-to-foam-card');
       });
       document.querySelectorAll('a[href*="/products/skin-refining-toner"] .product-main-img').forEach(function(img) {
         img.src = skinUrl;
-        img.classList.add('product-main-img--cutout');
+        img.classList.add('product-main-img--cutout', 'product-main-img--skin-refining-toner-card');
       });
     }
     apply();

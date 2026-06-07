@@ -194,7 +194,7 @@
            <a href="/products/oil-to-foam-cleanser" class="card-link-wrapper">
              <img src="{{ 'oil-to-foam-hover.jpg' | asset_url }}" class="card-hover-bg" alt="Oil to Foam Cleanser Hover">
              <div class="card-rhode-top"><span class="card-brand-label">oil-to-foam</span></div>
-             <div class="card-rhode-image"><img src="{{ 'oil-to-foam-card-v3.png' | asset_url }}" alt="Oil to Foam Cleanser" class="product-main-img product-main-img--cutout"></div>
+             <div class="card-rhode-image"><img src="{{ 'oil-to-foam-card-v3.png' | asset_url }}" alt="Oil to Foam Cleanser" class="product-main-img product-main-img--cutout product-main-img--oil-to-foam-card"></div>
              <div class="card-rhode-footer">
                <div class="card-meta"><h3 class="card-name">OIL TO FOAM CLEANSER (makeup removal)</h3></div>
                <span class="btn-rhode-buy-pill">BUY - RS. 2,820</span>
@@ -206,7 +206,7 @@
            <a href="/products/skin-refining-toner" class="card-link-wrapper">
              <img src="{{ 'skin-refining-toner-hover.jpg' | asset_url }}" class="card-hover-bg" alt="Skin Refining Toner Hover">
              <div class="card-rhode-top"><span class="card-brand-label">toner</span></div>
-             <div class="card-rhode-image"><img src="{{ 'skin-refining-toner-card-v3.png' | asset_url }}" alt="Skin Refining Toner" class="product-main-img product-main-img--cutout"></div>
+             <div class="card-rhode-image"><img src="{{ 'skin-refining-toner-card-v3.png' | asset_url }}" alt="Skin Refining Toner" class="product-main-img product-main-img--cutout product-main-img--skin-refining-toner-card"></div>
              <div class="card-rhode-footer">
                <div class="card-meta"><h3 class="card-name">SKIN REFINING TONER</h3></div>
                <span class="btn-rhode-buy-pill">BUY - RS. 2,780</span>
@@ -286,15 +286,20 @@
 
         {% comment %} 3. Bundle Cards — Korean Glass Skin bundle last slot on korean-glass-skin collection {% endcomment %}
         {%- assign glass_skin_bundle_product = all_products['elaris-7-korean-glass-skin-bundle'] -%}
-        <a href="{% if glass_skin_bundle_product != blank %}{{ glass_skin_bundle_product.url }}{% else %}/products/elaris-7-korean-glass-skin-bundle{% endif %}" class="card card-rhode bundle-card glass-collection-bundle-card" data-category="set korean-glass-skin" style="{% if show_korean_glass_bundle_card %}display: flex !important;{% else %}display: none;{% endif %} position: relative; background: #fff; border: 1px solid #eee; justify-content: center; align-items: center; min-height: 480px; cursor: pointer; overflow: hidden; padding: 0; text-decoration: none; color: inherit;"
-           aria-label="{{ glass_skin_bundle_product.title | default: 'Korean Glass Skin Bundle' }}">
-          <img src="{{ 'glassskinbundle.jpeg' | asset_url }}" class="bundle-card-img" alt="" style="width: 100%; height: 100%; object-fit: cover;">
-          <div style="position: absolute; bottom: 0; left: 0; right: 0; background: transparent; padding: 18px 15px; border-top: 0; text-align: center;">
-            <h3 style="font-size: 13px; font-weight: 800; text-transform: uppercase; margin: 0 0 5px;">Korean Glass Skin Bundle</h3>
-            <div style="margin-bottom: 8px;"><span style="font-size: 11px; text-decoration: line-through; color: #999; margin-right: 8px;">RS. 13,354</span><span style="font-size: 13px; font-weight: 800; color: #2c2b28;">RS. 6,677</span></div>
-            <span style="font-size: 10px; font-weight: 800; color: #555; text-transform: uppercase; border: 1px solid #555; padding: 4px 10px; border-radius: 20px;">SHOP THE SET</span>
-          </div>
-        </a>
+        <div class="card card-rhode bundle-card glass-collection-bundle-card" data-category="set korean-glass-skin" style="{% if show_korean_glass_bundle_card %}display: flex !important;{% else %}display: none;{% endif %}">
+          <a href="{% if glass_skin_bundle_product != blank %}{{ glass_skin_bundle_product.url }}{% else %}/products/elaris-7-korean-glass-skin-bundle{% endif %}" class="card-link-wrapper" aria-label="{{ glass_skin_bundle_product.title | default: 'Korean Glass Skin Bundle' }}">
+            <div class="card-rhode-image glass-bundle-card-image">
+              <img src="{{ 'glassskinbundle.jpeg' | asset_url }}" alt="Korean Glass Skin Bundle" class="product-main-img glass-bundle-card-img">
+            </div>
+            <div class="card-rhode-footer">
+              <div class="card-meta">
+                <h3 class="card-name">KOREAN GLASS SKIN BUNDLE</h3>
+              </div>
+              <span class="btn-rhode-buy-pill">BUY - RS. 6,677</span>
+            </div>
+            <div class="buy-button-hover" data-handle="elaris-7-korean-glass-skin-bundle">BUY KOREAN GLASS SKIN BUNDLE - RS. 6,677</div>
+          </a>
+        </div>
         <div class="card card-rhode bundle-card" data-category="set" onclick="window.location.href='/products/elaris-7-korean-brightening-bundle'" style="{% if is_sets_collection %}display: flex !important;{% else %}display: none;{% endif %} background: #fff; border: 1px solid #eee; justify-content: center; align-items: center; min-height: 480px; cursor: pointer; overflow: hidden; padding: 0;">
           <img src="{{ 'main.jpg' | file_img_url: '600x' }}" class="bundle-card-img" style="width: 100%; height: 100%; object-fit: cover;">
           <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); padding: 18px 15px; border-top: 1px solid #eee; text-align: center;">
@@ -398,6 +403,46 @@
   
   @media (min-width: 769px) {
     .coll-mobile-banner { display: none !important; }
+  }
+
+  .glass-collection-bundle-card .card-link-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .glass-collection-bundle-card .glass-bundle-card-image {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 12px 8px;
+    background-color: #f6f5f3;
+    min-height: 0;
+  }
+
+  .glass-collection-bundle-card .glass-bundle-card-img {
+    width: auto !important;
+    height: auto !important;
+    max-width: 88% !important;
+    max-height: 260px !important;
+    object-fit: contain !important;
+    mix-blend-mode: normal !important;
+    -webkit-mix-blend-mode: normal !important;
+    transform: none !important;
+  }
+
+  .glass-collection-bundle-card:hover .glass-bundle-card-img,
+  .glass-collection-bundle-card:hover .card-rhode-image .product-main-img {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  @media (max-width: 749px) {
+    .glass-collection-bundle-card .glass-bundle-card-img {
+      max-height: 200px !important;
+      max-width: 92% !important;
+    }
   }
 </style>
 

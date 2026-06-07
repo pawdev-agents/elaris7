@@ -595,6 +595,12 @@ document.addEventListener('DOMContentLoaded', () => {
           if (nextSrc !== img.src.split('?')[0]) {
             img.src = nextSrc;
             img.classList.add('product-main-img--cutout');
+            if (rule.file.indexOf('oil-to-foam') !== -1) {
+              img.classList.add('product-main-img--oil-to-foam-card');
+            }
+            if (rule.file.indexOf('skin-refining-toner') !== -1) {
+              img.classList.add('product-main-img--skin-refining-toner-card');
+            }
           }
         });
       });
