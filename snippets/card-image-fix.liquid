@@ -1,15 +1,36 @@
 <script>
   (function fixGlassSkinCardImages() {
+    var oilHomeUrl = {{ 'oil-to-foam-card-v3.png' | asset_url | json }};
+    var skinHomeUrl = {{ 'skin-refining-toner-card-v3.png' | asset_url | json }};
+    var oilCollectionUrl = {{ 'oil-to-foam-card-v4.png' | asset_url | json }};
+    var skinCollectionUrl = {{ 'skin-refining-toner-card-v4.png' | asset_url | json }};
+
+    function applyCard(img, src) {
+      img.src = src;
+      img.classList.add('product-main-img--cutout');
+      if (src.indexOf('oil-to-foam') !== -1) {
+        img.classList.add('product-main-img--oil-to-foam-card');
+      }
+      if (src.indexOf('skin-refining-toner') !== -1) {
+        img.classList.add('product-main-img--skin-refining-toner-card');
+      }
+    }
+
     function apply() {
-      document.querySelectorAll('a[href*="/products/oil-to-foam-cleanser"] .product-main-img').forEach(function(img) {
-        img.src = {{ 'oil-to-foam-card-v3.png' | asset_url | json }};
-        img.classList.add('product-main-img--cutout', 'product-main-img--oil-to-foam-card');
+      document.querySelectorAll('.collection-grid-rhode a[href*="/products/oil-to-foam-cleanser"] .product-main-img').forEach(function(img) {
+        applyCard(img, oilCollectionUrl);
       });
-      document.querySelectorAll('a[href*="/products/skin-refining-toner"] .product-main-img').forEach(function(img) {
-        img.src = {{ 'skin-refining-toner-card-v3.png' | asset_url | json }};
-        img.classList.add('product-main-img--cutout', 'product-main-img--skin-refining-toner-card');
+      document.querySelectorAll('.collection-grid-rhode a[href*="/products/skin-refining-toner"] .product-main-img').forEach(function(img) {
+        applyCard(img, skinCollectionUrl);
+      });
+      document.querySelectorAll('.product-scroll-section a[href*="/products/oil-to-foam-cleanser"] .product-main-img').forEach(function(img) {
+        applyCard(img, oilHomeUrl);
+      });
+      document.querySelectorAll('.product-scroll-section a[href*="/products/skin-refining-toner"] .product-main-img').forEach(function(img) {
+        applyCard(img, skinHomeUrl);
       });
     }
+
     apply();
     document.addEventListener('DOMContentLoaded', apply);
     document.addEventListener('shopify:section:load', apply);
