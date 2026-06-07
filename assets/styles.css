@@ -1329,27 +1329,29 @@ a { color: inherit; text-decoration: none; }
 
 .collection-grid-rhode .product-main-img--oil-to-foam-card,
 .collection-grid-rhode .product-main-img--skin-refining-toner-card {
-  max-width: 92% !important;
-  max-height: 320px !important;
-  transform: scale(2.5) !important;
+  max-width: 72% !important;
+  max-height: 250px !important;
+  transform: scale(0.76) !important;
 }
 
 .collection-grid-rhode .card-rhode:hover .product-main-img--oil-to-foam-card,
 .collection-grid-rhode .card-rhode:hover .product-main-img--skin-refining-toner-card {
-  transform: scale(2.55) !important;
+  transform: scale(0.76) !important;
+  opacity: 0 !important;
 }
 
 @media (max-width: 768px) {
   .collection-grid-rhode .product-main-img--oil-to-foam-card,
   .collection-grid-rhode .product-main-img--skin-refining-toner-card {
-    max-width: 88% !important;
-    max-height: 260px !important;
-    transform: scale(2.2) !important;
+    max-width: 68% !important;
+    max-height: 220px !important;
+    transform: scale(0.72) !important;
   }
 
   .collection-grid-rhode .card-rhode:hover .product-main-img--oil-to-foam-card,
   .collection-grid-rhode .card-rhode:hover .product-main-img--skin-refining-toner-card {
-    transform: scale(2.25) !important;
+    transform: scale(0.72) !important;
+    opacity: 0 !important;
   }
 }
 
