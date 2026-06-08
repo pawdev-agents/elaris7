@@ -109,7 +109,7 @@
            <a href="/products/glutathione-cream" class="card-link-wrapper">
              <img src="{{ 'deep-hydration-100.jpg' | asset_url }}" class="card-hover-bg" alt="Glutathione Cream Hover">
              <div class="card-rhode-top"><span class="card-brand-label">korean-brightening</span></div>
-             <div class="card-rhode-image"><img src="{{ 'glutathione-cream-100.png' | asset_url }}" alt="Tone Correcting Cream" class="product-main-img"></div>
+             <div class="card-rhode-image"><img src="{{ 'glutathione-cream-card-v2.jpg' | asset_url }}" alt="Tone Correcting Cream" class="product-main-img product-main-img--cutout product-main-img--glutathione-cream-card"></div>
              <div class="card-rhode-footer">
                <div class="card-meta"><h3 class="card-name">TONE CORRECTING CREAM</h3></div>
                <span class="btn-rhode-buy-pill">BUY - RS. 2,640</span>
@@ -229,7 +229,7 @@
         {% comment %} 2. Fallback List (Featured Collection) {% endcomment %}
         {%- assign f_names = "Centella Night Cream,Tranexamic Brightening Serum,Anti Frizz Keratin Serum,Glow Serum,Glutathione Brightening Cream,Floral Blossom Hair Mist,Centella Face Wash,Anti Acne Serum ( Tea Tree Oil),Tinted Centella Sunscreen SPF 60+,Korean Brightening Cleanser,Centella Hydra Moisturizer,Glycolic Renewal Toner" | split: "," -%}
         {%- assign f_handles = "night-cream,tranexamic-serum,anti-frizz-keratin-serum,e7-korean-glass-skin-centella-sunscreen-spf50-copy,glutathione-cream,floral-blossom-hair-mist,e7-korean-glass-skin-centella-night-cream-copy,anti-acne,e7-korean-glass-skin-centella-face-wash-copy,renewal-cleanser,centella-moisturizer,renewal-toner" | split: "," -%}
-        {%- assign f_images = "night-cream.jpg,tranexamic-serum.jpg,keratin-serum.jpg,glow-serum-100.png,glutathione-cream-100.jpg,hair-mist.jpg,facewash-100.jpg,anti-acne-100.jpg,sunscreen-100.jpg,rc-gal-1.jpg,moisturizer-100.jpg,renewal toner-100.jpg" | split: "," -%}
+        {%- assign f_images = "night-cream.jpg,tranexamic-serum.jpg,keratin-serum.jpg,glow-serum-100.png,glutathione-cream-card-v2.jpg,hair-mist.jpg,facewash-100.jpg,anti-acne-card-v2.jpg,sunscreen-card-v3.png,rc-gal-1.jpg,moisturizer-100.jpg,renewal toner-100.jpg" | split: "," -%}
         {%- assign f_hovers = "night-cream-hover.jpg,tranexamic-meet-1.jpg,keratin-serum-hover.jpg,glow-serum-hover.jpg,deep-hydration-100.jpg,hair-mist-hover.jpg,deep-hydration-facewash.jpg,hover-anti-acne.png,sunscreen-hover.jpg,rc-gal-2.jpg,moisturizer-hover.jpg,toner-hover.jpg" | split: "," -%}
         {%- assign f_labels = "featured korean-glass-skin,featured korean-brightening,featured hair-care,featured korean-glass-skin,featured korean-brightening,featured hair-care,featured korean-glass-skin,featured anti-acne,featured korean-glass-skin,featured korean-brightening,featured korean-glass-skin,featured" | split: "," -%}
         
@@ -272,7 +272,13 @@
                <div class="card-rhode-top"><span class="card-brand-label">{{ plab | split: ' ' | last }}</span></div>
                {%- assign card_img_class = 'product-main-img' -%}
                {%- if pname == 'Glow Serum' -%}
-                 {%- assign card_img_class = 'product-main-img product-main-img--cutout product-main-img--glow-serum' -%}
+                 {%- assign card_img_class = 'product-main-img product-main-img--cutout product-main-img--glow-serum-card' -%}
+               {%- elsif phandle == 'glutathione-cream' -%}
+                 {%- assign card_img_class = 'product-main-img product-main-img--cutout product-main-img--glutathione-cream-card' -%}
+               {%- elsif phandle == 'anti-acne' -%}
+                 {%- assign card_img_class = 'product-main-img product-main-img--cutout product-main-img--anti-acne-card' -%}
+               {%- elsif phandle == 'e7-korean-glass-skin-centella-face-wash-copy' -%}
+                 {%- assign card_img_class = 'product-main-img product-main-img--cutout product-main-img--sunscreen-card' -%}
                {%- endif -%}
                <div class="card-rhode-image"><img src="{{ pimg }}" class="{{ card_img_class }}" alt="{{ pname }}"></div>
                <div class="card-rhode-footer">
