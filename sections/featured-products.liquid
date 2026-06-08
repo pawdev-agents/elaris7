@@ -34,6 +34,15 @@
     .product-scroll-section .card-rhode:hover .product-main-img--skin-refining-toner-card {
       transform: scale(1.48) !important;
     }
+    .product-scroll-section .product-main-img--sunscreen-card {
+      max-width: 92% !important;
+      max-height: 360px !important;
+      transform: scale(1.35) !important;
+      transform-origin: center center;
+    }
+    .product-scroll-section .card-rhode:hover .product-main-img--sunscreen-card {
+      transform: scale(1.38) !important;
+    }
     @media (max-width: 768px) {
       .product-scroll-section {
         position: relative;
@@ -87,6 +96,14 @@
       .product-scroll-section .card-rhode:hover .product-main-img--oil-to-foam-card,
       .product-scroll-section .card-rhode:hover .product-main-img--skin-refining-toner-card {
         transform: scale(1.32) !important;
+      }
+      .product-scroll-section .product-main-img--sunscreen-card {
+        max-width: 88% !important;
+        max-height: 300px !important;
+        transform: scale(1.22) !important;
+      }
+      .product-scroll-section .card-rhode:hover .product-main-img--sunscreen-card {
+        transform: scale(1.25) !important;
       }
     }
   </style>
@@ -201,7 +218,7 @@
               {%- endif -%}
               {%- assign card_img_class = 'product-main-img' -%}
               {%- if card_asset_image contains 'sunscreen-card' or block.settings.brand_label == 'sunscreen' -%}
-                {%- assign card_img_class = 'product-main-img product-main-img--cutout' -%}
+                {%- assign card_img_class = 'product-main-img product-main-img--cutout product-main-img--sunscreen-card' -%}
               {%- endif -%}
               {% if card_asset_image != blank %}
                 <img src="{{ card_asset_image | asset_url }}" alt="{{ block.settings.title }}" class="{{ card_img_class }}">
