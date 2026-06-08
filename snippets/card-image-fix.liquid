@@ -6,9 +6,9 @@
     var glowSerumHomeUrl = {{ 'glow-serum-card-v2.png' | asset_url | json }};
     var oilCollectionUrl = {{ 'oil-to-foam-card-v6.png' | asset_url | json }};
     var skinCollectionUrl = {{ 'skin-refining-toner-card-v6.png' | asset_url | json }};
-    var glutathioneCollectionUrl = {{ 'glutathione-cream-card-v2.jpg' | asset_url | json }};
-    var antiAcneCollectionUrl = {{ 'anti-acne-card-v2.jpg' | asset_url | json }};
-    var sunscreenCollectionUrl = {{ 'sunscreen-card-v3.png' | asset_url | json }};
+    var glutathioneCollectionUrl = {{ 'glutathione-cream-card-v3.png' | asset_url | json }};
+    var antiAcneCollectionUrl = {{ 'anti-acne-100.png' | asset_url | json }};
+    var sunscreenCollectionUrl = {{ 'sunscreen-card-v4.png' | asset_url | json }};
 
     function applyCard(img, src) {
       img.src = src;
@@ -24,12 +24,6 @@
       }
       if (src.indexOf('glow-serum-card') !== -1) {
         img.classList.add('product-main-img--glow-serum-card');
-      }
-      if (src.indexOf('glutathione-cream-card') !== -1) {
-        img.classList.add('product-main-img--glutathione-cream-card');
-      }
-      if (src.indexOf('anti-acne-card') !== -1) {
-        img.classList.add('product-main-img--anti-acne-card');
       }
     }
 
