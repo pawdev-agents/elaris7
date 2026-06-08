@@ -200,20 +200,6 @@
             "product_link": "/products/centella-moisturizer"
           }
         },
-        "product_k4hpEj": {
-          "type": "product",
-          "settings": {
-            "title": "Anti Acne Serum",
-            "price": "Rs. 1,500",
-            "subtitle": "Premium Korean skincare formula",
-            "brand_label": "anti-acne",
-            "badge": "new shades",
-            "reviews": "16k",
-            "asset_image": "",
-            "asset_hover_image": "",
-            "product_link": ""
-          }
-        },
         "block_toner": {
           "type": "product",
           "settings": {
@@ -310,7 +296,6 @@
         "block_anti_acne",
         "block_sunscreen",
         "block_moisturizer",
-        "product_k4hpEj",
         "block_toner",
         "block_set_4",
         "block_set_1",
