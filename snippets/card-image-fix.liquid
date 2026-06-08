@@ -8,7 +8,6 @@
     var skinCollectionUrl = {{ 'skin-refining-toner-card-v6.png' | asset_url | json }};
     var glutathioneCollectionUrl = {{ 'glutathione-cream-card-v3.png' | asset_url | json }};
     var antiAcneCollectionUrl = {{ 'anti-acne-card-v3.png' | asset_url | json }};
-    var sunscreenCollectionUrl = {{ 'sunscreen-card-v8.png' | asset_url | json }};
     var glassBundleCollectionUrl = {{ 'korean-glass-skin-bundle-card-v4.jpg' | asset_url | json }};
 
     function applyCard(img, src) {
@@ -49,9 +48,6 @@
       });
       document.querySelectorAll('.collection-grid-rhode a[href*="/products/anti-acne"] .product-main-img').forEach(function(img) {
         applyCard(img, antiAcneCollectionUrl);
-      });
-      document.querySelectorAll('.collection-grid-rhode a[href*="/products/e7-korean-glass-skin-centella-face-wash-copy"] .product-main-img').forEach(function(img) {
-        applyCard(img, sunscreenCollectionUrl);
       });
       document.querySelectorAll('.glass-collection-bundle-card .glass-bundle-card-img').forEach(function(img) {
         img.src = glassBundleCollectionUrl;
