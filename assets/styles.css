@@ -1329,6 +1329,12 @@ a { color: inherit; text-decoration: none; }
   transform-origin: center center;
 }
 
+.collection-grid-rhode .product-main-img--cutout {
+  mix-blend-mode: normal !important;
+  -webkit-mix-blend-mode: normal !important;
+  filter: none !important;
+}
+
 .collection-grid-rhode .product-main-img--oil-to-foam-card,
 .collection-grid-rhode .product-main-img--skin-refining-toner-card {
   max-width: 92% !important;

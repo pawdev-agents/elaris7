@@ -8,7 +8,7 @@
     var skinCollectionUrl = {{ 'skin-refining-toner-card-v6.png' | asset_url | json }};
     var glutathioneCollectionUrl = {{ 'glutathione-cream-card-v3.png' | asset_url | json }};
     var antiAcneCollectionUrl = {{ 'anti-acne-card-v3.png' | asset_url | json }};
-    var sunscreenCollectionUrl = {{ 'sunscreen-card-v5.png' | asset_url | json }};
+    var sunscreenCollectionUrl = {{ 'sunscreen-card-v6.png' | asset_url | json }};
 
     function applyCard(img, src) {
       img.src = src;
@@ -18,9 +18,6 @@
       }
       if (src.indexOf('skin-refining-toner') !== -1) {
         img.classList.add('product-main-img--skin-refining-toner-card');
-      }
-      if (src.indexOf('sunscreen-card') !== -1) {
-        img.classList.add('product-main-img--sunscreen-card');
       }
       if (src.indexOf('glow-serum-card') !== -1) {
         img.classList.add('product-main-img--glow-serum-card');
