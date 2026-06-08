@@ -34,13 +34,15 @@
     .product-scroll-section .card-rhode:hover .product-main-img--skin-refining-toner-card {
       transform: scale(1.48) !important;
     }
-    .product-scroll-section .product-main-img--sunscreen-card {
+    .product-scroll-section .product-main-img--sunscreen-card,
+    .product-scroll-section .product-main-img--glow-serum-card {
       max-width: 92% !important;
       max-height: 360px !important;
       transform: scale(1.35) !important;
       transform-origin: center center;
     }
-    .product-scroll-section .card-rhode:hover .product-main-img--sunscreen-card {
+    .product-scroll-section .card-rhode:hover .product-main-img--sunscreen-card,
+    .product-scroll-section .card-rhode:hover .product-main-img--glow-serum-card {
       transform: scale(1.38) !important;
     }
     @media (max-width: 768px) {
@@ -97,12 +99,14 @@
       .product-scroll-section .card-rhode:hover .product-main-img--skin-refining-toner-card {
         transform: scale(1.32) !important;
       }
-      .product-scroll-section .product-main-img--sunscreen-card {
+      .product-scroll-section .product-main-img--sunscreen-card,
+      .product-scroll-section .product-main-img--glow-serum-card {
         max-width: 88% !important;
         max-height: 300px !important;
         transform: scale(1.22) !important;
       }
-      .product-scroll-section .card-rhode:hover .product-main-img--sunscreen-card {
+      .product-scroll-section .card-rhode:hover .product-main-img--sunscreen-card,
+      .product-scroll-section .card-rhode:hover .product-main-img--glow-serum-card {
         transform: scale(1.25) !important;
       }
     }
@@ -219,6 +223,8 @@
               {%- assign card_img_class = 'product-main-img' -%}
               {%- if card_asset_image contains 'sunscreen-card' or block.settings.brand_label == 'sunscreen' -%}
                 {%- assign card_img_class = 'product-main-img product-main-img--cutout product-main-img--sunscreen-card' -%}
+              {%- elsif card_asset_image contains 'glow-serum-card' or b_handle == 'e7-korean-glass-skin-centella-sunscreen-spf50-copy' -%}
+                {%- assign card_img_class = 'product-main-img product-main-img--cutout product-main-img--glow-serum-card' -%}
               {%- endif -%}
               {% if card_asset_image != blank %}
                 <img src="{{ card_asset_image | asset_url }}" alt="{{ block.settings.title }}" class="{{ card_img_class }}">
@@ -271,7 +277,7 @@
     {% else %}
       {% comment %} Fallback Items if no blocks exist {% endcomment %}
       {%- assign fallback_names = "Oil to Foam Cleanser (makeup removal),Tone Repairing Cleanser,Hair Regrow Spray,Centella Night Cream,Tranexamic Serum,Anti Frizz Keratin Serum,Glow Serum,Tone Correcting Cream,Floral Blossom Hair Mist,Centella Face Wash,Anti Acne Serum ( Tea Tree Oil),Tinted Centella Sunscreen SPF 60+,Tone Repairing Cleanser,Centella Hydra Moisturizer,Glycolic Renewal Toner" | split: "," -%}
-      {%- assign fallback_images = "oil-to-foam-card-v3.png,rc-gal-1.png,hair-regrow-main.png,night-cream.png,tranexamic-serum.png,keratin-serum.png,glow-serum-100.png,glutathione-cream-100.png,hair-mist.png,facewash-100.png,anti-acne-100.png,sunscreen-card-v2.png,rc-gal-1.png,moisturizer-100.png,renewal-toner-100.png" | split: "," -%}
+      {%- assign fallback_images = "oil-to-foam-card-v3.png,rc-gal-1.png,hair-regrow-main.png,night-cream.png,tranexamic-serum.png,keratin-serum.png,glow-serum-card-v2.png,glutathione-cream-100.png,hair-mist.png,facewash-100.png,anti-acne-100.png,sunscreen-card-v2.png,rc-gal-1.png,moisturizer-100.png,renewal-toner-100.png" | split: "," -%}
       {%- assign fallback_hovers = "oil-to-foam-hover.jpg,rc-gal-2.jpg,hair-mist-hover.jpg,night-cream-hover.jpg,tranexamic-meet-1.jpg,keratin-serum-hover.jpg,glow-serum-hover.jpg,deep-hydration-100.jpg,hair-mist-hover.jpg,deep-hydration-facewash.jpg,hover-anti-acne.png,sunscreen-hover.jpg,rc-gal-2.jpg,moisturizer-hover.jpg,toner-hover.jpg" | split: "," -%}
       {%- assign fallback_labels = "korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,anti-acne,korean-glass-skin,korean-brightening,korean-glass-skin,featured" | split: "," -%}
       
