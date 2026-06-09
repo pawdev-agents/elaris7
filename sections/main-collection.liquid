@@ -229,7 +229,7 @@
         {% comment %} 2. Fallback List (Featured Collection) {% endcomment %}
         {%- assign f_names = "Centella Night Cream,Tranexamic Brightening Serum,Anti Frizz Keratin Serum,Glow Serum,Glutathione Brightening Cream,Floral Blossom Hair Mist,Centella Face Wash,Anti Acne Serum ( Tea Tree Oil),Tinted Centella Sunscreen SPF 60+,Korean Brightening Cleanser,Centella Hydra Moisturizer,Glycolic Renewal Toner" | split: "," -%}
         {%- assign f_handles = "night-cream,tranexamic-serum,anti-frizz-keratin-serum,e7-korean-glass-skin-centella-sunscreen-spf50-copy,glutathione-cream,floral-blossom-hair-mist,e7-korean-glass-skin-centella-night-cream-copy,anti-acne,e7-korean-glass-skin-centella-face-wash-copy,renewal-cleanser,centella-moisturizer,renewal-toner" | split: "," -%}
-        {%- assign f_images = "night-cream.jpg,tranexamic-serum.jpg,keratin-serum.jpg,glow-serum-100.png,glutathione-cream-card-v3.png,hair-mist.jpg,facewash-100.jpg,anti-acne-card-v3.png,sunscreen-card-v9.jpg,rc-gal-1.jpg,moisturizer-100.jpg,renewal toner-100.jpg" | split: "," -%}
+        {%- assign f_images = "night-cream.jpg,tranexamic-serum.jpg,keratin-serum.jpg,glow-serum-100.png,glutathione-cream-card-v3.png,hair-mist.jpg,facewash-100.jpg,anti-acne-card-v3.png,sunscreen-card-v2.png,rc-gal-1.jpg,moisturizer-100.jpg,renewal toner-100.jpg" | split: "," -%}
         {%- assign f_hovers = "night-cream-hover.jpg,tranexamic-meet-1.jpg,keratin-serum-hover.jpg,glow-serum-hover.jpg,deep-hydration-100.jpg,hair-mist-hover.jpg,deep-hydration-facewash.jpg,hover-anti-acne.jpg,sunscreen-hover.jpg,rc-gal-2.jpg,moisturizer-hover.jpg,toner-hover.jpg" | split: "," -%}
         {%- assign f_labels = "featured korean-glass-skin,featured korean-brightening,featured hair-care,featured korean-glass-skin,featured korean-brightening,featured hair-care,featured korean-glass-skin,featured anti-acne,featured korean-glass-skin,featured korean-brightening,featured korean-glass-skin,featured" | split: "," -%}
         
@@ -273,6 +273,8 @@
                {%- assign card_img_class = 'product-main-img' -%}
                {%- if pname == 'Glow Serum' -%}
                  {%- assign card_img_class = 'product-main-img product-main-img--cutout product-main-img--glow-serum-card' -%}
+               {%- elsif phandle == 'e7-korean-glass-skin-centella-face-wash-copy' -%}
+                 {%- assign card_img_class = 'product-main-img product-main-img--cutout product-main-img--sunscreen-card' -%}
                {%- elsif phandle == 'glutathione-cream' or phandle == 'anti-acne' -%}
                  {%- assign card_img_class = 'product-main-img product-main-img--cutout' -%}
                {%- endif -%}
