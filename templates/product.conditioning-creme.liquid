@@ -619,24 +619,7 @@
                 </div>
             </div>
 
-            <div class="bundle-selector">
-                <div class="bundle-card selected bundle-card--solo">
-                    <div class="bundle-info">
-                        <h4>BOGO</h4>
-                        <p><span class="bundle-gift-tag">Free Gift</span> Get Avyen Conditioning Creme <strong>FREE</strong> with <strong>Avyen Scalp Cleanse</strong> (limited-time BOGO). Worth <strong>{{ product.price | money_without_trailing_zeros }}</strong> when purchased on its own.</p>
-                    </div>
-                    <div class="bundle-price-stack">
-                        <div class="bundle-price">{{ product.price | money_without_trailing_zeros }}</div>
-                        <div class="bundle-price-note"><strong>FREE</strong> in cart with Avyen Scalp Cleanse</div>
-                    </div>
-                </div>
-            </div>
-
-            
-
-{% render 'order-flow-animated', flow_step: 1 %}
-
-            <a href="/products/scalp-cleanse" class="atc-btn">Buy Conditioning Cr&egrave;me — Get Scalp Cleanse Free</a>
+            {% render 'elaris-bogo-purchase-block' %}
 
             {% render 'product-atc-guarantees',
                 line1_strong: 'Satisfaction Guaranteed',
@@ -762,15 +745,7 @@
 </main>
 
 
-{% render 'product-sticky-atc', label: 'Buy Crème — Get Scalp Cleanse Free', product_title: 'Conditioning Creme', price: product.price | money_without_trailing_zeros, link: '/products/scalp-cleanse' %}
-
-
 {% render 'elaris-footer' %}
-
-{% render 'avyen-global-cart',
-  main_variant_id: scalp_product.selected_or_first_available_variant.id,
-  gift_variant_id: product.selected_or_first_available_variant.id
-%}
 <script src="{{ 'script.js' | asset_url }}" defer></script>
 </body>
 </html>

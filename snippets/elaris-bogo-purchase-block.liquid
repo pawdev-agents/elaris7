@@ -1,0 +1,140 @@
+<div class="bogo-inline-section">
+  {% render 'bogo-selection-limited' %}
+</div>
+
+<div class="product-actions-grid elaris-bogo-actions">
+  <button type="button" class="buy-button add-to-cart-btn elaris-bogo-atc-btn">
+    ADD TO CART — <span>{{ product.price | money_without_trailing_zeros }}</span>
+  </button>
+</div>
+
+<style>
+  .elaris-bogo-actions.product-actions-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 0 0 30px;
+    max-width: 520px;
+  }
+  .elaris-bogo-atc-btn {
+    background-color: #002d5f !important;
+    color: #fff !important;
+    padding: 15px 22px !important;
+    border-radius: 50px !important;
+    border: none;
+    font-weight: 800;
+    cursor: pointer;
+    width: 100%;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+  }
+  .elaris-bogo-atc-btn:hover { opacity: 0.92; }
+  .bogo-inline-section { margin-bottom: 24px; max-width: 520px; }
+  .bogo-header { display: flex; align-items: center; gap: 8px; margin-bottom: 15px; padding: 0 5px; }
+  .bogo-gift-icon { width: 18px; height: 18px; color: #333; }
+  .bogo-inline-title { margin: 0; font-size: 0.85rem; font-weight: 800; color: #002d57; text-transform: none; }
+  .bogo-vertical-scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: 10px;
+  }
+  .bogo-vertical-scroll::-webkit-scrollbar { width: 4px; }
+  .bogo-vertical-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
+  .bogo-vertical-scroll::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+  .bogo-inline-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    border: 1px solid #e8e8e6;
+    border-radius: 12px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 2px;
+  }
+  .bogo-inline-card.selected {
+    border-color: #5b5a53;
+    background: #fdfdfb;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .bogo-img-box {
+    width: 50px;
+    height: 50px;
+    background: #fff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+    flex-shrink: 0;
+  }
+  .bogo-img-box img { width: 100%; height: 100%; object-fit: contain; }
+  .bogo-inline-info { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .bogo-inline-name { font-size: 0.85rem; font-weight: 800; color: #000; line-height: 1.2; }
+  .bogo-price-line { display: flex; align-items: center; gap: 6px; }
+  .bogo-old-price { text-decoration: line-through; color: #000; font-size: 0.75rem; }
+  .bogo-free-tag { color: #000; font-weight: 800; font-size: 0.75rem; }
+</style>
+
+<script>
+  (function () {
+    document.querySelectorAll('.elaris-bogo-atc-btn').forEach(function (btn) {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        const b = this;
+        if (b.disabled) return;
+
+        const originalText = b.innerHTML;
+        b.innerHTML = 'ADDING TO BAG...';
+        b.disabled = true;
+
+        const mainVariantId = '{{ product.selected_or_first_available_variant.id }}';
+        const mainPrice = {{ product.price | divided_by: 100 | default: 0 }};
+        const selectedGift = document.querySelector('input[name="free_gift"]:checked');
+        const items = [];
+
+        if (selectedGift && selectedGift.getAttribute('data-variant-id')) {
+          const giftVariantId = selectedGift.getAttribute('data-variant-id');
+          const giftPrice = parseInt(selectedGift.getAttribute('data-price') || '0', 10);
+
+          if (giftPrice > mainPrice) {
+            items.push({ id: mainVariantId, quantity: 1, properties: { '_free_gift': 'true', '_bogo': 'true' } });
+            items.push({ id: giftVariantId, quantity: 1, properties: { '_bogo': 'true' } });
+          } else {
+            items.push({ id: mainVariantId, quantity: 1, properties: { '_bogo': 'true' } });
+            items.push({ id: giftVariantId, quantity: 1, properties: { '_free_gift': 'true', '_bogo': 'true' } });
+          }
+        } else {
+          items.push({ id: mainVariantId, quantity: 1 });
+        }
+
+        fetch('/cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: items })
+        })
+          .then(function (response) {
+            if (!response.ok) return response.json().then(function (err) { throw err; });
+            return response.json();
+          })
+          .then(function () {
+            window.location.href = '/cart';
+          })
+          .catch(function (error) {
+            console.error('Cart Error:', error);
+            alert('Bag Error: ' + (error.description || error.message || 'Could not add to bag'));
+            b.innerHTML = originalText;
+            b.disabled = false;
+          });
+      });
+    });
+  })();
+</script>

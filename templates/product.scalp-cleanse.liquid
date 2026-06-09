@@ -471,7 +471,6 @@
 </head>
 <body class="avyen-pdp-elaris">
 {% comment %}Avyen - Product Template: Scalp Cleanse{% endcomment %}
-{% assign gift_product = all_products['conditioning-creme'] %}
 {% section 'header' %}
 
 <main>
@@ -523,28 +522,7 @@
                 </div>
             </div>
 
-            <div class="bundle-selector">
-                <div class="bundle-card selected bundle-card--solo">
-                    <div class="bundle-info">
-                        <h4>BOGO</h4>
-                        <p><span class="bundle-gift-tag">Free Gift</span> AVYEN Conditioning Cr&egrave;me — Worth <strong>Rs. 2,090</strong></p>
-                    </div>
-                    <div class="bundle-price-stack">
-                        <div class="bundle-price">{{ product.price | money_without_trailing_zeros }}</div>
-                        <div class="bundle-price-note">Free gift worth <strong>Rs. 2,090</strong></div>
-                    </div>
-                </div>
-            </div>
-
-            
-
-{% render 'order-flow-animated', flow_step: 1 %}
-
-            {% if gift_product != blank %}
-            <button type="button" class="atc-btn" onclick="gAddToCartWithGift('{{ product.selected_or_first_available_variant.id }}', '{{ gift_product.selected_or_first_available_variant.id }}', this)">Buy Scalp Cleanse — Get Conditioning Cr&egrave;me Free</button>
-            {% else %}
-            <button type="button" class="atc-btn" onclick="gAddToCart('{{ product.selected_or_first_available_variant.id }}', this)">Buy Scalp Cleanse — Get Conditioning Cr&egrave;me Free</button>
-            {% endif %}
+            {% render 'elaris-bogo-purchase-block' %}
 
             {% render 'product-atc-guarantees',
                 line1_strong: 'Satisfaction Guaranteed',
@@ -670,17 +648,7 @@
 
 
 
-
-{% if gift_product != blank %}{% render 'product-sticky-atc', label: 'Buy Scalp Cleanse — Get Conditioning Crème Free', product_title: 'Scalp Cleanse', price: product.price | money_without_trailing_zeros, variant_id: product.selected_or_first_available_variant.id, gift_variant_id: gift_product.selected_or_first_available_variant.id %}{% else %}{% render 'product-sticky-atc', label: 'Buy Scalp Cleanse', product_title: 'Scalp Cleanse', price: product.price | money_without_trailing_zeros, variant_id: product.selected_or_first_available_variant.id %}{% endif %}
-
-
-
 {% render 'elaris-footer' %}
-
-{% render 'avyen-global-cart',
-  main_variant_id: product.selected_or_first_available_variant.id,
-  gift_variant_id: gift_product.selected_or_first_available_variant.id
-%}
 <script src="{{ 'script.js' | asset_url }}" defer></script>
 </body>
 </html>
