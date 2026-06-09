@@ -352,10 +352,21 @@ document.addEventListener('DOMContentLoaded', () => {
       
       if (cleanTarget === 'featured') {
         const itemTitle = (item.querySelector('.card-name, .mini-title')?.textContent || '').toLowerCase();
-        matches = !itemCatStr.includes('set') && !itemCatStr.includes('bundle') && 
-                  !itemTitle.includes('oil to foam') && 
-                  !itemTitle.includes('skin refining') && 
+        matches = !itemCatStr.includes('set') && !itemCatStr.includes('bundle') &&
+                  !itemCatStr.includes('avyen') &&
+                  !itemTitle.includes('avyen') &&
+                  !itemTitle.includes('oil to foam') &&
+                  !itemTitle.includes('skin refining') &&
                   !itemTitle.includes('hair regrow');
+      } else if (cleanTarget === 'avyen') {
+        const itemTitle = (item.querySelector('.card-name, .mini-title')?.textContent || '').toLowerCase();
+        const itemHref = (item.querySelector('a')?.getAttribute('href') || item.getAttribute('href') || '').toLowerCase();
+        matches = itemCatStr.includes('avyen') ||
+          itemTitle.includes('avyen') ||
+          itemTitle.includes('scalp cleanse') ||
+          itemTitle.includes('conditioning') ||
+          itemHref.includes('scalp-cleanse') ||
+          itemHref.includes('conditioning-creme');
       } else if (cleanTarget === 'set' || cleanTarget === 'sets' || cleanTarget === 'bundles') {
         matches = itemCatStr.includes('set') || itemCatStr.includes('bundle');
       } else {
@@ -427,11 +438,24 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
+    // Hide bundle promo banners when AVYEN filter is active on homepage
+    document.querySelectorAll('.split-category-wrapper').forEach((el) => {
+      if (cleanTarget === 'avyen') {
+        el.style.setProperty('display', 'none', 'important');
+      } else {
+        el.style.removeProperty('display');
+      }
+    });
+
     // 3. Optional Scroll Reset
     if (scrollReset) {
       if (scrollArea) scrollArea.scrollLeft = 0;
       const menuScroll = document.querySelector('.menu-scroll-area');
       if (menuScroll) menuScroll.scrollTop = 0;
+      if (cleanTarget === 'avyen') {
+        const productSection = document.querySelector('.product-scroll-section');
+        if (productSection) productSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     }
 
     requestAnimationFrame(positionHomeSwipeBubble);
