@@ -4,7 +4,9 @@
       <span class="sticky-mobile-atc__title">{{ product_title }}</span>
       <span class="sticky-mobile-atc__price">{{ price }}</span>
     </p>
-    {% if gift_variant_id != blank %}
+    {% if link != blank %}
+      <a href="{{ link }}" class="sticky-mobile-atc__btn">{{ label }}</a>
+    {% elsif gift_variant_id != blank %}
       <button type="button" class="sticky-mobile-atc__btn" onclick="gAddToCartWithGift('{{ variant_id }}', '{{ gift_variant_id }}', this)">{{ label }}</button>
     {% else %}
       <button type="button" class="sticky-mobile-atc__btn" onclick="gAddToCart('{{ variant_id }}', this)">{{ label }}</button>
