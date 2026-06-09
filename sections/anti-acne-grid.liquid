@@ -6,7 +6,7 @@
         <div class="card card-rhode" onclick="window.location.href='{{ product.url }}'">
           <div class="card-image-wrapper">
             <img src="{{ product.featured_image | image_url: width: 600 }}" class="card-img" alt="{{ product.title }}">
-            <img src="{{ 'hover-anti-acne.png' | asset_url }}" class="card-img-hover" alt="{{ product.title }}">
+            <img src="{{ 'hover-anti-acne.jpg' | asset_url }}" class="card-img-hover" alt="{{ product.title }}" loading="lazy" decoding="async">
           </div>
           <div class="card-info">
             <h3 class="card-name">{{ product.title | upcase }}</h3>

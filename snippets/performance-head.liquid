@@ -1,6 +1,9 @@
 {%- comment -%} Global performance hints — preconnect + non-blocking Inter font {%- endcomment -%}
 <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.shopify.com">
+{%- if template.name == 'index' -%}
+<link rel="preload" as="image" href="{{ 'home-korean-brightening-bundle-mobile.jpeg' | asset_url }}" media="(max-width: 768px)">
+{%- endif -%}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">

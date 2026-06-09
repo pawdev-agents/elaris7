@@ -136,12 +136,12 @@
     <!-- Oil to Foam Cleanser -->
     <div class="card card-rhode" data-category="korean-glass-skin">
       <a href="/products/oil-to-foam-cleanser" class="card-link-wrapper">
-        <img src="{{ 'oil-to-foam-hover.jpg' | asset_url }}" class="card-hover-bg" alt="Oil to Foam Cleanser Hover">
+        <img src="{{ 'oil-to-foam-hover.jpg' | asset_url }}" class="card-hover-bg" alt="Oil to Foam Cleanser Hover" loading="lazy" decoding="async">
         <div class="card-rhode-top">
           <span class="card-brand-label">oil-to-foam</span>
         </div>
         <div class="card-rhode-image">
-          <img src="{{ 'oil-to-foam-card-v7.png' | asset_url }}" alt="Oil to Foam Cleanser" class="product-main-img product-main-img--cutout product-main-img--oil-to-foam-card" data-card-image="oil-to-foam">
+          <img src="{{ 'oil-to-foam-card-v7.png' | asset_url }}" alt="Oil to Foam Cleanser" class="product-main-img product-main-img--cutout product-main-img--oil-to-foam-card" data-card-image="oil-to-foam" fetchpriority="high" decoding="async">
         </div>
         <div class="card-rhode-footer">
           <div class="card-meta">
@@ -159,12 +159,12 @@
     <!-- Skin Refining Toner -->
     <div class="card card-rhode" data-category="korean-glass-skin">
       <a href="/products/skin-refining-toner" class="card-link-wrapper">
-        <img src="{{ 'skin-refining-toner-hover.jpg' | asset_url }}" class="card-hover-bg" alt="Skin Refining Toner Hover">
+        <img src="{{ 'skin-refining-toner-hover.jpg' | asset_url }}" class="card-hover-bg" alt="Skin Refining Toner Hover" loading="lazy" decoding="async">
         <div class="card-rhode-top">
           <span class="card-brand-label">toner</span>
         </div>
         <div class="card-rhode-image">
-          <img src="{{ 'skin-refining-toner-card-v7.png' | asset_url }}" alt="Skin Refining Toner" class="product-main-img product-main-img--cutout product-main-img--skin-refining-toner-card" data-card-image="skin-refining-toner">
+          <img src="{{ 'skin-refining-toner-card-v7.png' | asset_url }}" alt="Skin Refining Toner" class="product-main-img product-main-img--cutout product-main-img--skin-refining-toner-card" data-card-image="skin-refining-toner" loading="lazy" decoding="async">
         </div>
         <div class="card-rhode-footer">
           <div class="card-meta">
@@ -182,12 +182,12 @@
     <!-- Hair Regrow Spray -->
     <div class="card card-rhode" data-category="hair-care">
       <a href="/products/hair-regrow-spray" class="card-link-wrapper">
-        <img src="{{ 'hair-regrow-hover.jpg' | asset_url }}" class="card-hover-bg" alt="Hair Regrow Spray Hover">
+        <img src="{{ 'hair-regrow-hover.jpg' | asset_url }}" class="card-hover-bg" alt="Hair Regrow Spray Hover" loading="lazy" decoding="async">
         <div class="card-rhode-top">
           <span class="card-brand-label">regrow-spray</span>
         </div>
         <div class="card-rhode-image">
-          <img src="{{ 'hair-regrow-main.png' | asset_url }}" alt="Hair Regrow Spray" class="product-main-img">
+          <img src="{{ 'hair-regrow-main.png' | asset_url }}" alt="Hair Regrow Spray" class="product-main-img" loading="lazy" decoding="async">
         </div>
         <div class="card-rhode-footer">
           <div class="card-meta">
@@ -220,9 +220,9 @@
 {%- endif -%}
           <a href="{{ final_link }}" class="card-link-wrapper">
             {% if block.settings.hover_image != blank %}
-              {{ block.settings.hover_image | image_url: width: 1200 | image_tag: class: 'card-hover-bg', alt: block.settings.title }}
+              {{ block.settings.hover_image | image_url: width: 800 | image_tag: class: 'card-hover-bg', alt: block.settings.title, loading: 'lazy', decoding: 'async' }}
             {% elsif block.settings.asset_hover_image != blank %}
-              <img src="{{ block.settings.asset_hover_image | asset_url }}" class="card-hover-bg" alt="Hover Background">
+              <img src="{{ block.settings.asset_hover_image | asset_url }}" class="card-hover-bg" alt="Hover Background" loading="lazy" decoding="async">
             {% endif %}
             
             <div class="card-rhode-top">
@@ -243,9 +243,9 @@
                 {%- assign card_img_class = 'product-main-img product-main-img--cutout product-main-img--glow-serum-card' -%}
               {%- endif -%}
               {% if card_asset_image != blank %}
-                <img src="{{ card_asset_image | asset_url }}" alt="{{ block.settings.title }}" class="{{ card_img_class }}">
+                <img src="{{ card_asset_image | asset_url }}" alt="{{ block.settings.title }}" class="{{ card_img_class }}"{% if forloop.index > 4 %} loading="lazy"{% endif %} decoding="async">
               {% elsif block.settings.main_image != blank %}
-                {{ block.settings.main_image | image_url: width: 800 | image_tag: alt: block.settings.title, class: 'product-main-img' }}
+                {{ block.settings.main_image | image_url: width: 800 | image_tag: alt: block.settings.title, class: 'product-main-img', loading: 'lazy', decoding: 'async' }}
               {% else %}
                 <div class="product-placeholder-img"></div>
               {% endif %}
@@ -294,7 +294,7 @@
       {% comment %} Fallback Items if no blocks exist {% endcomment %}
       {%- assign fallback_names = "Oil to Foam Cleanser (makeup removal),Tone Repairing Cleanser,Hair Regrow Spray,Centella Night Cream,Tranexamic Serum,Anti Frizz Keratin Serum,Glow Serum,Tone Correcting Cream,Floral Blossom Hair Mist,Centella Face Wash,Anti Acne Serum ( Tea Tree Oil),Tinted Centella Sunscreen SPF 60+,Tone Repairing Cleanser,Centella Hydra Moisturizer,Glycolic Renewal Toner" | split: "," -%}
       {%- assign fallback_images = "oil-to-foam-card-v7.png,rc-gal-1.png,hair-regrow-main.png,night-cream.png,tranexamic-serum.png,keratin-serum.png,glow-serum-card-v4.png,glutathione-cream-100.png,hair-mist.png,facewash-100.png,anti-acne-100.png,sunscreen-card-v2.png,rc-gal-1.png,moisturizer-100.png,renewal-toner-100.png" | split: "," -%}
-      {%- assign fallback_hovers = "oil-to-foam-hover.jpg,rc-gal-2.jpg,hair-mist-hover.jpg,night-cream-hover.jpg,tranexamic-meet-1.jpg,keratin-serum-hover.jpg,glow-serum-hover.jpg,deep-hydration-100.jpg,hair-mist-hover.jpg,deep-hydration-facewash.jpg,hover-anti-acne.png,sunscreen-hover.jpg,rc-gal-2.jpg,moisturizer-hover.jpg,toner-hover.jpg" | split: "," -%}
+      {%- assign fallback_hovers = "oil-to-foam-hover.jpg,rc-gal-2.jpg,hair-mist-hover.jpg,night-cream-hover.jpg,tranexamic-meet-1.jpg,keratin-serum-hover.jpg,glow-serum-hover.jpg,deep-hydration-100.jpg,hair-mist-hover.jpg,deep-hydration-facewash.jpg,hover-anti-acne.jpg,sunscreen-hover.jpg,rc-gal-2.jpg,moisturizer-hover.jpg,toner-hover.jpg" | split: "," -%}
       {%- assign fallback_labels = "korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,korean-brightening,hair-care,korean-glass-skin,anti-acne,korean-glass-skin,korean-brightening,korean-glass-skin,featured" | split: "," -%}
       
       {% for i in (0..14) %}

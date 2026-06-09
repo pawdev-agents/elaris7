@@ -13,13 +13,13 @@
         {% else %}
            {% comment %} User request: Pick images L to R (1,2,3,4) and place R to L (5,4,3,2) skipping 1st {% endcomment %}
            {% if i == 5 %}
-             <img src="{{ 'social-face.jpg' | asset_url }}" alt="Model Photo" class="social-img">
+             <img src="{{ 'social-face.jpg' | asset_url }}" alt="Model Photo" class="social-img" loading="lazy" decoding="async" width="800">
            {% elsif i == 4 %}
-             <img src="{{ 'social-jar.jpg' | asset_url }}" alt="Product Close-up" class="social-img">
+             <img src="{{ 'social-jar.jpg' | asset_url }}" alt="Product Close-up" class="social-img" loading="lazy" decoding="async" width="800">
            {% elsif i == 3 %}
-             <img src="{{ 'social-anti-acne.png' | asset_url }}" alt="Anti Acne" class="social-img">
+             <img src="{{ 'social-anti-acne.png' | asset_url }}" alt="Anti Acne" class="social-img" loading="lazy" decoding="async" width="800">
            {% elsif i == 2 %}
-             <img src="{{ 'social-hand.jpg' | asset_url }}" alt="Brand Aesthetic" class="social-img">
+             <img src="{{ 'social-hand.jpg' | asset_url }}" alt="Brand Aesthetic" class="social-img" loading="lazy" decoding="async" width="800">
            {% else %}
              <div class="placeholder-social">User Story</div>
            {% endif %}

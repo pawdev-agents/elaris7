@@ -5,9 +5,9 @@
         {% for block in section.blocks %}
           <div class="slide-item" {{ block.shopify_attributes }}>
             {% if forloop.first %}
-              <img src="{{ 'home-korean-brightening-bundle-mobile.jpeg' | asset_url }}" alt="Tone Perfection Bundle" loading="lazy">
+              <img src="{{ 'home-korean-brightening-bundle-mobile.jpeg' | asset_url }}" alt="Tone Perfection Bundle" width="900" height="1200" fetchpriority="high" decoding="async">
             {% elsif block.settings.image != blank %}
-              <img src="{{ block.settings.image | image_url: width: 1000 }}" alt="{{ block.settings.title }}" loading="lazy">
+              <img src="{{ block.settings.image | image_url: width: 1000 }}" alt="{{ block.settings.title }}" loading="lazy" decoding="async">
             {% else %}
                {% if forloop.first %}
                  <img src="{{ 'new bundle banner-100.jpg' | asset_url }}" alt="New Bundle Launch" loading="lazy">
