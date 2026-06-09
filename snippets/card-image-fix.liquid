@@ -4,6 +4,7 @@
     var skinHomeUrl = {{ 'skin-refining-toner-card-v7.png' | asset_url | json }};
     var sunscreenHomeUrl = {{ 'sunscreen-card-v2.png' | asset_url | json }};
     var glowSerumHomeUrl = {{ 'glow-serum-card-v4.png' | asset_url | json }};
+    var hairRegrowHomeUrl = {{ 'hair-regrow-spray-card.png' | asset_url | json }};
     var oilCollectionUrl = {{ 'oil-to-foam-card-v7.png' | asset_url | json }};
     var skinCollectionUrl = {{ 'skin-refining-toner-card-v7.png' | asset_url | json }};
     var glutathioneCollectionUrl = {{ 'glutathione-cream-card-v3.png' | asset_url | json }};
@@ -25,6 +26,9 @@
       if (src.indexOf('sunscreen-card') !== -1) {
         img.classList.add('product-main-img--sunscreen-card');
       }
+      if (src.indexOf('hair-regrow-spray-card') !== -1) {
+        img.classList.add('product-main-img--hair-regrow-card');
+      }
     }
 
     function apply() {
@@ -45,6 +49,9 @@
       });
       document.querySelectorAll('.product-scroll-section a[href*="/products/e7-korean-glass-skin-centella-sunscreen-spf50-copy"] .product-main-img').forEach(function(img) {
         applyCard(img, glowSerumHomeUrl);
+      });
+      document.querySelectorAll('.product-scroll-section a[href*="/products/hair-regrow-spray"] .product-main-img').forEach(function(img) {
+        applyCard(img, hairRegrowHomeUrl);
       });
       document.querySelectorAll('.collection-grid-rhode a[href*="/products/glutathione-cream"] .product-main-img').forEach(function(img) {
         applyCard(img, glutathioneCollectionUrl);
