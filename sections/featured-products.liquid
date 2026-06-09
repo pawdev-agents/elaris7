@@ -12,8 +12,8 @@
       background-color: transparent;
       padding: 12px 20px 8px;
     }
-    .product-scroll-section .product-main-img:not(.product-main-img--oil-to-foam-card):not(.product-main-img--skin-refining-toner-card):not(.product-main-img--glow-serum-card):not(.product-main-img--sunscreen-card):not(.product-main-img--hair-regrow-card),
-    .product-scroll-section .card-rhode-image img:not(.card-hover-bg):not(.product-main-img--oil-to-foam-card):not(.product-main-img--skin-refining-toner-card):not(.product-main-img--glow-serum-card):not(.product-main-img--sunscreen-card):not(.product-main-img--hair-regrow-card) {
+    .product-scroll-section .product-main-img:not(.product-main-img--oil-to-foam-card):not(.product-main-img--skin-refining-toner-card):not(.product-main-img--glow-serum-card):not(.product-main-img--sunscreen-card),
+    .product-scroll-section .card-rhode-image img:not(.card-hover-bg):not(.product-main-img--oil-to-foam-card):not(.product-main-img--skin-refining-toner-card):not(.product-main-img--glow-serum-card):not(.product-main-img--sunscreen-card) {
       mix-blend-mode: normal;
       -webkit-mix-blend-mode: normal;
       width: auto !important;
@@ -47,16 +47,6 @@
       mix-blend-mode: normal !important;
       -webkit-mix-blend-mode: normal !important;
     }
-    .product-scroll-section .card-rhode-image img.product-main-img--hair-regrow-card:not(.card-hover-bg) {
-      max-width: 96% !important;
-      max-height: 420px !important;
-      transform: scale(1.85) !important;
-      transform-origin: center center;
-      opacity: 1 !important;
-      filter: none !important;
-      mix-blend-mode: normal !important;
-      -webkit-mix-blend-mode: normal !important;
-    }
     .product-scroll-section .product-main-img--sunscreen-card {
       max-width: 94% !important;
       max-height: 380px !important;
@@ -69,10 +59,6 @@
     }
     .product-scroll-section .card-rhode:hover .product-main-img--glow-serum-card {
       transform: scale(1.08) !important;
-      opacity: 1 !important;
-    }
-    .product-scroll-section .card-rhode:hover .card-rhode-image img.product-main-img--hair-regrow-card:not(.card-hover-bg) {
-      transform: scale(1.9) !important;
       opacity: 1 !important;
     }
     .product-scroll-section .card-rhode:hover .product-main-img--sunscreen-card {
@@ -116,8 +102,8 @@
       .product-scroll-section .card-rhode-image {
         padding: 10px 16px 6px;
       }
-      .product-scroll-section .product-main-img:not(.product-main-img--oil-to-foam-card):not(.product-main-img--skin-refining-toner-card):not(.product-main-img--glow-serum-card):not(.product-main-img--sunscreen-card):not(.product-main-img--hair-regrow-card),
-      .product-scroll-section .card-rhode-image img:not(.card-hover-bg):not(.product-main-img--oil-to-foam-card):not(.product-main-img--skin-refining-toner-card):not(.product-main-img--glow-serum-card):not(.product-main-img--sunscreen-card):not(.product-main-img--hair-regrow-card) {
+      .product-scroll-section .product-main-img:not(.product-main-img--oil-to-foam-card):not(.product-main-img--skin-refining-toner-card):not(.product-main-img--glow-serum-card):not(.product-main-img--sunscreen-card),
+      .product-scroll-section .card-rhode-image img:not(.card-hover-bg):not(.product-main-img--oil-to-foam-card):not(.product-main-img--skin-refining-toner-card):not(.product-main-img--glow-serum-card):not(.product-main-img--sunscreen-card) {
         filter: none;
         max-width: 68% !important;
         max-height: 220px !important;
@@ -141,12 +127,6 @@
         transform: scale(1.0) !important;
         opacity: 1 !important;
       }
-      .product-scroll-section .card-rhode-image img.product-main-img--hair-regrow-card:not(.card-hover-bg) {
-        max-width: 92% !important;
-        max-height: 340px !important;
-        transform: scale(1.65) !important;
-        opacity: 1 !important;
-      }
       .product-scroll-section .product-main-img--sunscreen-card {
         max-width: 90% !important;
         max-height: 320px !important;
@@ -155,10 +135,6 @@
       }
       .product-scroll-section .card-rhode:hover .product-main-img--glow-serum-card {
         transform: scale(1.02) !important;
-        opacity: 1 !important;
-      }
-      .product-scroll-section .card-rhode:hover .card-rhode-image img.product-main-img--hair-regrow-card:not(.card-hover-bg) {
-        transform: scale(1.7) !important;
         opacity: 1 !important;
       }
       .product-scroll-section .card-rhode:hover .product-main-img--sunscreen-card {
@@ -275,7 +251,7 @@
           <span class="card-brand-label">regrow-spray</span>
         </div>
         <div class="card-rhode-image">
-          <img src="{{ 'hair-regrow-spray-card.png' | asset_url }}" alt="Hair Regrow Spray" class="product-main-img product-main-img--cutout product-main-img--hair-regrow-card" loading="lazy" decoding="async">
+          <img src="{{ 'hair-regrow-spray-card.png' | asset_url }}" alt="Hair Regrow Spray" class="product-main-img product-main-img--cutout" loading="lazy" decoding="async">
         </div>
         <div class="card-rhode-footer">
           <div class="card-meta">
@@ -671,7 +647,7 @@
       });
       document.querySelectorAll('.product-scroll-section a[href*="/products/hair-regrow-spray"] .product-main-img').forEach(function(img) {
         img.src = hairRegrowUrl;
-        img.classList.add('product-main-img--cutout', 'product-main-img--hair-regrow-card');
+        img.classList.add('product-main-img--cutout');
       });
     }
     apply();

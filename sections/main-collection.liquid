@@ -218,7 +218,7 @@
            <a href="/products/hair-regrow-spray" class="card-link-wrapper">
              <img src="{{ 'hair-regrow-hover.jpg' | asset_url }}" class="card-hover-bg" alt="Hair Regrow Spray Hover">
              <div class="card-rhode-top"><span class="card-brand-label">regrow-spray</span></div>
-             <div class="card-rhode-image"><img src="{{ 'hair-regrow-spray-card.png' | asset_url }}" alt="Hair Regrow Spray" class="product-main-img product-main-img--cutout product-main-img--hair-regrow-card"></div>
+             <div class="card-rhode-image"><img src="{{ 'hair-regrow-spray-card.png' | asset_url }}" alt="Hair Regrow Spray" class="product-main-img product-main-img--cutout"></div>
              <div class="card-rhode-footer">
                <div class="card-meta"><h3 class="card-name">HAIR REGROW SPRAY</h3></div>
                <span class="btn-rhode-buy-pill">BUY - RS. 2,790</span>
@@ -452,28 +452,11 @@
     }
   }
 
-  .collection-grid-rhode .product-main-img--cutout:not(.product-main-img--oil-to-foam-card):not(.product-main-img--skin-refining-toner-card):not(.product-main-img--hair-regrow-card) {
+  .collection-grid-rhode .product-main-img--cutout:not(.product-main-img--oil-to-foam-card):not(.product-main-img--skin-refining-toner-card) {
     mix-blend-mode: normal !important;
     -webkit-mix-blend-mode: normal !important;
     filter: none !important;
     transform: none !important;
-  }
-
-  .collection-grid-rhode .card-rhode-image .product-main-img--hair-regrow-card {
-    max-width: 92% !important;
-    max-height: 360px !important;
-    width: auto !important;
-    height: auto !important;
-    transform: scale(1.14) !important;
-    transform-origin: center center !important;
-    mix-blend-mode: normal !important;
-    -webkit-mix-blend-mode: normal !important;
-    filter: none !important;
-  }
-
-  .collection-grid-rhode .card-rhode:hover .product-main-img--hair-regrow-card {
-    transform: scale(1.17) !important;
-    opacity: 0 !important;
   }
 
   .collection-grid-rhode .card-rhode-image .product-main-img--oil-to-foam-card,
@@ -503,11 +486,6 @@
       transform: scale(0.72) !important;
     }
 
-    .collection-grid-rhode .card-rhode-image .product-main-img--hair-regrow-card {
-      max-width: 88% !important;
-      max-height: 300px !important;
-      transform: scale(1.08) !important;
-    }
   }
 </style>
 
