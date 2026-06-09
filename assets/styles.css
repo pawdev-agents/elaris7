@@ -2449,27 +2449,35 @@ a { color: inherit; text-decoration: none; }
 .product-scroll-section .product-main-img--oil-to-foam-card,
 .product-scroll-section .product-main-img--skin-refining-toner-card {
   max-width: 92% !important;
-  max-height: 320px !important;
-  transform: scale(1.45) !important;
+  max-height: 360px !important;
+  transform: scale(1.05) !important;
   transform-origin: center center;
+  opacity: 1 !important;
+  filter: none !important;
 }
 
 .product-scroll-section .card-rhode:hover .product-main-img--oil-to-foam-card,
 .product-scroll-section .card-rhode:hover .product-main-img--skin-refining-toner-card {
-  transform: scale(1.48) !important;
+  transform: scale(1.08) !important;
+  opacity: 1 !important;
 }
 
 .product-scroll-section .product-main-img--sunscreen-card,
 .product-scroll-section .product-main-img--glow-serum-card {
   max-width: 92% !important;
   max-height: 360px !important;
-  transform: scale(1.35) !important;
+  transform: scale(1.05) !important;
   transform-origin: center center;
+  opacity: 1 !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  -webkit-mix-blend-mode: normal !important;
 }
 
 .product-scroll-section .card-rhode:hover .product-main-img--sunscreen-card,
 .product-scroll-section .card-rhode:hover .product-main-img--glow-serum-card {
-  transform: scale(1.38) !important;
+  transform: scale(1.08) !important;
+  opacity: 1 !important;
 }
 
 @media (max-width: 768px) {
@@ -2492,25 +2500,29 @@ a { color: inherit; text-decoration: none; }
   .product-scroll-section .product-main-img--oil-to-foam-card,
   .product-scroll-section .product-main-img--skin-refining-toner-card {
     max-width: 88% !important;
-    max-height: 280px !important;
-    transform: scale(1.3) !important;
+    max-height: 300px !important;
+    transform: scale(1.0) !important;
+    opacity: 1 !important;
   }
 
   .product-scroll-section .card-rhode:hover .product-main-img--oil-to-foam-card,
   .product-scroll-section .card-rhode:hover .product-main-img--skin-refining-toner-card {
-    transform: scale(1.32) !important;
+    transform: scale(1.02) !important;
+    opacity: 1 !important;
   }
 
   .product-scroll-section .product-main-img--sunscreen-card,
   .product-scroll-section .product-main-img--glow-serum-card {
     max-width: 88% !important;
     max-height: 300px !important;
-    transform: scale(1.22) !important;
+    transform: scale(1.0) !important;
+    opacity: 1 !important;
   }
 
   .product-scroll-section .card-rhode:hover .product-main-img--sunscreen-card,
   .product-scroll-section .card-rhode:hover .product-main-img--glow-serum-card {
-    transform: scale(1.25) !important;
+    transform: scale(1.02) !important;
+    opacity: 1 !important;
   }
 }
 
