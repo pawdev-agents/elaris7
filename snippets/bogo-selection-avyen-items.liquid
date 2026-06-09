@@ -1,0 +1,41 @@
+{% assign avyen_scalp = all_products['scalp-cleanse'] %}
+{% assign avyen_conditioner = all_products['conditioning-creme'] %}
+{% assign avyen_show_scalp = false %}
+{% assign avyen_show_conditioner = false %}
+
+{% if avyen_scalp != blank and avyen_scalp.selected_or_first_available_variant != blank and product.handle != 'scalp-cleanse' %}
+  {% assign avyen_show_scalp = true %}
+{% endif %}
+{% if avyen_conditioner != blank and avyen_conditioner.selected_or_first_available_variant != blank and product.handle != 'conditioning-creme' %}
+  {% assign avyen_show_conditioner = true %}
+{% endif %}
+
+{% if avyen_show_scalp or avyen_show_conditioner %}
+  <div class="bogo-category-title" style="margin: 20px 0 10px; font-weight: 800; font-size: 0.8rem; text-transform: uppercase; color: #002d57; letter-spacing: 0.1em; border-top: 1px solid #eee; padding-top: 15px;">
+    AVYEN Hair Care
+  </div>
+
+  {% if avyen_show_scalp %}
+    <div class="bogo-inline-card" onclick="selectBogo(this)">
+      <input type="checkbox" name="free_gift" data-variant-id="{{ avyen_scalp.selected_or_first_available_variant.id }}" data-gift-handle="scalp-cleanse" data-price="{{ avyen_scalp.price | divided_by: 100 }}" style="display:none;">
+      <div class="bogo-img-box"><img src="{{ 'scalp-cleanse.jpg' | asset_url }}" alt="AVYEN Scalp Cleanse"></div>
+      <div class="bogo-inline-info">
+        <span class="bogo-inline-name">AVYEN Scalp Cleanse</span>
+        <div class="bogo-price-line"><span class="bogo-old-price">{{ avyen_scalp.price | money_without_trailing_zeros }}</span><span class="bogo-free-tag">FREE</span></div>
+      </div>
+      <div class="bogo-checkbox"></div>
+    </div>
+  {% endif %}
+
+  {% if avyen_show_conditioner %}
+    <div class="bogo-inline-card" onclick="selectBogo(this)">
+      <input type="checkbox" name="free_gift" data-variant-id="{{ avyen_conditioner.selected_or_first_available_variant.id }}" data-gift-handle="conditioning-creme" data-price="{{ avyen_conditioner.price | divided_by: 100 }}" style="display:none;">
+      <div class="bogo-img-box"><img src="{{ 'conditioning-creme.jpg' | asset_url }}" alt="AVYEN Conditioning Crème"></div>
+      <div class="bogo-inline-info">
+        <span class="bogo-inline-name">AVYEN Conditioning Crème</span>
+        <div class="bogo-price-line"><span class="bogo-old-price">{{ avyen_conditioner.price | money_without_trailing_zeros }}</span><span class="bogo-free-tag">FREE</span></div>
+      </div>
+      <div class="bogo-checkbox"></div>
+    </div>
+  {% endif %}
+{% endif %}
