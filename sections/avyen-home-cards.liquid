@@ -6,42 +6,18 @@
     #avyen-home-cards.avyen-home-cards-section.is-active {
       display: block !important;
     }
-    #avyen-home-cards .card-rhode-top,
-    #avyen-home-cards .card-brand-label {
-      display: none !important;
-    }
-    #avyen-home-cards .card-rhode-image {
-      background-color: transparent;
-      padding: 12px 20px 8px;
-    }
-    #avyen-home-cards .product-main-img {
-      mix-blend-mode: normal;
-      -webkit-mix-blend-mode: normal;
-      width: auto !important;
-      height: auto !important;
-      max-width: 72% !important;
-      max-height: 250px !important;
-      transform: scale(0.76);
-      filter: none;
-    }
-    @media (max-width: 768px) {
-      #avyen-home-cards .product-main-img {
-        max-width: 88% !important;
-        max-height: 300px !important;
-        transform: scale(1.0) !important;
-      }
-    }
   </style>
+  {% render 'avyen-home-card-styles' %}
 
   <div class="product-collection" id="avyen-product-collection-scroll">
     <div class="card card-rhode" data-category="avyen">
       <a href="/products/scalp-cleanse" class="card-link-wrapper">
-        <img src="{{ 'avyen-scalp-cleanse-card.jpg' | asset_url }}" class="card-hover-bg" alt="AVYEN Scalp Cleanse" loading="lazy" decoding="async">
+        <img src="{{ 'shampoo-faq.jpeg' | asset_url }}" class="card-hover-bg" alt="AVYEN Scalp Cleanse FAQ" loading="lazy" decoding="async">
         <div class="card-rhode-top">
           <span class="card-brand-label">avyen</span>
         </div>
         <div class="card-rhode-image">
-          <img src="{{ 'avyen-scalp-cleanse-card.jpg' | asset_url }}" alt="AVYEN Scalp Cleanse" class="product-main-img product-main-img--cutout" loading="lazy" decoding="async">
+          <img src="{{ 'avyen-scalp-cleanse-card.jpg' | asset_url }}" alt="AVYEN Scalp Cleanse" class="product-main-img product-main-img--cutout product-main-img--avyen-scalp-card" loading="lazy" decoding="async">
         </div>
         <div class="card-rhode-footer">
           <div class="card-meta">
@@ -57,12 +33,12 @@
 
     <div class="card card-rhode" data-category="avyen">
       <a href="/products/conditioning-creme" class="card-link-wrapper">
-        <img src="{{ 'avyen-conditioning-creme-card.jpg' | asset_url }}" class="card-hover-bg" alt="AVYEN Conditioning Crème" loading="lazy" decoding="async">
+        <img src="{{ 'conditioner-faq.jpeg' | asset_url }}" class="card-hover-bg" alt="AVYEN Conditioning Crème FAQ" loading="lazy" decoding="async">
         <div class="card-rhode-top">
           <span class="card-brand-label">avyen</span>
         </div>
         <div class="card-rhode-image">
-          <img src="{{ 'avyen-conditioning-creme-card.jpg' | asset_url }}" alt="AVYEN Conditioning Crème" class="product-main-img product-main-img--cutout" loading="lazy" decoding="async">
+          <img src="{{ 'avyen-conditioning-creme-card.jpg' | asset_url }}" alt="AVYEN Conditioning Crème" class="product-main-img product-main-img--cutout product-main-img--avyen-conditioner-card" loading="lazy" decoding="async">
         </div>
         <div class="card-rhode-footer">
           <div class="card-meta">

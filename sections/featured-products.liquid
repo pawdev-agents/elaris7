@@ -1,4 +1,5 @@
 <section class="product-scroll-section">
+  {% render 'avyen-home-card-styles' %}
   <style>
     .product-scroll-section .card-rhode-top,
     .product-scroll-section .card-brand-label {
@@ -12,8 +13,8 @@
       background-color: transparent;
       padding: 12px 20px 8px;
     }
-    .product-scroll-section .product-main-img:not(.product-main-img--oil-to-foam-card):not(.product-main-img--skin-refining-toner-card):not(.product-main-img--glow-serum-card):not(.product-main-img--sunscreen-card):not(.product-main-img--hair-regrow-card),
-    .product-scroll-section .card-rhode-image img:not(.card-hover-bg):not(.product-main-img--oil-to-foam-card):not(.product-main-img--skin-refining-toner-card):not(.product-main-img--glow-serum-card):not(.product-main-img--sunscreen-card):not(.product-main-img--hair-regrow-card) {
+    .product-scroll-section .product-main-img:not(.product-main-img--oil-to-foam-card):not(.product-main-img--skin-refining-toner-card):not(.product-main-img--glow-serum-card):not(.product-main-img--sunscreen-card):not(.product-main-img--hair-regrow-card):not(.product-main-img--avyen-scalp-card):not(.product-main-img--avyen-conditioner-card),
+    .product-scroll-section .card-rhode-image img:not(.card-hover-bg):not(.product-main-img--oil-to-foam-card):not(.product-main-img--skin-refining-toner-card):not(.product-main-img--glow-serum-card):not(.product-main-img--sunscreen-card):not(.product-main-img--hair-regrow-card):not(.product-main-img--avyen-scalp-card):not(.product-main-img--avyen-conditioner-card) {
       mix-blend-mode: normal;
       -webkit-mix-blend-mode: normal;
       width: auto !important;
@@ -116,8 +117,8 @@
       .product-scroll-section .card-rhode-image {
         padding: 10px 16px 6px;
       }
-      .product-scroll-section .product-main-img:not(.product-main-img--oil-to-foam-card):not(.product-main-img--skin-refining-toner-card):not(.product-main-img--glow-serum-card):not(.product-main-img--sunscreen-card):not(.product-main-img--hair-regrow-card),
-      .product-scroll-section .card-rhode-image img:not(.card-hover-bg):not(.product-main-img--oil-to-foam-card):not(.product-main-img--skin-refining-toner-card):not(.product-main-img--glow-serum-card):not(.product-main-img--sunscreen-card):not(.product-main-img--hair-regrow-card) {
+      .product-scroll-section .product-main-img:not(.product-main-img--oil-to-foam-card):not(.product-main-img--skin-refining-toner-card):not(.product-main-img--glow-serum-card):not(.product-main-img--sunscreen-card):not(.product-main-img--hair-regrow-card):not(.product-main-img--avyen-scalp-card):not(.product-main-img--avyen-conditioner-card),
+      .product-scroll-section .card-rhode-image img:not(.card-hover-bg):not(.product-main-img--oil-to-foam-card):not(.product-main-img--skin-refining-toner-card):not(.product-main-img--glow-serum-card):not(.product-main-img--sunscreen-card):not(.product-main-img--hair-regrow-card):not(.product-main-img--avyen-scalp-card):not(.product-main-img--avyen-conditioner-card) {
         filter: none;
         max-width: 68% !important;
         max-height: 220px !important;
@@ -226,12 +227,12 @@
     <!-- AVYEN Scalp Cleanse -->
     <div class="card card-rhode" data-category="avyen">
       <a href="/products/scalp-cleanse" class="card-link-wrapper">
-        <img src="{{ 'avyen-scalp-cleanse-card.jpg' | asset_url }}" class="card-hover-bg" alt="AVYEN Scalp Cleanse" loading="lazy" decoding="async">
+        <img src="{{ 'shampoo-faq.jpeg' | asset_url }}" class="card-hover-bg" alt="AVYEN Scalp Cleanse FAQ" loading="lazy" decoding="async">
         <div class="card-rhode-top">
           <span class="card-brand-label">avyen</span>
         </div>
         <div class="card-rhode-image">
-          <img src="{{ 'avyen-scalp-cleanse-card.jpg' | asset_url }}" alt="AVYEN Scalp Cleanse" class="product-main-img product-main-img--cutout" loading="lazy" decoding="async">
+          <img src="{{ 'avyen-scalp-cleanse-card.jpg' | asset_url }}" alt="AVYEN Scalp Cleanse" class="product-main-img product-main-img--cutout product-main-img--avyen-scalp-card" loading="lazy" decoding="async">
         </div>
         <div class="card-rhode-footer">
           <div class="card-meta">
@@ -248,12 +249,12 @@
     <!-- AVYEN Conditioning Crème -->
     <div class="card card-rhode" data-category="avyen">
       <a href="/products/conditioning-creme" class="card-link-wrapper">
-        <img src="{{ 'avyen-conditioning-creme-card.jpg' | asset_url }}" class="card-hover-bg" alt="AVYEN Conditioning Crème" loading="lazy" decoding="async">
+        <img src="{{ 'conditioner-faq.jpeg' | asset_url }}" class="card-hover-bg" alt="AVYEN Conditioning Crème FAQ" loading="lazy" decoding="async">
         <div class="card-rhode-top">
           <span class="card-brand-label">avyen</span>
         </div>
         <div class="card-rhode-image">
-          <img src="{{ 'avyen-conditioning-creme-card.jpg' | asset_url }}" alt="AVYEN Conditioning Crème" class="product-main-img product-main-img--cutout" loading="lazy" decoding="async">
+          <img src="{{ 'avyen-conditioning-creme-card.jpg' | asset_url }}" alt="AVYEN Conditioning Crème" class="product-main-img product-main-img--cutout product-main-img--avyen-conditioner-card" loading="lazy" decoding="async">
         </div>
         <div class="card-rhode-footer">
           <div class="card-meta">

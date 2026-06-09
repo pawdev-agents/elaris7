@@ -1,0 +1,57 @@
+<style>
+  #avyen-home-cards .card-rhode-top,
+  #avyen-home-cards .card-brand-label,
+  .product-scroll-section .card.card-rhode[data-category="avyen"] .card-rhode-top,
+  .product-scroll-section .card.card-rhode[data-category="avyen"] .card-brand-label {
+    display: none !important;
+  }
+
+  #avyen-home-cards .card-rhode-image,
+  .product-scroll-section .card.card-rhode[data-category="avyen"] .card-rhode-image {
+    background-color: #f6f5f3;
+    padding: 12px 20px 8px;
+    min-height: 300px;
+  }
+
+  #avyen-home-cards .product-main-img--avyen-scalp-card,
+  #avyen-home-cards .product-main-img--avyen-conditioner-card,
+  .product-scroll-section .product-main-img--avyen-scalp-card,
+  .product-scroll-section .product-main-img--avyen-conditioner-card {
+    max-width: 92% !important;
+    max-height: 360px !important;
+    width: auto !important;
+    height: auto !important;
+    transform: scale(1.05) !important;
+    transform-origin: center center;
+    opacity: 1 !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+    -webkit-mix-blend-mode: normal !important;
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #avyen-home-cards .card-rhode:hover .product-main-img--avyen-scalp-card,
+  #avyen-home-cards .card-rhode:hover .product-main-img--avyen-conditioner-card,
+  .product-scroll-section .card.card-rhode[data-category="avyen"]:hover .product-main-img--avyen-scalp-card,
+  .product-scroll-section .card.card-rhode[data-category="avyen"]:hover .product-main-img--avyen-conditioner-card {
+    opacity: 0 !important;
+  }
+
+  @media (max-width: 768px) {
+    #avyen-home-cards .card-rhode-image,
+    .product-scroll-section .card.card-rhode[data-category="avyen"] .card-rhode-image {
+      min-height: 260px;
+      padding: 10px 16px 6px;
+    }
+
+    #avyen-home-cards .product-main-img--avyen-scalp-card,
+    #avyen-home-cards .product-main-img--avyen-conditioner-card,
+    .product-scroll-section .product-main-img--avyen-scalp-card,
+    .product-scroll-section .product-main-img--avyen-conditioner-card {
+      max-width: 94% !important;
+      max-height: 320px !important;
+      transform: scale(1.08) !important;
+    }
+  }
+</style>
