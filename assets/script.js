@@ -447,13 +447,33 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
+    const avyenHomeSection = document.getElementById('avyen-home-cards');
+    const mainProductScroll = document.querySelector('.product-scroll-section:not(.avyen-home-cards-section)');
+    if (cleanTarget === 'avyen') {
+      if (avyenHomeSection) {
+        avyenHomeSection.classList.add('is-active');
+        avyenHomeSection.style.setProperty('display', 'block', 'important');
+      }
+      if (mainProductScroll) {
+        mainProductScroll.style.setProperty('display', 'none', 'important');
+      }
+    } else {
+      if (avyenHomeSection) {
+        avyenHomeSection.classList.remove('is-active');
+        avyenHomeSection.style.setProperty('display', 'none', 'important');
+      }
+      if (mainProductScroll) {
+        mainProductScroll.style.removeProperty('display');
+      }
+    }
+
     // 3. Optional Scroll Reset
     if (scrollReset) {
       if (scrollArea) scrollArea.scrollLeft = 0;
       const menuScroll = document.querySelector('.menu-scroll-area');
       if (menuScroll) menuScroll.scrollTop = 0;
       if (cleanTarget === 'avyen') {
-        const productSection = document.querySelector('.product-scroll-section');
+        const productSection = avyenHomeSection || mainProductScroll;
         if (productSection) productSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }

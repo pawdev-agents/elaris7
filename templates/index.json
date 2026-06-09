@@ -57,6 +57,10 @@
       "type": "category-nav",
       "settings": {}
     },
+    "avyen_home_cards": {
+      "type": "avyen-home-cards",
+      "settings": {}
+    },
     "featured_products": {
       "type": "featured-products",
       "blocks": {
@@ -361,6 +365,7 @@
     "mobile_hero",
     "hero",
     "category_nav",
+    "avyen_home_cards",
     "featured_products",
     "category_promos",
     "category_promos_9mCf8w",
