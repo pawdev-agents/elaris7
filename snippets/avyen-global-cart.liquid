@@ -1,0 +1,601 @@
+﻿<!-- ===== GLOBAL CART DRAWER ===== -->
+<div class="global-cart-overlay" id="gCartOverlay" onclick="gCloseCart()"></div>
+<div class="global-cart-drawer" id="gCartDrawer">
+    <div class="gcd-header">
+        <h3>Your Cart</h3>
+        <button class="gcd-close" onclick="gCloseCart()">&times;</button>
+    </div>
+    <div class="gcd-order-flow" id="gcdOrderFlow" hidden>
+        
+
+<div class="order-flow order-flow--compact" data-order-flow data-step="2" aria-label="Order journey">
+    
+    <p class="order-flow__title order-flow__title--compact">Your order journey</p>
+    <div class="order-flow__track">
+        <div class="order-flow__line" aria-hidden="true"><span class="order-flow__line-fill"></span></div>
+        <ol class="order-flow__steps">
+            <li class="order-flow__step" data-flow-step="1">
+                <span class="order-flow__dot"><span class="order-flow__dot-inner">1</span></span>
+                <span class="order-flow__label">Add to Cart</span>
+            </li>
+            <li class="order-flow__step" data-flow-step="2">
+                <span class="order-flow__dot"><span class="order-flow__dot-inner">2</span></span>
+                <span class="order-flow__label">In Your Cart</span>
+            </li>
+            <li class="order-flow__step" data-flow-step="3">
+                <span class="order-flow__dot"><span class="order-flow__dot-inner">3</span></span>
+                <span class="order-flow__label">Checkout</span>
+            </li>
+            <li class="order-flow__step" data-flow-step="4">
+                <span class="order-flow__dot"><span class="order-flow__dot-inner">4</span></span>
+                <span class="order-flow__label">Order Placed</span>
+            </li>
+        </ol>
+    </div>
+    <p class="order-flow__hint" data-flow-hint></p>
+</div>
+
+    </div>
+    <div class="gcd-items" id="gcdItems">
+        <div class="gcd-empty">ðŸ›’ Your cart is empty.<br><a href="/collections/all">Start Shopping</a></div>
+    </div>
+    <div class="gcd-footer" id="gcdFooter" style="display:none;">
+        <div class="gcd-subtotal">
+            <span class="gcd-subtotal-label">Subtotal</span>
+            <span class="gcd-subtotal-value" id="gcdTotal">Rs. 0.00</span>
+        </div>
+        <a href="/checkout" class="gcd-checkout-btn">Checkout</a>
+        <button class="gcd-view-cart" onclick="window.location='/cart'">View Full Cart</button>
+    </div>
+</div>
+
+<div class="order-flow-bottom-bar" id="orderFlowBottomBar" hidden aria-live="polite">
+    
+
+<div class="order-flow order-flow--compact" data-order-flow data-step="2" aria-label="Order journey">
+    
+    <p class="order-flow__title order-flow__title--compact">Your order journey</p>
+    <div class="order-flow__track">
+        <div class="order-flow__line" aria-hidden="true"><span class="order-flow__line-fill"></span></div>
+        <ol class="order-flow__steps">
+            <li class="order-flow__step" data-flow-step="1">
+                <span class="order-flow__dot"><span class="order-flow__dot-inner">1</span></span>
+                <span class="order-flow__label">Add to Cart</span>
+            </li>
+            <li class="order-flow__step" data-flow-step="2">
+                <span class="order-flow__dot"><span class="order-flow__dot-inner">2</span></span>
+                <span class="order-flow__label">In Your Cart</span>
+            </li>
+            <li class="order-flow__step" data-flow-step="3">
+                <span class="order-flow__dot"><span class="order-flow__dot-inner">3</span></span>
+                <span class="order-flow__label">Checkout</span>
+            </li>
+            <li class="order-flow__step" data-flow-step="4">
+                <span class="order-flow__dot"><span class="order-flow__dot-inner">4</span></span>
+                <span class="order-flow__label">Order Placed</span>
+            </li>
+        </ol>
+    </div>
+    <p class="order-flow__hint" data-flow-hint></p>
+</div>
+
+</div>
+
+<div class="g-atc-toast" id="gAtcToast">&#10003; Added to Cart!</div>
+
+<!-- ===== GLOBAL SEARCH OVERLAY ===== -->
+<div class="search-overlay" id="gSearchOverlay">
+    <div class="search-header">
+        <button class="search-close" onclick="gCloseSearch()">&times;</button>
+    </div>
+    <div class="search-container">
+        <form action="/search" method="get" class="search-form">
+            <input type="text" name="q" class="search-input" id="gSearchInput" placeholder="What are you looking for?" autocomplete="off">
+            <div class="search-hint">Press Enter to search</div>
+        </form>
+        <div class="trending-searches">
+            <a href="/search?q=shampoo" class="trending-tag">Shampoo</a>
+            <a href="/search?q=hair" class="trending-tag">Hair Care</a>
+            <a href="/search?q=scalp" class="trending-tag">Scalp care</a>
+        </div>
+    </div>
+</div>
+
+
+
+{% assign bogo_gift_product = all_products['conditioning-creme'] %}
+{% assign bogo_main_id = main_variant_id | default: product.selected_or_first_available_variant.id %}
+{% assign bogo_gift_id = gift_variant_id | default: bogo_gift_product.selected_or_first_available_variant.id %}
+<script>
+    const AVYEN_BOGO = {
+        mainVariantId: {{ bogo_main_id | default: 0 }},
+        giftVariantId: {{ bogo_gift_id | default: 0 }}
+    };
+    const G_BOGO_GIFT_PROPS = { 'Free gift': 'BOGO — Avyen Conditioning Creme (worth Rs. 2,090)' };
+
+    function gOpenCart() {
+        document.getElementById('gCartDrawer').classList.add('active');
+        document.getElementById('gCartOverlay').classList.add('active');
+        document.body.style.overflow = 'hidden';
+        gFetchCart();
+    }
+    function gCloseCart() {
+        document.getElementById('gCartDrawer').classList.remove('active');
+        document.getElementById('gCartOverlay').classList.remove('active');
+        document.body.style.overflow = '';
+        gHideOrderFlowBar();
+    }
+    function gShowToast() {
+        const t = document.getElementById('gAtcToast');
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 3000);
+    }
+    function gUpdateCount(n) {
+        document.querySelectorAll('.g-cart-count').forEach(el => el.textContent = n);
+    }
+    function gFormatMoney(cents) {
+        return 'Rs. ' + (cents / 100).toLocaleString();
+    }
+    async function gFetchCart() {
+        let cart = await fetch('/cart.js').then((r) => r.json());
+        if (gBogoQty(cart) < 1 && (cart.items || []).some((i) => gIsAnyBogoCartLine(i))) cart = await gClearAllBogo();
+        gRenderCart(cart);
+    }
+    function gIsGiftLine(item) {
+        const p = item.properties;
+        if (!p) return false;
+        if (p['Free gift'] != null || p['_gift'] != null) return true;
+        if (Array.isArray(p)) {
+            return p.some((prop) => {
+                const name = prop && prop.name;
+                const val = String((prop && prop.value) || '');
+                return name === 'Free gift' || name === '_gift' || val.indexOf('BOGO') >= 0;
+            });
+        }
+        return Object.keys(p).some((k) => {
+            if (k === 'Free gift' || k === '_gift') return true;
+            return String(p[k] || '').indexOf('BOGO') >= 0;
+        });
+    }
+    const G_BOGO_MAIN = 'scalp-cleanse';
+    const G_BOGO_GIFT = 'conditioning-creme';
+    function gIsAnyScalpLine(item) {
+        return item && item.handle === G_BOGO_MAIN;
+    }
+    function gIsScalpBundleLine(item) {
+        return gIsAnyScalpLine(item) && !gIsGiftLine(item);
+    }
+    function gIsConditionerLine(item) {
+        return item && item.handle === G_BOGO_GIFT;
+    }
+    function gIsBogoGiftLine(item) {
+        return gIsConditionerLine(item) && gIsGiftLine(item);
+    }
+    function gIsBogoBundleItem(item) {
+        return gIsAnyScalpLine(item) || gIsConditionerLine(item);
+    }
+    /** Any scalp or conditioner line in cart (by variant id or handle). */
+    function gIsAnyBogoCartLine(item) {
+        if (!item) return false;
+        const mainVid = AVYEN_BOGO.mainVariantId;
+        const giftVid = AVYEN_BOGO.giftVariantId;
+        if (mainVid && Number(item.variant_id) === mainVid) return true;
+        if (giftVid && Number(item.variant_id) === giftVid) return true;
+        return gIsBogoBundleItem(item);
+    }
+    function gIsScalpCartLine(item) {
+        if (!item) return false;
+        const mainVid = AVYEN_BOGO.mainVariantId;
+        if (mainVid && Number(item.variant_id) === mainVid) return true;
+        return gIsScalpBundleLine(item);
+    }
+    function gScalpLineIsPaid(item) {
+        const fp = item.final_price != null ? item.final_price : item.price;
+        return fp > 0;
+    }
+    function gPickPrimaryScalp(scalpAll) {
+        if (!scalpAll.length) return null;
+        const paid = scalpAll.filter((i) => gScalpLineIsPaid(i));
+        const pool = paid.length ? paid : scalpAll;
+        return pool.reduce((a, b) => {
+            const av = (a.original_line_price || a.line_price || 0);
+            const bv = (b.original_line_price || b.line_price || 0);
+            if (bv !== av) return bv > av ? b : a;
+            return b.quantity >= a.quantity ? b : a;
+        });
+    }
+    /** One paid scalp line + one marked gift line. */
+    function gFindBogoLines(cart) {
+        const items = cart.items || [];
+        const giftVid = AVYEN_BOGO.giftVariantId;
+        const scalpAll = items.filter((i) => gIsScalpCartLine(i) && i.quantity > 0);
+        const hasScalp = scalpAll.length > 0;
+        const giftAll = items.filter((i) => {
+            if (giftVid && Number(i.variant_id) === giftVid) return true;
+            if (gIsConditionerLine(i)) return hasScalp || gIsGiftLine(i);
+            return gIsBogoGiftLine(i);
+        });
+        const scalp = gPickPrimaryScalp(scalpAll);
+        const gift = giftAll[0] || null;
+        return {
+            scalp,
+            gift,
+            scalpAll,
+            scalpExtra: scalpAll.filter((i) => !scalp || i.key !== scalp.key),
+            giftExtra: giftAll.filter((i) => !gift || i.key !== gift.key)
+        };
+    }
+    function gBogoQty(cart) {
+        const { scalpAll } = gFindBogoLines(cart);
+        return scalpAll.reduce((s, i) => s + (i.quantity || 0), 0);
+    }
+    function gStepBogoQty(delta) {
+        const cur = gBogoTargetPaidQty || gBogoQty(gLastServerCart || { items: [] });
+        gSetBogoPaidQty(Math.max(0, cur + delta));
+    }
+    function gLineTotalCents(item) {
+        if (!item) return 0;
+        if (item.final_line_price != null) return item.final_line_price;
+        if (item.line_price != null) return item.line_price;
+        return (item.final_price != null ? item.final_price : item.price || 0) * (item.quantity || 0);
+    }
+    function gScalpDisplayTotal(cart) {
+        const { scalpAll } = gFindBogoLines(cart);
+        return scalpAll.reduce((s, i) => s + gLineTotalCents(i), 0);
+    }
+    /** Subtotal = paid lines only (free BOGO gift excluded from drawer total). */
+    function gCartDisplaySubtotal(cart) {
+        return (cart.items || []).reduce((s, i) => {
+            if (gIsGiftLine(i) && gIsConditionerLine(i)) return s;
+            return s + gLineTotalCents(i);
+        }, 0);
+    }
+    function gRenderCart(cart) {
+        const items = document.getElementById('gcdItems');
+        const footer = document.getElementById('gcdFooter');
+        const total = document.getElementById('gcdTotal');
+        const paidQty = gBogoQty(cart);
+        const { scalp, gift } = gFindBogoLines(cart);
+        gLastServerCart = cart;
+        gBogoTargetPaidQty = paidQty;
+        if (paidQty < 1) {
+            gUpdateCount(0);
+            items.innerHTML = '<div class="gcd-empty">ðŸ›’ Your cart is empty.<br><a href="/collections/all">Start Shopping</a></div>';
+            footer.style.display = 'none';
+            gToggleCartOrderFlow(false);
+            return;
+        }
+        gUpdateCount(paidQty * 2);
+        footer.style.display = 'block';
+        let flowStep = 2;
+        try {
+            const saved = parseInt(sessionStorage.getItem('avyen_order_flow_step') || '2', 10);
+            if (saved >= 2 && saved <= 4) flowStep = saved;
+        } catch (e) {}
+        gToggleCartOrderFlow(true, flowStep);
+        const subtotal = gCartDisplaySubtotal(cart);
+        total.textContent = gFormatMoney(subtotal);
+        const rows = [];
+        if (gift) {
+            const title = (gift.product_title || 'Conditioning Creme');
+            rows.push(`
+            <div class="gcd-item gcd-item--gift">
+                <div class="gcd-item-img"><img src="${gift.image}" alt="${title.replace(/"/g, '')}"></div>
+                <div class="gcd-item-info">
+                    <span class="gcd-gift-badge">Free Gift</span>
+                    <div class="gcd-item-title">${title}</div>
+                    <div class="gcd-item-price"><span class="gcd-price-free">FREE</span></div>
+                    <div class="gcd-item-qty"><span class="gcd-qty-num">${paidQty}</span><span style="font-size:12px;color:#888;margin-left:8px;">with Scalp Cleanse</span></div>
+                </div>
+                <button type="button" class="gcd-item-remove" onclick="gSetBogoPaidQty(0)" aria-label="Remove">Ã—</button>
+            </div>`);
+        }
+        if (scalp) {
+            const title = (scalp.product_title || 'Scalp Cleanse');
+            const scalpTotal = gScalpDisplayTotal(cart);
+            rows.push(`
+            <div class="gcd-item">
+                <div class="gcd-item-img"><img src="${scalp.image}" alt="${title.replace(/"/g, '')}"></div>
+                <div class="gcd-item-info">
+                    <div class="gcd-item-title">${title}</div>
+                    <div class="gcd-item-price">${gFormatMoney(scalpTotal)}</div>
+                    <div class="gcd-item-qty">
+                        <button type="button" class="gcd-qty-btn" onclick="gStepBogoQty(-1)" ${paidQty <= 1 ? 'disabled' : ''}>âˆ’</button>
+                        <span class="gcd-qty-num">${paidQty}</span>
+                        <button type="button" class="gcd-qty-btn" onclick="gStepBogoQty(1)">+</button>
+                    </div>
+                </div>
+                <button type="button" class="gcd-item-remove" onclick="gSetBogoPaidQty(0)" aria-label="Remove">Ã—</button>
+            </div>`);
+        }
+        items.innerHTML = rows.join('');
+    }
+    let gCartBusy = false;
+    let gLastServerCart = null;
+    let gBogoTargetPaidQty = 0;
+    function gSetCartBusy(busy) {
+        const el = document.getElementById('gcdItems');
+        if (el) el.classList.toggle('gcd-items--syncing', !!busy);
+    }
+    async function gCartChangeByKey(key, qty) {
+        const res = await fetch('/cart/change.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: key, quantity: Math.max(0, qty) })
+        });
+        if (!res.ok) throw new Error(await res.text());
+        return res.json();
+    }
+    async function gClearAllBogo() {
+        for (let n = 0; n < 10; n++) {
+            const cart = await fetch('/cart.js').then((r) => r.json());
+            const keys = (cart.items || [])
+                .filter((i) => gIsAnyBogoCartLine(i) && i.key)
+                .map((i) => i.key);
+            if (!keys.length) return cart;
+            for (const key of keys) await gCartChangeByKey(key, 0);
+        }
+        return fetch('/cart.js').then((r) => r.json());
+    }
+    async function gRemoveExtraBogoLines(cart) {
+        const { scalpExtra, giftExtra } = gFindBogoLines(cart);
+        const keys = [...scalpExtra, ...giftExtra].map((i) => i.key).filter(Boolean);
+        for (const key of keys) await gCartChangeByKey(key, 0);
+        return keys.length ? fetch('/cart.js').then((r) => r.json()) : cart;
+    }
+    /** Merge duplicate scalp lines, then set primary scalp + gift to exact qty. */
+    async function gUpdateBogoPair(qty) {
+        qty = Math.max(0, parseInt(qty, 10) || 0);
+        if (qty === 0) return gClearAllBogo();
+        const mainId = AVYEN_BOGO.mainVariantId;
+        const giftId = AVYEN_BOGO.giftVariantId;
+        if (!mainId || !giftId) throw new Error('BOGO variants missing');
+        let cart = await fetch('/cart.js').then((r) => r.json());
+        for (let pass = 0; pass < 5; pass++) {
+            cart = await gRemoveExtraBogoLines(cart);
+            let { scalp, gift } = gFindBogoLines(cart);
+            if (!scalp) {
+                const res = await fetch('/cart/add.js', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        items: [
+                            { id: mainId, quantity: qty },
+                            { id: giftId, quantity: qty, properties: G_BOGO_GIFT_PROPS }
+                        ]
+                    })
+                });
+                if (!res.ok) throw new Error(await res.text());
+                cart = await fetch('/cart.js').then((r) => r.json());
+                continue;
+            }
+            if (scalp.key && scalp.quantity !== qty) await gCartChangeByKey(scalp.key, qty);
+            if (!gift) {
+                const res = await fetch('/cart/add.js', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ items: [{ id: giftId, quantity: qty, properties: G_BOGO_GIFT_PROPS }] })
+                });
+                if (!res.ok) throw new Error(await res.text());
+            } else if (gift.key && gift.quantity !== qty) {
+                await gCartChangeByKey(gift.key, qty);
+            }
+            cart = await fetch('/cart.js').then((r) => r.json());
+            if (gBogoQty(cart) === qty) {
+                const g = gFindBogoLines(cart).gift;
+                if (!g || g.quantity === qty) return cart;
+            }
+        }
+        return fetch('/cart.js').then((r) => r.json());
+    }
+    async function gSetBogoPaidQty(targetQty) {
+        if (gCartBusy) return;
+        targetQty = Math.max(0, parseInt(targetQty, 10) || 0);
+        gCartBusy = true;
+        gSetCartBusy(true);
+        if (targetQty === 0) {
+            gBogoTargetPaidQty = 0;
+            gUpdateCount(0);
+            gRenderCart({ items: [], item_count: 0, total_price: 0 });
+        }
+        try {
+            if (targetQty === 0) await gClearAllBogo();
+            else await gUpdateBogoPair(targetQty);
+            const cart = await fetch('/cart.js').then((r) => r.json());
+            gRenderCart(cart);
+        } catch (e) {
+            console.error('BOGO cart:', e);
+            const cart = await fetch('/cart.js').then((r) => r.json());
+            if (targetQty === 0 && (cart.items || []).some((i) => gIsAnyBogoCartLine(i))) {
+                try { gRenderCart(await gClearAllBogo()); } catch (e2) { gRenderCart(cart); }
+            } else {
+                gRenderCart(cart);
+            }
+        } finally {
+            gCartBusy = false;
+            gSetCartBusy(false);
+        }
+    }
+    function gRemoveBogoBundle() {
+        gSetBogoPaidQty(0);
+    }
+    async function gEnsureCartSynced() {
+        await gUpdateBogoPair(gBogoTargetPaidQty || gBogoQty(gLastServerCart || { items: [] }));
+        const cart = await fetch('/cart.js').then((r) => r.json());
+        gRenderCart(cart);
+        return cart;
+    }
+    async function gChangeQty(line, qty) {
+        qty = Math.max(0, qty);
+        const cartBefore = gLastServerCart || await fetch('/cart.js').then((r) => r.json());
+        const changed = cartBefore.items[line - 1];
+        if (!changed) return;
+        if (gIsAnyBogoCartLine(changed)) {
+            if (qty === 0) {
+                gRemoveBogoBundle();
+                return;
+            }
+            gSetBogoPaidQty(qty === 0 ? 0 : (gIsScalpBundleLine(changed) ? qty : gBogoQty(cartBefore)));
+            return;
+        }
+        if (gCartBusy) return;
+        gCartBusy = true;
+        gSetCartBusy(true);
+        try {
+            const res = await fetch('/cart/change.js', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ line, quantity: qty })
+            });
+            if (!res.ok) throw new Error('cart change failed');
+            gRenderCart(await res.json());
+        } catch (e) {
+            await gFetchCart();
+        } finally {
+            gCartBusy = false;
+            gSetCartBusy(false);
+        }
+    }
+    async function gAddToCart(id, btn, qty = 1) {
+        const orig = btn && (btn.dataset.atcLabel || (btn.dataset.atcLabel = btn.textContent.trim()));
+        if (btn) { btn.textContent = 'ADDING...'; btn.disabled = true; }
+        try {
+            const res = await fetch('/cart/add.js', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: Number(id), quantity: qty })
+            });
+            if (!res.ok) throw new Error(await res.text());
+            if (btn) { btn.textContent = 'âœ“ ADDED!'; setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 2000); }
+            gAfterAddToCartSuccess();
+        } catch (e) {
+            alert('Could not add to cart. Please try again.');
+            if (btn) { btn.textContent = orig; btn.disabled = false; }
+        }
+    }
+    /** Adds Scalp Cleanse + Conditioning Creme (mark gift line). Set a Shopify automatic discount so the gift line prices at Rs. 0 at checkout. */
+    async function gAddToCartWithGift(mainVariantId, giftVariantId, btn, qty = 1) {
+        const orig = btn && (btn.dataset.atcLabel || (btn.dataset.atcLabel = btn.textContent.trim()));
+        if (btn) { btn.textContent = 'ADDING...'; btn.disabled = true; }
+        const mainId = Number(mainVariantId);
+        const giftId = Number(giftVariantId);
+        if (!mainId || !giftId) {
+            alert('Could not add to cart. Please refresh the page and try again.');
+            if (btn) { btn.textContent = orig; btn.disabled = false; }
+            return;
+        }
+        try {
+            const prev = gLastServerCart || await fetch('/cart.js').then((r) => r.json());
+            await gUpdateBogoPair(gBogoQty(prev) + qty);
+            const cart = await fetch('/cart.js').then((r) => r.json());
+            gRenderCart(cart);
+            if (btn) { btn.textContent = 'âœ“ ADDED!'; setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 2000); }
+            gAfterAddToCartSuccess();
+        } catch (e) {
+            console.error('Add to cart:', e);
+            alert('Could not add to cart. Please try again.');
+            if (btn) { btn.textContent = orig; btn.disabled = false; }
+        }
+    }
+    function gShowOrderFlowBar() {
+        const bar = document.getElementById('orderFlowBottomBar');
+        if (!bar) return;
+        bar.hidden = false;
+        requestAnimationFrame(() => bar.classList.add('is-visible'));
+    }
+    function gHideOrderFlowBar() {
+        const bar = document.getElementById('orderFlowBottomBar');
+        if (!bar) return;
+        bar.classList.remove('is-visible');
+        setTimeout(() => {
+            if (!bar.classList.contains('is-visible')) bar.hidden = true;
+        }, 450);
+    }
+    function gToggleCartOrderFlow(show, step) {
+        const wrap = document.getElementById('gcdOrderFlow');
+        if (!wrap) return;
+        wrap.hidden = !show;
+        if (show && step) gSetOrderFlowStep(step);
+    }
+    function gAfterAddToCartSuccess() {
+        gSetOrderFlowStep(2);
+        gShowOrderFlowBar();
+        gShowToast();
+        setTimeout(() => {
+            gHideOrderFlowBar();
+            gToggleCartOrderFlow(true, 2);
+            gOpenCart();
+        }, 1100);
+    }
+    const gOrderFlowHints = {
+        1: 'Tap Add to Cart to start your order.',
+        2: 'Great â€” review your cart and continue when ready.',
+        3: 'Complete checkout to confirm your order.',
+        4: 'Thank you! Your order has been placed successfully.'
+    };
+    function gSetOrderFlowStep(step) {
+        step = Math.max(1, Math.min(4, parseInt(step, 10) || 1));
+        document.querySelectorAll('[data-order-flow]').forEach((el) => {
+            el.setAttribute('data-step', String(step));
+            el.classList.toggle('order-flow--celebrate', step === 4);
+            const hint = el.querySelector('[data-flow-hint]');
+            if (hint) hint.textContent = gOrderFlowHints[step] || '';
+        });
+        try { sessionStorage.setItem('avyen_order_flow_step', String(step)); } catch (e) {}
+    }
+    function gInitOrderFlow() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('order_placed') === '1') {
+            gSetOrderFlowStep(4);
+            try { sessionStorage.removeItem('avyen_checkout_started'); } catch (e) {}
+            return;
+        }
+        document.querySelectorAll('[data-order-flow]').forEach((el) => {
+            const step = parseInt(el.getAttribute('data-step') || '1', 10);
+            gSetOrderFlowStep(step);
+        });
+    }
+    function gBindOrderFlowCheckout() {
+        document.querySelectorAll('button[name="checkout"], .gcd-checkout-btn').forEach((btn) => {
+            if (btn.dataset.flowBound) return;
+            btn.dataset.flowBound = '1';
+            btn.addEventListener('click', async (e) => {
+                const href = btn.href || (btn.getAttribute && btn.getAttribute('href')) || '/checkout';
+                if (btn.classList.contains('gcd-checkout-btn') || btn.name === 'checkout') {
+                    e.preventDefault();
+                    const label = btn.textContent;
+                    if (!btn.dataset.checkoutLabel) btn.dataset.checkoutLabel = btn.textContent.trim();
+                    btn.textContent = 'Updating cartâ€¦';
+                    btn.style.pointerEvents = 'none';
+                    try {
+                        await gEnsureCartSynced();
+                        gSetOrderFlowStep(3);
+                        try { sessionStorage.setItem('avyen_checkout_started', String(Date.now())); } catch (err) {}
+                        window.location.href = href;
+                    } catch (err) {
+                        alert('Cart is still updating. Please wait a moment and try checkout again.');
+                        btn.textContent = label;
+                        btn.style.pointerEvents = '';
+                    }
+                    return;
+                }
+                gSetOrderFlowStep(3);
+                try { sessionStorage.setItem('avyen_checkout_started', String(Date.now())); } catch (err) {}
+            });
+        });
+    }
+    function gOpenSearch() {
+        document.getElementById('gSearchOverlay').classList.add('active');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => document.getElementById('gSearchInput').focus(), 400);
+    }
+    function gCloseSearch() {
+        document.getElementById('gSearchOverlay').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { gCloseSearch(); gCloseCart(); } });
+    document.addEventListener('DOMContentLoaded', () => {
+        gInitOrderFlow();
+        gBindOrderFlowCheckout();
+    });
+</script>

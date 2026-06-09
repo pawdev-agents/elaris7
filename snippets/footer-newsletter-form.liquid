@@ -1,0 +1,29 @@
+<style>
+  .newsletter-form__message {
+    width: 100%;
+    flex: 1 1 100%;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 0 12px;
+  }
+  .newsletter-form__message--success { color: #b8e6b0; font-weight: 600; }
+  .newsletter-form__message--error { color: #ffb4b4; }
+  .newsletter-form__message--error ul { margin: 0; padding-left: 1.1em; }
+</style>
+<form method="post" action="/contact#footer-newsletter-form" id="footer-newsletter-form" accept-charset="UTF-8" class="newsletter-form">
+  <input type="hidden" name="form_type" value="customer">
+  <input type="hidden" name="utf8" value="✓">
+  <input type="hidden" name="contact[tags]" value="newsletter">
+  <input type="hidden" name="contact[accepts_marketing]" value="true">
+  <input
+    type="email"
+    name="contact[email]"
+    class="newsletter-input"
+    value=""
+    placeholder="Your email address"
+    aria-label="Email address"
+    autocomplete="email"
+    required
+  >
+  <button type="submit" class="newsletter-btn">Join the Circle</button>
+</form>

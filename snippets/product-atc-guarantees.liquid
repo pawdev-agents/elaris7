@@ -1,0 +1,19 @@
+<div class="product-atc-guarantees" role="list" aria-label="Purchase guarantees">
+  <p class="product-atc-guarantees__item">
+    <span class="product-atc-guarantees__icon" aria-hidden="true">✓</span>
+    <span><strong>{{ line1_strong }}</strong> — {{ line1_body }}</span>
+  </p>
+  <p class="product-atc-guarantees__item">
+    <span class="product-atc-guarantees__icon" aria-hidden="true">✓</span>
+    <span><strong>{{ line2_strong }}</strong> — {{ line2_body }}</span>
+  </p>
+  <p class="product-atc-guarantees__item">
+    <span class="product-atc-guarantees__icon" aria-hidden="true">✓</span>
+    <span>
+      <strong>{{ line3_strong }}</strong> — {{ line3_body }}
+      {% unless line3_link == false %}
+        <a href="/pages/return-and-refund-policy">Return policy</a>
+      {% endunless %}
+    </span>
+  </p>
+</div>
