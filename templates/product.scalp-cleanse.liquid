@@ -26,7 +26,6 @@
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body.avyen-pdp-elaris { padding-top: 115px; }
 
     .product-main { display: flex; padding: 60px 5%; gap: 60px; max-width: 1400px; margin: 0 auto; align-items: flex-start; }
     .product-gallery { flex: 1.2; position: sticky; top: 120px; }
@@ -468,12 +467,13 @@
     }
 
   </style>
+  {% render 'avyen-pdp-elaris-layout' %}
 </head>
 <body class="avyen-pdp-elaris">
 {% comment %}Avyen - Product Template: Scalp Cleanse{% endcomment %}
 {% section 'header' %}
 
-<main>
+<main class="product-page">
     <section class="product-main">
         <div class="product-gallery">
             <div class="main-image">
