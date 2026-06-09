@@ -204,8 +204,12 @@
     {% if section.blocks.size > 0 %}
       {% for block in section.blocks %}
         {% if block.settings.brand_label contains 'set' %}{% continue %}{% endif %}
-        <div class="card card-rhode" data-category="{{ block.settings.brand_label }}" {{ block.shopify_attributes }}>
-{%- assign b_handle = block.settings.product_link | split: '/' | last -%}
+        {%- assign b_handle = block.settings.product_link | split: '/' | last -%}
+        {%- assign card_category = block.settings.brand_label -%}
+        {%- if b_handle == 'renewal-cleanser' -%}
+          {%- assign card_category = 'korean-brightening' -%}
+        {%- endif -%}
+        <div class="card card-rhode" data-category="{{ card_category }}" {{ block.shopify_attributes }}>
 {%- assign final_link = block.settings.product_link | default: '#' -%}
 {%- if final_link contains '/products/elaris-7-korean-hair-care-bundle' or final_link contains 'hair-care' -%}
   {%- assign final_link = '/products/elaris-7-korean-hair-care-bundle' -%}

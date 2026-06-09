@@ -369,8 +369,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const isBundle = itemCatStr.includes('set') || itemCatStr.includes('bundle') || itemTitle.includes('bundle');
 
         if (cleanTarget.includes('glass')) {
-           if (!isBundle && (itemTitle.includes('centella') || itemTitle.includes('night cream') || itemTitle.includes('sunscreen') || itemTitle.includes('cleanser') || itemTitle.includes('toner') || itemTitle.includes('moisturizer') || itemTitle.includes('face wash') || itemTitle.includes('oil to foam') || itemTitle.includes('skin refining') || itemTitle.includes('glow'))) {
-              if (!itemTitle.includes('tranexamic') && !itemTitle.includes('gel') && !itemTitle.includes('renewal') && !itemTitle.includes('brightening')) matches = true;
+           const itemHref = (item.querySelector('a')?.getAttribute('href') || item.getAttribute('href') || '').toLowerCase();
+           const isBrighteningCleanser = itemTitle.includes('tone repairing') || itemHref.includes('renewal-cleanser');
+           if (!isBundle && !isBrighteningCleanser && (itemTitle.includes('centella') || itemTitle.includes('night cream') || itemTitle.includes('sunscreen') || itemTitle.includes('cleanser') || itemTitle.includes('toner') || itemTitle.includes('moisturizer') || itemTitle.includes('face wash') || itemTitle.includes('oil to foam') || itemTitle.includes('skin refining') || itemTitle.includes('glow'))) {
+              if (!itemTitle.includes('tranexamic') && !itemTitle.includes('gel') && !itemTitle.includes('renewal') && !itemTitle.includes('brightening') && !itemTitle.includes('tone repairing')) matches = true;
            }
         }
         if (cleanTarget.includes('brightening')) {
