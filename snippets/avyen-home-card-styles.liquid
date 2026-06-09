@@ -8,7 +8,7 @@
 
   #avyen-home-cards .card-rhode-image,
   .product-scroll-section .card.card-rhode[data-category="avyen"] .card-rhode-image {
-    background-color: #f6f5f3;
+    background-color: transparent;
     padding: 12px 20px 8px;
     min-height: 300px;
   }
@@ -24,9 +24,10 @@
     transform: scale(1.05) !important;
     transform-origin: center center;
     opacity: 1 !important;
-    filter: none !important;
-    mix-blend-mode: normal !important;
-    -webkit-mix-blend-mode: normal !important;
+    filter: contrast(1.05) brightness(1.05) !important;
+    mix-blend-mode: multiply !important;
+    -webkit-mix-blend-mode: multiply !important;
+    background: transparent !important;
     transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
       transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
