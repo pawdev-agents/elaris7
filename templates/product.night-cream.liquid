@@ -2324,7 +2324,7 @@ a { color: inherit; text-decoration: none; }
 
           <hr class='divider'>
                               <div class="bogo-inline-section">
-                              {% render 'bogo-selection-limited' %}
+                              {% render 'bogo-selection-limited', use_card_images: true %}
           </div>
 
           <div class="product-actions-grid">
@@ -2363,8 +2363,9 @@ a { color: inherit; text-decoration: none; }
             }
 
             .bogo-img-box { 
-              width: 50px; height: 50px; background: #fff; border-radius: 8px; display: flex; 
+              width: 50px; height: 50px; background: #f6f5f3; border-radius: 8px; display: flex; 
               align-items: center; justify-content: center; overflow: hidden; border: 1px solid #f0f0f0;
+              padding: 4px;
             }
             .bogo-img-box img { width: 100%; height: 100%; object-fit: contain; }
 
