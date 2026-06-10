@@ -2363,11 +2363,32 @@ a { color: inherit; text-decoration: none; }
             }
 
             .bogo-img-box { 
-              width: 50px; height: 50px; background: #f6f5f3; border-radius: 8px; display: flex; 
-              align-items: center; justify-content: center; overflow: hidden; border: 1px solid #f0f0f0;
+              width: 50px; height: 50px; background: transparent; border-radius: 8px; display: flex; 
+              align-items: center; justify-content: center; overflow: hidden; border: none;
+              padding: 0;
+              flex-shrink: 0;
+            }
+            .bogo-img-box img {
+              width: 100%;
+              height: 100%;
+              object-fit: contain;
+            }
+            .bogo-img-box img.bogo-img--cutout[src$=".jpg"],
+            .bogo-img-box img.bogo-img--cutout[src$=".jpeg"] {
+              mix-blend-mode: multiply;
+              -webkit-mix-blend-mode: multiply;
+              filter: contrast(1.05) brightness(1.05);
+            }
+            .bogo-img-box--card {
+              background: #fff;
+              border: 1px solid #f0f0f0;
               padding: 4px;
             }
-            .bogo-img-box img { width: 100%; height: 100%; object-fit: contain; }
+            .bogo-img-box--card .bogo-img--card {
+              mix-blend-mode: normal;
+              -webkit-mix-blend-mode: normal;
+              filter: none;
+            }
 
             .bogo-inline-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
             .bogo-inline-name { font-size: 0.85rem; font-weight: 800; color: #000; line-height: 1.2; }
