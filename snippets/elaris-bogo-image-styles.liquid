@@ -1,0 +1,40 @@
+<style>
+  .bogo-inline-section .bogo-img-box {
+    width: 50px !important;
+    height: 50px !important;
+    background: transparent !important;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: none !important;
+    padding: 0 !important;
+    flex-shrink: 0;
+  }
+
+  .bogo-inline-section .bogo-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .bogo-inline-section .bogo-img-box img.bogo-img--cutout[src$=".jpg"],
+  .bogo-inline-section .bogo-img-box img.bogo-img--cutout[src$=".jpeg"] {
+    mix-blend-mode: multiply;
+    -webkit-mix-blend-mode: multiply;
+    filter: contrast(1.05) brightness(1.05);
+  }
+
+  .bogo-inline-section .bogo-img-box--card {
+    background: #fff !important;
+    border: 1px solid #f0f0f0 !important;
+    padding: 4px !important;
+  }
+
+  .bogo-inline-section .bogo-img-box--card .bogo-img--card {
+    mix-blend-mode: normal !important;
+    -webkit-mix-blend-mode: normal !important;
+    filter: none !important;
+  }
+</style>

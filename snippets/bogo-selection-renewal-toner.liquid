@@ -1,3 +1,4 @@
+{% render 'elaris-bogo-image-styles' %}
             <div class="bogo-header">
                 <svg class="bogo-gift-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
                 <p class="bogo-inline-title">Choose your free item</p>
@@ -7,7 +8,7 @@
                <!-- 1. Night Cream -->
                <div class="bogo-inline-card selected" onclick="selectBogo(this)">
                  <input type="checkbox" name="free_gift" data-variant-id="{{ all_products['night-cream'].selected_or_first_available_variant.id }}" data-gift-handle="night-cream" data-price="2675" style="display:none;" checked>
-                 <div class="bogo-img-box"><img src="{{ 'night-cream.jpg' | asset_url }}" alt="Night Cream"></div>
+                 {% render 'bogo-product-img', image: 'night-cream.jpg', alt: 'Night Cream' %}
                  <div class="bogo-inline-info">
                    <span class="bogo-inline-name">Centella Night Cream</span>
                    <div class="bogo-price-line"><span class="bogo-old-price">Rs. 2,675</span><span class="bogo-free-tag">FREE</span></div>
@@ -18,7 +19,7 @@
                <!-- 2. Glow Serum -->
                <div class="bogo-inline-card" onclick="selectBogo(this)">
                  <input type="checkbox" name="free_gift" data-variant-id="{{ all_products['e7-korean-glass-skin-centella-sunscreen-spf50-copy'].selected_or_first_available_variant.id }}" data-gift-handle="e7-korean-glass-skin-centella-sunscreen-spf50-copy" data-price="2645" style="display:none;">
-                 <div class="bogo-img-box"><img src="{{ 'glow-serum-100.png' | asset_url }}" alt="Glow Serum"></div>
+                 {% render 'bogo-product-img', image: 'glow-serum-100.png', alt: 'Glow Serum' %}
                  <div class="bogo-inline-info">
                    <span class="bogo-inline-name">Glow Serum</span>
                    <div class="bogo-price-line"><span class="bogo-old-price">Rs. 2,645</span><span class="bogo-free-tag">FREE</span></div>
@@ -29,7 +30,7 @@
                <!-- 3. Sunscreen SPF60+ -->
                <div class="bogo-inline-card" onclick="selectBogo(this)">
                  <input type="checkbox" name="free_gift" data-variant-id="{{ all_products['e7-korean-glass-skin-centella-face-wash-copy'].selected_or_first_available_variant.id }}" data-gift-handle="e7-korean-glass-skin-centella-face-wash-copy" data-price="2735" style="display:none;">
-                 <div class="bogo-img-box"><img src="{{ 'sunscreen-100.jpg' | asset_url }}" alt="Sunscreen SPF60+"></div>
+                 {% render 'bogo-product-img', image: 'sunscreen-100.jpg', alt: 'Sunscreen SPF60+' %}
                  <div class="bogo-inline-info">
                    <span class="bogo-inline-name">Centella Sunscreen SPF60+</span>
                    <div class="bogo-price-line"><span class="bogo-old-price">Rs. 2,735</span><span class="bogo-free-tag">FREE</span></div>
@@ -40,7 +41,7 @@
                <!-- 4. Oil to Foam Cleanser -->
                <div class="bogo-inline-card" onclick="selectBogo(this)">
                  <input type="checkbox" name="free_gift" data-variant-id="{{ all_products['oil-to-foam-cleanser'].selected_or_first_available_variant.id }}" data-gift-handle="oil-to-foam-cleanser" data-price="2820" style="display:none;">
-                 <div class="bogo-img-box"><img src="{{ 'oil-to-foam-main.jpg' | asset_url }}" alt="Oil to Foam Cleanser"></div>
+                 {% render 'bogo-product-img', image: 'oil-to-foam-main.jpg', alt: 'Oil to Foam Cleanser' %}
                  <div class="bogo-inline-info">
                    <span class="bogo-inline-name">Oil to Foam Cleanser</span>
                    <div class="bogo-price-line"><span class="bogo-old-price">Rs. 2,820</span><span class="bogo-free-tag">FREE</span></div>
@@ -51,7 +52,7 @@
                <!-- 5. Face Wash -->
                <div class="bogo-inline-card" onclick="selectBogo(this)">
                  <input type="checkbox" name="free_gift" data-variant-id="{{ all_products['e7-korean-glass-skin-centella-night-cream-copy'].selected_or_first_available_variant.id }}" data-gift-handle="e7-korean-glass-skin-centella-night-cream-copy" data-price="2620" style="display:none;">
-                 <div class="bogo-img-box"><img src="{{ 'facewash-100.jpg' | asset_url }}" alt="Face Wash"></div>
+                 {% render 'bogo-product-img', image: 'facewash-100.jpg', alt: 'Face Wash' %}
                  <div class="bogo-inline-info">
                    <span class="bogo-inline-name">Centella Face Wash</span>
                    <div class="bogo-price-line"><span class="bogo-old-price">Rs. 2,620</span><span class="bogo-free-tag">FREE</span></div>
@@ -62,7 +63,7 @@
                <!-- 6. Moisturizer -->
                <div class="bogo-inline-card" onclick="selectBogo(this)">
                  <input type="checkbox" name="free_gift" data-variant-id="{{ all_products['centella-moisturizer'].selected_or_first_available_variant.id }}" data-gift-handle="centella-moisturizer" data-price="2680" style="display:none;">
-                 <div class="bogo-img-box"><img src="{{ 'moisturizer-100.jpg' | asset_url }}" alt="Centella Moisturizer"></div>
+                 {% render 'bogo-product-img', image: 'moisturizer-100.jpg', alt: 'Centella Moisturizer' %}
                  <div class="bogo-inline-info">
                    <span class="bogo-inline-name">Centella Moisturizer</span>
                    <div class="bogo-price-line"><span class="bogo-old-price">Rs. 2,680</span><span class="bogo-free-tag">FREE</span></div>
@@ -76,7 +77,7 @@
                <!-- 7. Glutathione Cream -->
                <div class="bogo-inline-card" onclick="selectBogo(this)">
                  <input type="checkbox" name="free_gift" data-variant-id="{{ all_products['glutathione-cream'].selected_or_first_available_variant.id }}" data-gift-handle="glutathione-cream" data-price="2640" style="display:none;">
-                 <div class="bogo-img-box"><img src="{{ 'glutathione-cream-100.jpg' | asset_url }}" alt="Glutathione Cream"></div>
+                 {% render 'bogo-product-img', image: 'glutathione-cream-100.jpg', alt: 'Glutathione Cream' %}
                  <div class="bogo-inline-info">
                    <span class="bogo-inline-name">Glutathione Cream</span>
                    <div class="bogo-price-line"><span class="bogo-old-price">Rs. 2,640</span><span class="bogo-free-tag">FREE</span></div>
@@ -87,7 +88,7 @@
                <!-- 8. Tranexamic Serum -->
                <div class="bogo-inline-card" onclick="selectBogo(this)">
                  <input type="checkbox" name="free_gift" data-variant-id="{{ all_products['tranexamic-serum'].selected_or_first_available_variant.id }}" data-gift-handle="tranexamic-serum" data-price="2740" style="display:none;">
-                 <div class="bogo-img-box"><img src="{{ 'tranexamic-serum.jpg' | asset_url }}" alt="Tranexamic Serum"></div>
+                 {% render 'bogo-product-img', image: 'tranexamic-serum.jpg', alt: 'Tranexamic Serum' %}
                  <div class="bogo-inline-info">
                    <span class="bogo-inline-name">Tranexamic Brightening Serum</span>
                    <div class="bogo-price-line"><span class="bogo-old-price">Rs. 2,740</span><span class="bogo-free-tag">FREE</span></div>
@@ -98,7 +99,7 @@
                <!-- 9. Renewal Cleanser -->
                <div class="bogo-inline-card" onclick="selectBogo(this)">
                  <input type="checkbox" name="free_gift" data-variant-id="{{ all_products['renewal-cleanser'].selected_or_first_available_variant.id }}" data-gift-handle="renewal-cleanser" data-price="2820" style="display:none;">
-                 <div class="bogo-img-box"><img src="{{ 'rc-gal-1.jpg' | asset_url }}" alt="Renewal Cleanser"></div>
+                 {% render 'bogo-product-img', image: 'rc-gal-1.jpg', alt: 'Renewal Cleanser' %}
                  <div class="bogo-inline-info">
                    <span class="bogo-inline-name">Korean brightening cleanser</span>
                    <div class="bogo-price-line"><span class="bogo-old-price">Rs. 2,820</span><span class="bogo-free-tag">FREE</span></div>

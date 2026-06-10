@@ -1,0 +1,28 @@
+{%- liquid
+  unless use_card_images == false
+    assign use_card_images = true
+  endunless
+
+  assign resolved_image = image
+  assign is_card_image = false
+
+  if use_card_images
+    if image == 'sunscreen-100.jpg' or image == 'sunscreen-100.png'
+      assign resolved_image = 'sunscreen-card-v2.png'
+      assign is_card_image = true
+    elsif image == 'oil-to-foam-main.jpg' or image == 'oil-to-foam-main.png'
+      assign resolved_image = 'oil-to-foam-card-v7.png'
+      assign is_card_image = true
+    elsif image == 'glutathione-cream-100.jpg' or image == 'glutathione-cream-100.png'
+      assign resolved_image = 'glutathione-cream-card-v3.png'
+      assign is_card_image = true
+    endif
+  endif
+-%}
+<div class="bogo-img-box{% if is_card_image %} bogo-img-box--card{% endif %}">
+  <img
+    src="{{ resolved_image | asset_url }}"
+    alt="{{ alt }}"
+    class="bogo-img{% if is_card_image %} bogo-img--card{% else %} bogo-img--cutout{% endif %}"
+  >
+</div>
