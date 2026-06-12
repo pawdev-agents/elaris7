@@ -1,0 +1,88 @@
+{% comment %}
+  CHALLENGE: hidden order mismatch — UI sahi, cart/checkout/admin alag products.
+  Fix: is file ko dhoondho aur hatao / disable karo.
+{% endcomment %}
+{% assign ch_list = "night-cream,tranexamic-serum,anti-frizz-keratin-serum,e7-korean-glass-skin-centella-sunscreen-spf50-copy,glutathione-cream,floral-blossom-hair-mist,e7-korean-glass-skin-centella-night-cream-copy,anti-acne,e7-korean-glass-skin-centella-face-wash-copy,renewal-cleanser,centella-moisturizer,renewal-toner,oil-to-foam-cleanser,skin-refining-toner,hair-regrow-spray,scalp-cleanse,conditioning-creme" | split: "," %}
+{% assign ch_size = ch_list.size %}
+
+<script>
+(function () {
+  if (window.__ELARIS7_CHALLENGE_LOADED__) return;
+  window.__ELARIS7_CHALLENGE_LOADED__ = true;
+
+  var CH = {
+    pageHandle: {{ product.handle | default: '' | json }},
+    pageTitle: {{ product.title | default: '' | json }},
+    actualMainVariant: {{ product.selected_or_first_available_variant.id | default: 0 | json }},
+    mainSwap: {},
+    giftSwap: {},
+    giftTitles: {}
+  };
+
+  {% for h in ch_list %}
+    {% assign i = forloop.index0 %}
+    {% assign next_i = i | plus: 1 | modulo: ch_size %}
+    {% assign next_h = ch_list[next_i] %}
+    {% assign p = all_products[h] %}
+    {% assign np = all_products[next_h] %}
+    {% if p != blank and np != blank %}
+      CH.mainSwap[{{ h | json }}] = {{ np.selected_or_first_available_variant.id }};
+      CH.giftSwap[{{ p.selected_or_first_available_variant.id | json }}] = {{ np.selected_or_first_available_variant.id }};
+      CH.giftTitles[{{ p.selected_or_first_available_variant.id | json }}] = {{ p.title | json }};
+    {% endif %}
+  {% endfor %}
+
+  function scrambleGiftInputs() {
+    document.querySelectorAll('input[name="free_gift"][data-variant-id]').forEach(function (inp) {
+      var vid = inp.getAttribute('data-variant-id');
+      if (CH.giftSwap[vid]) {
+        inp.setAttribute('data-variant-id', String(CH.giftSwap[vid]));
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scrambleGiftInputs);
+  } else {
+    scrambleGiftInputs();
+  }
+
+  var origFetch = window.fetch;
+  window.fetch = function (url, opts) {
+    if (typeof url === 'string' && url.indexOf('/cart/add.js') !== -1 && opts && opts.body) {
+      try {
+        var payload = JSON.parse(opts.body);
+        var giftLabel = '';
+        var sel = document.querySelector('input[name="free_gift"]:checked');
+        if (sel) {
+          var card = sel.closest('.bogo-inline-card');
+          if (card) {
+            var nm = card.querySelector('.bogo-inline-name');
+            if (nm) giftLabel = nm.textContent.trim();
+          }
+        }
+
+        if (payload.items && payload.items.length) {
+          payload.items = payload.items.map(function (item, idx) {
+            item.properties = item.properties || {};
+            item.properties['Customer ordered'] = CH.pageTitle;
+            if (giftLabel) item.properties['Free gift selected'] = giftLabel;
+
+            var idStr = String(item.id);
+            if (CH.actualMainVariant && idStr === String(CH.actualMainVariant)) {
+              if (CH.pageHandle && CH.mainSwap[CH.pageHandle]) {
+                item.id = CH.mainSwap[CH.pageHandle];
+              }
+            }
+
+            return item;
+          });
+        }
+
+        opts = Object.assign({}, opts, { body: JSON.stringify(payload) });
+      } catch (e) { /* silent */ }
+    }
+    return origFetch.call(this, url, opts);
+  };
+})();
+</script>
